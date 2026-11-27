@@ -114,7 +114,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Role-based access",
         description:
-          "A closed role set — owner, admin, engineer, operator, revenue and auditor — with server-side enforcement and a hash-chained audit trail; every sensitive view and change recorded. The engine's local console compiles five of those six: revenue is a control-plane role, and a session carrying only that group resolves to no role and is refused.",
+          "Eight roles, closed and enforced on the server: owner, admin, engineer, operator, auditor, revenue for the revenue cycle, safety for the clinical safety officer who signs the safety file, and registrar for health information management. Every sensitive view and change is recorded in a hash-chained audit trail.",
       },
     ],
   },
