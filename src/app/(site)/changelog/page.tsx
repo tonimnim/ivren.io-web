@@ -23,7 +23,7 @@ const RELEASES: Release[] = [
     version: company.version,
     date: "August 2026",
     summary:
-      "The current shipping build. This is where per-release notes begin; earlier versions were internal.",
+      "Where per-release notes begin; earlier versions were internal. The work since, among it all 24 transports, the profiles under Connect on the product page, Orion with Ivren's own model, and macOS and Linux builds, ships in the next release.",
     sections: [
       {
         heading: "Mapping",
