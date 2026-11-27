@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Features",
   path: "/product",
   description:
-    "Ivren maps your interface estate, analyses downstream impact, runs regression tests against recorded traffic, gates deployments on evidence, and shadow-runs migrations — across HL7 v2, FHIR R4, DICOM, X12 and NCPDP.",
+    "Ivren maps your interface estate, analyses downstream impact, runs regression tests against recorded traffic, gates deployments on evidence, and shadow-runs migrations — across HL7 v2, FHIR R4 and R5 (JSON and XML), C-CDA, DICOM, X12, NCPDP and ASTM.",
 });
 
 export default function ProductPage() {

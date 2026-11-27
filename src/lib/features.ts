@@ -58,7 +58,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Wire-format depth",
         description:
-          "Parsers and conformance machinery for HL7 v2 (multiple versions), FHIR R4, DICOM metadata and worklists (studies are relayed, held encrypted only while in transit, never kept as an archive of record), X12 claims envelopes, NCPDP pharmacy claims, and HL7 batch files (FHS/BHS), plus database-to-database connector modeling. It performs every transport a route may declare: MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server), TCP, serial and ASTM.",
+          "Parsers and conformance machinery for HL7 v2 (multiple versions), FHIR R4 and R5 in JSON and XML, C-CDA, ASTM lab records, DICOM metadata and worklists (studies are relayed, held encrypted only while in transit, never kept as an archive of record), X12 claims envelopes, NCPDP pharmacy claims, and HL7 batch files (FHS/BHS), with LOINC, SNOMED CT, ICD-10 and RxNorm codes, plus database-to-database connector modeling. It performs every transport a route may declare: MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server), TCP, serial and ASTM.",
       },
     ],
   },
@@ -92,6 +92,44 @@ export const featureGroups: FeatureGroup[] = [
         name: "Offline licensing",
         description:
           "License keys with air-gapped activation: an activation request can be carried out on paper or USB and the signed license pasted back. An expired license never locks you out of activate, help, or uninstall.",
+      },
+    ],
+  },
+  {
+    key: "connect",
+    title: "Connect",
+    summary:
+      "The profiles hospitals are asked for: FHIR, IHE exchange, payers, documents, lab instruments and imaging.",
+    items: [
+      {
+        name: "FHIR",
+        description:
+          "FHIR R4 and R5, in JSON and XML. A FHIR facade over the engine and bulk export. US Core 6.1.0 for Patient and vital signs, not a full US Core server.",
+      },
+      {
+        name: "Health information exchange",
+        description:
+          "IHE XDS.b, XCA, PIX, PDQ, MHD, PDQm and XUA, each proved against reference software (NIST's XDS Toolkit, OpenEMPI, HAPI FHIR). XCPD as an initiating gateway is built.",
+      },
+      {
+        name: "Documents",
+        description:
+          "C-CDA documents written from ADT messages. Direct secure messaging through your HISP, with delivery followed per recipient (built).",
+      },
+      {
+        name: "Payers",
+        description:
+          "X12 837 and 835, 270 and 271, 278 and CAQH CORE envelopes. Da Vinci PAS prior authorization over FHIR, checked against the PAS 2.0.1 profiles (built; a payer's live endpoint is still to come).",
+      },
+      {
+        name: "Lab instruments and imaging",
+        description:
+          "ASTM E1381 and E1394 from analyzers over TCP or a serial port, relayed or turned into HL7 ORU results. An imaging gateway: C-STORE over TLS, STOW-RS, and prior studies fetched by C-MOVE or C-GET.",
+      },
+      {
+        name: "Around the engine",
+        description:
+          "Sign-in through your own identity provider (OIDC), OpenTelemetry export proved against a stock collector, consent-aware routing for India's ABDM (built), and OpenHIM and DHIS2, proved live.",
       },
     ],
   },

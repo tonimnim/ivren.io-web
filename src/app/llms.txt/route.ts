@@ -22,7 +22,19 @@ Ivren is not an EHR, not a clinical application, and not a medical device. Clini
 
 ## Wire formats supported
 
-HL7 v2 (multiple versions, with an embedded data dictionary), FHIR R4, DICOM metadata and worklists, X12 claims envelopes, NCPDP pharmacy claims, and HL7 batch files (FHS/BHS). Transports performed by this build, all 24 of those a route may declare: MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server), TCP, serial and ASTM, plus internal route, timer and program steps. Each has met real server software (Apache CXF, vsftpd, OpenSSH, Dovecot, Kafka, RabbitMQ, ActiveMQ, IBM MQ, PostgreSQL, MySQL and SQL Server among them) except serial, proved over pseudo-terminals without hardware. ivren transports lists them.
+HL7 v2 (multiple versions, with an embedded data dictionary), FHIR R4 and R5 in JSON and XML, C-CDA, ASTM lab records, DICOM metadata and worklists, X12 claims, NCPDP pharmacy claims, and HL7 batch files (FHS/BHS), with LOINC, SNOMED CT, ICD-10 and RxNorm codes. Transports performed by this build, all 24 of those a route may declare: MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server), TCP, serial and ASTM, plus internal route, timer and program steps. Each has met real server software (Apache CXF, vsftpd, OpenSSH, Dovecot, Kafka, RabbitMQ, ActiveMQ, IBM MQ, PostgreSQL, MySQL and SQL Server among them) except serial, proved over pseudo-terminals without hardware. ivren transports lists them.
+
+## Standards and profiles
+
+"Proved" means tested against real software; "built" means built and tested in Ivren's own labs.
+
+- FHIR R4 and R5, a FHIR facade over the engine and bulk export; US Core 6.1.0 for Patient and vital signs (built).
+- IHE XDS.b, XCA, PIX, PDQ, MHD, PDQm and XUA (proved against NIST's XDS Toolkit, OpenEMPI and HAPI FHIR); XCPD initiating gateway (built).
+- C-CDA written from ADT messages (built). Direct secure messaging through a HISP (built).
+- X12 837/835, 270/271, 278 and CAQH CORE envelopes; Da Vinci PAS prior authorization, checked against the PAS 2.0.1 profiles (built).
+- ASTM E1381/E1394 lab instruments over TCP or serial, relayed or converted to HL7 ORU (built).
+- Imaging gateway: C-STORE over TLS, STOW-RS, prior studies by C-MOVE or C-GET (built).
+- OIDC sign-in; OpenTelemetry export (proved against a stock collector); consent-aware routing for ABDM (built); OpenHIM and DHIS2 (proved).
 
 ## Core capabilities
 
