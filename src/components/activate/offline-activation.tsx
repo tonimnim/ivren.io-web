@@ -132,14 +132,14 @@ export function OfflineActivation() {
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
               {issued.new_machine === false
-                ? "This machine already held a seat, so its licence was issued again and no new seat was used."
-                : "This machine took a seat on your organisation's licence."}
+                ? "This machine was already licensed, so its licence was issued again and it counts once."
+                : "This machine is now one of your organisation's licensed machines."}
             </p>
 
             <dl className="mt-5 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
               {seats !== null && issued.seats_in_use != null && (
                 <div>
-                  <dt className="text-ink-label">Licence seats in use</dt>
+                  <dt className="text-ink-label">Licensed machines</dt>
                   <dd className="mt-0.5 font-tabular text-ink">
                     {issued.seats_in_use} of {seats}
                   </dd>

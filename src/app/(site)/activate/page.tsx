@@ -91,7 +91,7 @@ export default function ActivatePage() {
                 Nothing. The request goes to the licence server and is cleared
                 from this page once the licence is issued; it is not saved in
                 this browser or on ivren.io. The licence server records the
-                activation, because that is what a seat is.
+                activation, because each one is a licensed machine.
               </p>
             </div>
 

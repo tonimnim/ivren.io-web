@@ -46,8 +46,8 @@ const FAQS = [
     ),
   },
   {
-    q: "Can we true-up seats mid-term?",
-    a: "Contact us; seat changes are prorated.",
+    q: "Can we add machines mid-term?",
+    a: "Contact us; changes are prorated.",
   },
   {
     q: "What happens to our data if we don't renew?",
@@ -78,8 +78,8 @@ export default function LicensingPage() {
               product; nothing about licensing requires it to be online.
             </li>
             <li>
-              Each activated machine holds one license seat, bound by a
-              privacy-preserving fingerprint — a hash of a few ordinary
+              Each activated machine is one of your plan&rsquo;s licensed
+              machines, bound by a privacy-preserving fingerprint — a hash of a few ordinary
               machine signals. The license server never learns hostnames or
               MAC addresses.
             </li>
@@ -96,9 +96,10 @@ export default function LicensingPage() {
             <li>
               Air-gapped machines never contact us. Ivren connects to
               ivren.io only when you activate online or use an AI feature,
-              and it never sends messages or patient data. An expired or
-              unlicensed install falls back to the free tier and never locks
-              the user out of{" "}
+              and it never sends messages or patient data. A paid licence
+              keeps working for 14 days after a missed online check; an
+              expired or unlicensed install falls back to the free tier and
+              never locks the user out of{" "}
               <code>activate</code>, <code>help</code>, or uninstall.
             </li>
           </ul>
@@ -135,7 +136,7 @@ export default function LicensingPage() {
 
         <Block title="Support, not a portal maze">
           <p>
-            License questions — seats, invoices, key rotation — go to{" "}
+            License questions — machines, invoices, key rotation — go to{" "}
             <a
               href={`mailto:${company.email}`}
               className="text-accent hover:text-accent-strong"

@@ -74,7 +74,7 @@ export default function SecurityPage() {
           </p>
           <p>
             What the hosted side does hold is the commercial relationship:
-            your organisation, its users and their roles, seats, licensing
+            your organisation, its users and their roles, machines, licensing
             and billing, and metadata about runs. That is the whole list.
           </p>
         </Block>

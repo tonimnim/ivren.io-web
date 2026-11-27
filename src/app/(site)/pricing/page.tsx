@@ -215,9 +215,8 @@ export default async function PricingPage() {
         </div>
 
         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-ink-secondary">
-          If a paid licence lapses, Ivren falls back to the free tier rather
-          than locking you out. The estate you mapped stays readable, because
-          it was always yours.
+          If the weekly online check is missed, a paid licence keeps working for 14 days. After that, or once it expires, Ivren falls back to the free tier: the estate stays readable, and the commands a paid licence adds, running the engine among them, refuse until it is renewed. The estate you mapped
+          was always yours.
         </p>
       </Section>
 

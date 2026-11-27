@@ -46,12 +46,13 @@ export default function LicensingActivationPage() {
         uninstall.
       </p>
 
-      <h2 id="seats">Seats and machine binding</h2>
+      <h2 id="seats">Machines and machine binding</h2>
       <p>
-        Seat licenses bind to a machine via a privacy-preserving fingerprint
+        A plan counts machines, never people. A machine licence binds to a
+        machine via a privacy-preserving fingerprint
         — hashed hardware signals. The license server never learns
-        hostnames or MAC addresses. A swapped network card does not cost a
-        seat (threshold matching). Site licenses exist with no machine
+        hostnames or MAC addresses. A swapped network card does not count as
+        a new machine (threshold matching). Site licenses exist with no machine
         binding, for fleet installs.
       </p>
     </div>
