@@ -4,13 +4,18 @@ import { PageHero } from "@/components/page-hero";
 import { Button } from "@/components/button";
 import { company } from "@/lib/company";
 import { pageMetadata } from "@/lib/seo";
-import { artifactHref, artifacts, installerRequestHref } from "@/lib/releases";
+import {
+  artifactHref,
+  artifacts,
+  comingSoon,
+  installerRequestHref,
+} from "@/lib/releases";
 
 export const metadata: Metadata = pageMetadata({
   title: "Download",
   path: "/download",
   description:
-    "Download Ivren for Windows 10 or 11 — the desktop app, console and engine in one, as a per-user installer or an MSI for managed deployment. No cloud requirement; it runs fully offline.",
+    "Download Ivren — the desktop app, console and engine in one. Windows now, as a per-user installer or an MSI for managed deployment; macOS, Linux and a server container are coming soon. No cloud requirement; it runs fully offline.",
 });
 
 const code = (s: string) => (
@@ -46,7 +51,7 @@ const FACTS = [
 ];
 
 const REQUIREMENTS = [
-  "Windows 10 or 11, x64",
+  "Windows 10 or 11, x64, for the builds published today",
   "The Microsoft Edge WebView2 runtime. It is part of Windows 11; on Windows 10 the installer adds it if it is missing, which needs a connection once — deploy WebView2 first on an air-gapped Windows 10 machine",
   "No administrator rights for the per-user installer",
 ];
@@ -143,6 +148,15 @@ export default function DownloadPage() {
             </tbody>
           </table>
         </div>
+        <h3 className="mt-10 text-lg font-medium text-ink">Coming soon</h3>
+        <ul className="mt-3 divide-y divide-hairline-soft text-sm">
+          {comingSoon.map((p) => (
+            <li key={p.label} className="flex gap-4 py-3">
+              <span className="w-32 shrink-0 text-ink">{p.label}</span>
+              <span className="text-ink-secondary">{p.detail}</span>
+            </li>
+          ))}
+        </ul>
         <p className="mt-4 text-sm text-ink-label">
           Every release ships an SHA-256 checksum alongside the artifact,
           and releases are signed with Ed25519 release manifests. Verify

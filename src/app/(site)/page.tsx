@@ -219,7 +219,8 @@ export default function Home() {
               Download Ivren.
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-secondary">
-              The desktop app for Windows. No internet required, and
+              The desktop app for Windows, with macOS and Linux coming
+              soon. No internet required, and
               air-gapped machines never contact us. The free tier maps the
               whole estate, with no account and no time limit.
             </p>

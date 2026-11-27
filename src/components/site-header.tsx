@@ -191,7 +191,7 @@ export function SiteHeader() {
                               Download Ivren
                             </span>
                             <span className="mt-0.5 block text-xs leading-relaxed text-ink-secondary">
-                              The desktop app for Windows. Runs offline;
+                              Windows now; macOS and Linux soon. Runs offline;
                               never sends patient data.
                             </span>
                           </Link>

@@ -163,7 +163,7 @@ export const softwareSchema = {
   applicationCategory: "HealthApplication",
   applicationSubCategory: "Healthcare interface engine",
   slogan: SITE_TAGLINE,
-  operatingSystem: "Windows 10, Windows 11",
+  operatingSystem: "Windows 10, Windows 11, macOS, Linux",
   softwareVersion: company.version,
   description: SITE_DESCRIPTION,
   url: SITE_URL,

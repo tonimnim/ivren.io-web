@@ -5,9 +5,9 @@ import { company } from "@/lib/company";
  * engine in one, built as a per-user installer and as an MSI for managed
  * deployment.
  *
- * Only builds that exist are listed. An operating system without a published
- * build is absent rather than marked "coming soon" — this page describes what
- * ships.
+ * Only published builds are artifacts. Ivren runs on Windows, macOS and
+ * Linux; a platform whose build is not published yet is listed as coming
+ * soon, never as available.
  */
 export type Artifact = {
   file: string;
@@ -25,6 +25,16 @@ export const artifacts: Artifact[] = [
     file: `Ivren_${company.version}_x64_en-US.msi`,
     label: "Windows MSI",
     detail: "For managed deployment across a fleet",
+  },
+];
+
+/** Platforms Ivren supports whose builds are not published yet. */
+export const comingSoon: { label: string; detail: string }[] = [
+  { label: "macOS", detail: "The desktop app as a .dmg" },
+  { label: "Linux desktop", detail: "The desktop app as .deb, .rpm and AppImage" },
+  {
+    label: "Linux server",
+    detail: "The engine as a container image, with a Helm chart for Kubernetes",
   },
 ];
 
