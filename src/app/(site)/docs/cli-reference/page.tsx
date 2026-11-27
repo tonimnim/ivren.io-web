@@ -2,16 +2,104 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "CLI reference" };
 
-const VERBS = [
-  { verb: "run", purpose: "Compare two output sets; decide PASS or FAIL.", network: "Never" },
-  { verb: "gate", purpose: "Decide whether a change may deploy.", network: "Never" },
-  { verb: "corpus", purpose: "Manage recorded traffic corpora.", network: "Never" },
-  { verb: "import", purpose: "Import engine configuration exports.", network: "Never" },
-  { verb: "parse", purpose: "Print an HL7 message's field tree with spec names.", network: "Never" },
-  { verb: "probe", purpose: "Show exactly what a connector would do, without doing it.", network: "Never" },
-  { verb: "versions", purpose: "Print version information.", network: "Never" },
-  { verb: "replay", purpose: "Replay a recorded corpus against approved, pinned, non-production targets.", network: "Only to approved non-production targets" },
-  { verb: "engine", purpose: "Run the local engine: queues, listeners, retry lanes.", network: "Yes — the interfaces it's configured to run" },
+// The groups and verbs of `ivren help`, in its order.
+const GROUPS: { title: string; verbs: [string, string][] }[] = [
+  {
+    title: "Start",
+    verbs: [
+      ["ui", "Open the console."],
+      ["activate", "Licence this machine, offline."],
+      ["version", "Print the version."],
+      ["docs", "Where the documentation is."],
+      ["install / uninstall", "Add Ivren to your PATH, or remove it."],
+    ],
+  },
+  {
+    title: "Engine and routes",
+    verbs: [
+      ["engine", "Run, start, stop and inspect the engine."],
+      ["plan", "Preview a route change."],
+      ["change", "Propose, review and approve a change."],
+      ["contract", "Pin a data contract."],
+      ["consent", "Consent rules and registry."],
+      ["table", "Map tables: import, export, coverage."],
+      ["program inspect", "What a program module imports and declares."],
+      ["mandated monthly", "State registry submissions."],
+    ],
+  },
+  {
+    title: "Test and compare",
+    verbs: [
+      ["run", "Compare two output sets: PASS or FAIL."],
+      ["gate", "Decide whether a change may deploy."],
+      ["replay", "Replay a corpus against approved targets, or re-run a recording through a route."],
+      ["shadow", "Diff a proposed route against the incumbent's recorded output."],
+      ["probe", "Dry-run a connector."],
+      ["corpus", "Message corpora: ingest and list."],
+      ["journey generate", "Synthetic patient journeys."],
+      ["kit", "Vendor self-test kit."],
+    ],
+  },
+  {
+    title: "Messages and formats",
+    verbs: [
+      ["parse", "Print a message's field tree."],
+      ["cda inspect", "Read a CDA document."],
+      ["versions", "Embedded HL7 versions."],
+      ["transports", "What this build can carry."],
+      ["formats", "What this build reads and writes."],
+      ["auth", "Supported authentication."],
+    ],
+  },
+  {
+    title: "Estate",
+    verbs: [
+      ["import", "Turn an engine export into an estate."],
+      ["spec", "Write an interface specification."],
+      ["posture", "Estate posture."],
+      ["certificates", "Certificate expiry."],
+      ["wire", "What the wire carried, and what it meant."],
+      ["capacity plan", "Size storage."],
+      ["terminology", "Whether the codes in use are still current."],
+      ["reconcile", "Charges sent against charges billed."],
+      ["report value", "Monthly value statement."],
+    ],
+  },
+  {
+    title: "Imaging",
+    verbs: [
+      ["imaging", "Imaging workflow assurance."],
+      ["dicom echo / worklist", "Check an imaging node."],
+    ],
+  },
+  {
+    title: "Audit and evidence",
+    verbs: [
+      ["audit verify / search", "The access audit."],
+      ["receipts verify", "Delivery receipts."],
+      ["evidence-pack", "Safety files: generate, verify, render."],
+      ["archive", "Governed S3 archive."],
+      ["retention", "Retention policy."],
+      ["continuity", "Continuity export."],
+    ],
+  },
+  {
+    title: "Packs, secrets, accounts",
+    verbs: [
+      ["packs", "Packs this build carries."],
+      ["registry", "Pull, install and activate signed packs."],
+      ["credential", "The credential store."],
+      ["account", "Local accounts."],
+    ],
+  },
+  {
+    title: "Orion",
+    verbs: [
+      ["ask", "Ask about the estate."],
+      ["explain", "Explain one interface."],
+      ["orion", "Grants and MCP."],
+    ],
+  },
 ];
 
 const EXIT_CODES = [
@@ -27,39 +115,72 @@ export default function CliReferencePage() {
     <div>
       <h1>CLI reference</h1>
       <p>
-        Every verb below is real and shipped. Most never touch the network
-        — only <code>replay</code> and <code>engine</code> do, and{" "}
-        <code>replay</code> refuses production-class targets structurally.
+        Every command <code>ivren help</code> lists. Run{" "}
+        <code>ivren help &lt;command&gt;</code> for its flags, and{" "}
+        <code>ivren help network</code> for exactly what leaves the machine.
       </p>
 
-      <h2 id="verbs">Verbs</h2>
-      <div className="overflow-x-auto">
-        <table className="min-w-[560px]">
-          <thead>
-            <tr>
-              <th>Verb</th>
-              <th>Purpose</th>
-              <th>Network</th>
-            </tr>
-          </thead>
-          <tbody>
-            {VERBS.map((v) => (
-              <tr key={v.verb}>
-                <td>
-                  <code>{v.verb}</code>
-                </td>
-                <td>{v.purpose}</td>
-                <td>{v.network}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {GROUPS.map((group) => (
+        <section key={group.title}>
+          <h2 id={group.title.toLowerCase().replace(/[^a-z]+/g, "-")}>
+            {group.title}
+          </h2>
+          <div className="overflow-x-auto">
+            <table className="min-w-[480px]">
+              <tbody>
+                {group.verbs.map(([verb, purpose]) => (
+                  <tr key={verb}>
+                    <td>
+                      <code>{verb}</code>
+                    </td>
+                    <td>{purpose}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
 
-      <h2 id="exit-codes">Exit-code vocabulary</h2>
+      <h2 id="network">What uses the network</h2>
       <p>
-        <code>ivren gate</code> uses a fixed exit-code vocabulary built for
-        CI pipelines. Missing evidence can never become PASS.
+        <code>run</code>, <code>corpus</code>, <code>import</code>,{" "}
+        <code>parse</code>, <code>gate</code>, <code>probe</code>,{" "}
+        <code>shadow</code>, <code>reconcile</code>, <code>receipts</code>,{" "}
+        <code>activate</code> and <code>versions</code> make no network call
+        of any kind. Licensing is offline: <code>activate</code> prints a
+        request you carry to ivren.io and opens no connection.
+      </p>
+      <ul>
+        <li>
+          <code>engine</code> delivers off the machine only to approved
+          targets, at their pinned addresses, over TLS or SSH; a production
+          target needs a second person&rsquo;s approval.
+        </li>
+        <li>
+          <code>replay</code> sends only to approved, pinned, non-production
+          targets.
+        </li>
+        <li>
+          <code>registry pull</code> reads a pack registry over HTTPS from a
+          pinned host, and <code>dicom</code> checks an approved imaging
+          node over TLS.
+        </li>
+        <li>
+          <code>ask</code>, <code>explain</code> and Orion reach Ivren&rsquo;s
+          control plane; message content is refused on the machine before a
+          connection opens.
+        </li>
+        <li>
+          OpenTelemetry export sends nothing until a collector is set, and
+          then only to it.
+        </li>
+      </ul>
+
+      <h2 id="exit-codes">Exit codes</h2>
+      <p>
+        One vocabulary across the CLI, built for CI pipelines. Missing
+        evidence can never become PASS.
       </p>
       <div className="overflow-x-auto">
         <table className="min-w-[320px]">
