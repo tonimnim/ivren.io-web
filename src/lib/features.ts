@@ -109,7 +109,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Shadow-run migration",
         description:
-          "Run a proposed Ivren route beside your existing engine on the same traffic, deliver nothing, and produce a signed divergence report: what Ivren would have sent versus what the incumbent actually sent, day by day, with any difference located to the exact field. Cut over one interface at a time when the report reads zero.",
+          "Run a proposed Ivren route over the same inbound messages your existing engine received, deliver nothing, and compare what Ivren would have sent with what the incumbent wrote out, in a signed divergence report that locates any difference to the exact field. Cut over one interface at a time when the report reads zero.",
       },
       {
         name: "Role-based access",

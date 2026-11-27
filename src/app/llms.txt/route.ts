@@ -31,7 +31,7 @@ HL7 v2 (multiple versions, with an embedded data dictionary), FHIR R4, DICOM met
 - Regression testing: \`ivren run\` compares two output sets and returns PASS or FAIL.
 - Deployment gate: \`ivren gate\` decides whether a change may deploy, using CI exit codes — 0 PASS, 1 FAIL, 2 could-not-complete, 3 INDETERMINATE, 4 REFUSED. Missing evidence can never become PASS.
 - Replay and probe: \`ivren replay\` replays a recorded corpus against approved non-production targets only; production-class targets are structurally refused. \`ivren probe\` shows what a connector would do without doing it.
-- Shadow-run migration: runs a proposed route beside the existing engine on the same traffic, delivers nothing, and produces a signed divergence report locating any difference to the exact field.
+- Shadow-run migration: runs a proposed route over the inbound messages the existing engine received, delivers nothing, and compares the result with what the incumbent wrote out, in a signed divergence report locating any difference to the exact field. There is no live tee into production traffic.
 - Local engine: durable queues with fsync-before-ack, retry lanes with backoff, dead-letter handling, and alert-on-silence when an expected feed goes quiet.
 - Charge reconciliation: counts charge messages at both ends and reports what did not arrive, by interface and by day.
 

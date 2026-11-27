@@ -3,21 +3,25 @@
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-const SCRIPT = `$ ivren shadow --route adt-to-billing --against mirth:adt_billing_channel --days 14
-Recording live traffic on adt-to-billing (read-only, delivers nothing)...
+// What the commands print, from cli/cmd/ivren shadow.go, run.go and gate.go.
+// The shadow run compares against the incumbent's written output; it
+// delivers nothing.
+const SCRIPT = `$ ivren shadow -route adt-to-billing.json -input adt-two-weeks/ \\
+    -reference billing=mirth-billing-out/ -signing-key cutover.key \\
+    -o adt-to-billing.shadow.json
+route            adt-to-billing
+offered          16940
+captured         16940 outbound(s) across 16940 consistent, 0 mismatched pair(s)
+unpaired         0 capture(s), 0 reference(s)
+divergences      0
+ivren shadow: signed divergence report written to adt-to-billing.shadow.json
 
-  day  1/14   matched 1,204   diverged 0
-  day  2/14   matched 1,180   diverged 0
-  day  7/14   matched 1,233   diverged 0
-  day 14/14   matched 1,241   diverged 0
-
-Divergence report written: adt-to-billing.report.json
-  messages compared   16,940
-  fields diverged      0
-  verdict              PASS - ready to cut over
-
-$ ivren gate --route adt-to-billing --evidence adt-to-billing.report.json
-PASS  (exit 0)`;
+$ ivren run mirth-billing-out/ ivren-billing-out/ -report-v2 billing.report.json
+$ ivren gate billing.report.json -policy cutover.policy.json
+IVREN GATE PASS
+  policy: cutover@1 sha256:9f2c…
+$ echo $?
+0`;
 
 const TYPE_MS = 18;
 const HOLD_MS = 6000;
