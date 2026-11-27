@@ -7,7 +7,7 @@ export default function QuickStartPage() {
   return (
     <div>
       <h1>Quick start</h1>
-      <p>Three steps. Your licence key comes from your ivren.io organisation; the engine needs no connection to run.</p>
+      <p>Five steps. Your licence key comes from your ivren.io organisation; the engine needs no connection to run.</p>
 
       <h2 id="download">Download</h2>
       <p>
@@ -22,6 +22,25 @@ export default function QuickStartPage() {
         The installer sets Ivren up for the signed-in user and needs no
         administrator rights. IT can push the MSI through its usual
         deployment tooling instead.
+      </p>
+
+      <h2 id="setup">Create the administrator</h2>
+      <p>
+        On first run Ivren asks you to create the first account, the
+        administrator: a username, a password, and a 6-digit code from an
+        authenticator app you scan in the same step. Nobody can register
+        themselves; the administrator adds colleagues later on the Access
+        screen. The engine does not start until this account exists.
+      </p>
+
+      <h2 id="activate">Activate</h2>
+      <p>
+        To run the engine, an owner or administrator opens Settings, presses{" "}
+        <strong>Activate this machine</strong> on the Licence card and enters
+        the licence key. A machine with no internet writes a request file
+        instead; bring it to <a href="/activate">ivren.io/activate</a> from
+        any connected computer and load the licence back. Mapping and
+        analysing an estate needs no licence.
       </p>
 
       <h2 id="open">Open Ivren</h2>

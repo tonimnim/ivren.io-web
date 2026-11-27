@@ -8,22 +8,44 @@ export default function ConsolePage() {
       <h1>The console</h1>
       <p>
         Ivren serves a local web console from the binary itself, bound to{" "}
-        <code>127.0.0.1</code> only. It never binds a public interface and
-        makes no external network requests.
+        <code>127.0.0.1</code> only. It never binds a public interface.
+        It reaches the network only for what you set up: online activation,
+        Orion, sign-in through your own identity provider, and the targets
+        your routes deliver to.
       </p>
 
       <h2 id="screens">Screens</h2>
+      <p>
+        Each person sees the screens their role can open. Among them:
+      </p>
       <ul>
         <li>
-          <strong>Overview</strong> — a health summary of the whole estate.
+          <strong>Estate</strong>: Overview, Fleet, Interfaces, Migration,
+          History, Drift, Terminology, Map, Assisted mapping and Packs.
         </li>
         <li>
-          <strong>Interfaces</strong> — every mapped interface, with a
-          detail panel for source, destinations, protocol, and impact.
+          <strong>Operations</strong>: Messages, Documents, Queues, Dead
+          letters, Alerts, Downtime, AI services, Routes, Targets, Engine, and
+          the Console, a terminal in tabs.
         </li>
         <li>
-          <strong>Live status</strong> — current state of anything Ivren is
-          running.
+          <strong>Assurance</strong>: Imaging, Runs &amp; gates, Shadow run,
+          Chaos, Wire and FHIR facade.
+        </li>
+        <li>
+          <strong>Money</strong>: Reconciliation, Claims and Value.
+        </li>
+        <li>
+          <strong>Compliance</strong>: Audit, Encryption, Consent, Patient
+          identity, Submissions, Health exchange, HIE documents, Receipts,
+          Evidence, Retention, Identity and Access.
+        </li>
+        <li>
+          <strong>System</strong>: Metrics, Continuity and Settings.
+        </li>
+        <li>
+          <strong>Orion</strong>, Ivren&rsquo;s assistant, beside every
+          screen.
         </li>
       </ul>
 
