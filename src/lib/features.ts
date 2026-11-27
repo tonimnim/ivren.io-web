@@ -119,6 +119,34 @@ export const featureGroups: FeatureGroup[] = [
     ],
   },
   {
+    key: "orion",
+    title: "Orion",
+    summary:
+      "Ivren's assistant, ready to use with every paid plan. Ivren provides the model; there is no key to bring.",
+    items: [
+      {
+        name: "Answers from what it looked up",
+        description:
+          "Orion answers from what it looked up and says when it does not know. Every answer lists its sources, and each statement is checked against them before it is shown.",
+      },
+      {
+        name: "Knows this installation",
+        description:
+          "Whether the engine is running, what routes and queues are doing, which alerts are open, what became a dead letter and where a message went, by its control id. Each person sees only what their own role can open.",
+      },
+      {
+        name: "Suggests, never acts",
+        description:
+          "Orion can suggest starting or stopping the engine, or a route change, which opens in the route editor for a person to plan and decide. It changes nothing by itself.",
+      },
+      {
+        name: "Message content stays home",
+        description:
+          "Every question and lookup is checked on the hospital's computer first, and a pasted HL7 message is refused. Conversations are kept on that computer, sealed with the installation's key.",
+      },
+    ],
+  },
+  {
     key: "money",
     title: "Money",
     summary:

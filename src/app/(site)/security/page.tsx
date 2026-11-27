@@ -81,8 +81,9 @@ export default function SecurityPage() {
 
         <Block title="The AI boundary">
           <p>
-            AI features are optional, off by default, and require the
-            customer to supply their own model API key.
+            Orion, Ivren&rsquo;s assistant, comes ready to use with every
+            paid plan. Ivren provides the model, so there is no key to bring
+            and no provider to choose. It answers only when someone asks it.
           </p>
           <p>
             What may cross to a model: run metadata, counts, field paths
