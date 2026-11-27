@@ -58,7 +58,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Wire-format depth",
         description:
-          "Parsers and conformance machinery for HL7 v2 (multiple versions), FHIR R4, DICOM metadata and worklists (pixel data is structurally never stored), X12 claims envelopes, NCPDP pharmacy claims, and HL7 batch files (FHS/BHS), plus database-to-database connector modeling. The transports this build performs are MLLP, HTTP and file in both directions, and HTTPS for delivery.",
+          "Parsers and conformance machinery for HL7 v2 (multiple versions), FHIR R4, DICOM metadata and worklists (pixel data is structurally never stored), X12 claims envelopes, NCPDP pharmacy claims, and HL7 batch files (FHS/BHS), plus database-to-database connector modeling. It performs every transport a route may declare: MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server), TCP, serial and ASTM.",
       },
     ],
   },
@@ -71,7 +71,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "The engine",
         description:
-          "MLLP, HTTP and file spool listeners inbound; filters and transforms through one durable, reviewed pipeline; fan-out over MLLP, HTTP, HTTPS and file. Behind it: fsync-before-ack queues, per-destination retry lanes with backoff, dead letters, replay and retention. SOAP with WS-Security and WS-Addressing, SFTP, STOMP and mail are built and tested beside them. ivren transports publishes what a route may declare separately from what this build performs — those are different sets, and collapsing them is how an integration promise becomes an outage.",
+          "Receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server), TCP, serial and ASTM; filters and transforms through one durable, reviewed pipeline; fan-out to every destination. Behind it: fsync-before-ack queues, per-destination retry lanes with backoff, dead letters, replay and retention. Each has met real server software (Apache CXF, vsftpd, OpenSSH, Dovecot, Kafka, RabbitMQ, ActiveMQ, IBM MQ, PostgreSQL, MySQL and SQL Server among them) except serial, proved over pseudo-terminals without hardware. Off the machine it delivers only to approved targets, pinned and over TLS.",
       },
       {
         name: "Alert-on-silence",

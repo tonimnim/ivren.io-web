@@ -44,7 +44,7 @@ const PROBLEMS = [
 const STANCES = [
   {
     title: "It moves the messages.",
-    body: "MLLP, HTTP and file spool inbound. HL7 v2 across twelve embedded dictionaries, plus FHIR, CDA, DICOM, X12 and NCPDP. Filters and transforms through one durable pipeline, then fan-out — with fsync-before-ack, dead letters, replay and retention behind it.",
+    body: "MLLP, HTTP, file, SFTP, SOAP, message brokers, databases, serial lines: 24 transports in all. HL7 v2 across twelve embedded dictionaries, plus FHIR, CDA, DICOM, X12 and NCPDP. Filters and transforms through one durable pipeline, then fan-out — with fsync-before-ack, dead letters, replay and retention behind it.",
   },
   {
     title: "It proves what it did.",

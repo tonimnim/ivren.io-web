@@ -12,7 +12,7 @@ const BODY = `# Ivren
 
 ## What it is
 
-Ivren is an interface engine, not a layer over one. It listens on MLLP, HTTP and a file spool, parses the healthcare wire formats below, runs filters and transforms through one durable reviewed pipeline, and fans out over MLLP, HTTP, HTTPS and file — with fsync-before-ack queues, dead letters, replay, retention, ACK semantics and a hash-chained audit trail.
+Ivren is an interface engine, not a layer over one. It receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server), TCP, serial and ASTM, parses the healthcare wire formats below, runs filters and transforms through one durable reviewed pipeline, and fans out — with fsync-before-ack queues, dead letters, replay, retention, ACK semantics and a hash-chained audit trail. Off the machine it delivers only to approved targets, pinned and over TLS, and a production target needs two people's approval.
 
 It also imports the configuration of an incumbent engine. That is a migration on-ramp — how a hospital leaves the engine it runs today — not what Ivren is.
 
@@ -22,7 +22,7 @@ Ivren is not an EHR, not a clinical application, and not a medical device. Clini
 
 ## Wire formats supported
 
-HL7 v2 (multiple versions, with an embedded data dictionary), FHIR R4, DICOM metadata and worklists, X12 claims envelopes, NCPDP pharmacy claims, and HL7 batch files (FHS/BHS). Transports performed by this build: MLLP, HTTP and file in both directions, and HTTPS for delivery. SFTP, STOMP and SOAP drivers are built and a route may declare them, but this build dispatches to none of the three; ivren transports publishes the declarable set and the performed set as separate columns. Database-to-database connector modelling is included.
+HL7 v2 (multiple versions, with an embedded data dictionary), FHIR R4, DICOM metadata and worklists, X12 claims envelopes, NCPDP pharmacy claims, and HL7 batch files (FHS/BHS). Transports performed by this build, all 24 of those a route may declare: MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server), TCP, serial and ASTM, plus internal route, timer and program steps. Each has met real server software (Apache CXF, vsftpd, OpenSSH, Dovecot, Kafka, RabbitMQ, ActiveMQ, IBM MQ, PostgreSQL, MySQL and SQL Server among them) except serial, proved over pseudo-terminals without hardware. ivren transports lists them.
 
 ## Core capabilities
 
