@@ -80,7 +80,7 @@ export function SiteFooter() {
             aria-hidden
             className="h-1.5 w-1.5 rounded-full bg-[#4ade80]/80"
           />
-          HL7 v2 · FHIR R4 · DICOM · X12 · NCPDP — runs offline, no
+          HL7 v2 · FHIR · CDA · ASTM · DICOM · X12 · NCPDP — runs offline, no
           telemetry, never sends patient data
         </div>
 

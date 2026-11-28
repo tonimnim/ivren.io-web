@@ -51,7 +51,7 @@ export const SITE_TITLE =
  * product.
  */
 export const SITE_DESCRIPTION =
-  "Ivren is a healthcare interface engine. It routes HL7 v2, FHIR R4 and R5 (JSON and XML), C-CDA, DICOM, X12, NCPDP and ASTM messages through one durable, audited pipeline — and unlike any other engine, shows you what it carried, what changed, and what a change would break before you ship it. Runs entirely on your own machine and works fully air-gapped.";
+  "Ivren is a healthcare interface engine. It routes HL7 v2, FHIR R4 and R5 (JSON and XML), C-CDA, DICOM, X12, NCPDP, ASTM and plain JSON messages through one durable, audited pipeline — and unlike any other engine, shows you what it carried, what changed, and what a change would break before you ship it. Runs entirely on your own machine and works fully air-gapped.";
 
 type PageSeoInput = {
   title: string;
@@ -171,7 +171,7 @@ export const softwareSchema = {
   publisher: { "@id": `${SITE_URL}/#organization` },
   featureList: [
     "24 transports: MLLP, HTTP(S), file, SFTP, FTPS, mail, SOAP, STOMP, AMQP, Kafka, IBM MQ, databases, TCP, serial and ASTM",
-    "HL7 v2 across twelve embedded dictionaries, plus FHIR, CDA, DICOM, X12 and NCPDP",
+    "HL7 v2 across twelve embedded dictionaries, plus FHIR R4 and R5, CDA, ASTM, plain JSON, DICOM, X12 and NCPDP",
     "Filters and transforms through one durable, reviewed pipeline",
     "Fan-out to every destination, off the machine only to approved, pinned targets",
     "Durable queue with fsync-before-ack, dead letters and replay",

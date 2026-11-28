@@ -991,7 +991,7 @@ export function MessageHero() {
       </figure>
 
       <div className="kicker mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 font-tabular">
-        <span className="text-white/60">HL7 v2 · FHIR R4 · DICOM · X12 · NCPDP</span>
+        <span className="text-white/60">HL7 v2 · FHIR · CDA · ASTM · DICOM · X12 · NCPDP</span>
         <span className="text-white/40">
           Runs offline · No telemetry · Never sends patient data
         </span>

@@ -13,7 +13,7 @@ const FAQS = [
   },
   {
     q: "Will it work with our EHR?",
-    a: "Ivren consumes standard healthcare wire formats — HL7 v2, FHIR R4 and R5 (JSON and XML), C-CDA, DICOM, X12, NCPDP and ASTM — rather than integrating with any specific EHR product. If your systems speak the standards, Ivren reads them; it is not certified by or affiliated with any EHR vendor, and we say that plainly.",
+    a: "Ivren consumes standard healthcare wire formats — HL7 v2, FHIR R4 and R5 (JSON and XML), C-CDA, DICOM, X12, NCPDP, ASTM and plain JSON — rather than integrating with any specific EHR product. If your systems speak the standards, Ivren reads them; it is not certified by or affiliated with any EHR vendor, and we say that plainly.",
   },
   {
     q: "What happens when my license expires?",
