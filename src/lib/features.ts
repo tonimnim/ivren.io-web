@@ -30,7 +30,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "The console",
         description:
-          "A local web console served by the binary itself, bound to 127.0.0.1 only: overview, interfaces with a detail panel, live status, and a health summary. One click loads bundled synthetic sample data so you can see the whole product without supplying a file. Keyboard-accessible, with no external network requests.",
+          "A local web console served by the binary itself, bound to 127.0.0.1 only. Its screens cover the estate, operations, assurance, money and compliance, and each person sees the ones their role can open. One click loads bundled synthetic sample data so you can see the whole product without supplying a file. Keyboard-accessible.",
       },
     ],
   },
