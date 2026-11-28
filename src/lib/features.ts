@@ -58,7 +58,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Wire-format depth",
         description:
-          "Parsers and conformance machinery for HL7 v2 (multiple versions), FHIR R4 and R5 in JSON and XML, C-CDA, ASTM lab records, DICOM metadata and worklists (studies are relayed, held encrypted only while in transit, never kept as an archive of record), X12 claims envelopes, NCPDP pharmacy claims, and HL7 batch files (FHS/BHS), with LOINC, SNOMED CT, ICD-10 and RxNorm codes, plus database-to-database connector modeling. It performs every transport a route may declare: MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server), TCP, serial and ASTM.",
+          "Parsers and conformance machinery for HL7 v2 (multiple versions), FHIR R4 and R5 in JSON and XML, C-CDA, ASTM lab records, DICOM metadata and worklists (studies are relayed, held encrypted only while in transit, never kept as an archive of record), X12 claims envelopes, NCPDP pharmacy claims, and HL7 batch files (FHS/BHS), with LOINC, SNOMED CT, ICD-10 and RxNorm codes, plus database-to-database connector modeling. It performs every transport a route may declare: MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server, and Oracle over TCPS), TCP, serial and ASTM.",
       },
     ],
   },
@@ -71,7 +71,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "The engine",
         description:
-          "Receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server), TCP, serial and ASTM; filters and transforms through one durable, reviewed pipeline; fan-out to every destination. Behind it: fsync-before-ack queues, per-destination retry lanes with backoff, dead letters, replay and retention. Each has met real server software (Apache CXF, vsftpd, OpenSSH, Dovecot, Kafka, RabbitMQ, ActiveMQ, IBM MQ, PostgreSQL, MySQL and SQL Server among them) except serial, proved over pseudo-terminals without hardware. Off the machine it delivers only to approved targets, pinned and over TLS.",
+          "Receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server, and Oracle over TCPS), TCP, serial and ASTM; filters and transforms through one durable, reviewed pipeline; fan-out to every destination. Behind it: fsync-before-ack queues, per-destination retry lanes with backoff, dead letters, replay and retention. Every transport that talks to a server has met real server software on one machine (Apache CXF, vsftpd, OpenSSH, GreenMail, Dovecot, Kafka, RabbitMQ, ActiveMQ, IBM MQ, PostgreSQL, MySQL, SQL Server and Oracle among them), not yet a vendor's sandbox or a production system. Serial was proved over pseudo-terminals without hardware; ASTM is built, and a real analyzer is still to come. Off the machine it delivers only to approved, pinned targets: over TLS or SSH, or in the clear by plain FTP or TCP to a target declared plaintext. A production target needs a second person's approval.",
       },
       {
         name: "Alert-on-silence",
@@ -124,7 +124,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Lab instruments and imaging",
         description:
-          "ASTM E1381 and E1394 from analyzers over TCP or a serial port, relayed or turned into HL7 ORU results. An imaging gateway: C-STORE over TLS, STOW-RS, and prior studies fetched by C-MOVE or C-GET.",
+          "ASTM E1381 and E1394 from analyzers over TCP or a serial port, relayed or turned into HL7 ORU results (built; a real analyzer is still to come). An imaging gateway: C-STORE over TLS, STOW-RS, and prior studies fetched by C-MOVE or C-GET.",
       },
       {
         name: "Around the engine",

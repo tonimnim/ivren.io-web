@@ -173,7 +173,7 @@ export const softwareSchema = {
     "24 transports: MLLP, HTTP(S), file, SFTP, FTPS, mail, SOAP, STOMP, AMQP, Kafka, IBM MQ, databases, TCP, serial and ASTM",
     "HL7 v2 across twelve embedded dictionaries, plus FHIR, CDA, DICOM, X12 and NCPDP",
     "Filters and transforms through one durable, reviewed pipeline",
-    "Fan-out to every destination, off the machine only to approved, pinned TLS targets",
+    "Fan-out to every destination, off the machine only to approved, pinned targets",
     "Durable queue with fsync-before-ack, dead letters and replay",
     "Hash-chained audit trail and role-based access control",
     "Deployment gate with CI exit codes (PASS, FAIL, INDETERMINATE, REFUSED)",
