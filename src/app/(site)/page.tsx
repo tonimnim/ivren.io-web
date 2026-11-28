@@ -122,8 +122,8 @@ export default function Home() {
               A deployment gate a pipeline can trust.
             </h2>
             <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-secondary">
-              Exit codes with no ambiguity: 0 PASS · 1 FAIL · 3
-              INDETERMINATE · 4 REFUSED. An answer your CI doesn&rsquo;t
+              Exit codes with no ambiguity: 0 PASS · 1 FAIL · 2 could not
+              complete · 3 INDETERMINATE · 4 REFUSED. An answer your CI doesn&rsquo;t
               understand is an answer it refuses to deploy — and missing
               evidence can never become PASS.
             </p>

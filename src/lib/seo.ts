@@ -176,7 +176,7 @@ export const softwareSchema = {
     "Fan-out to every destination, off the machine only to approved, pinned targets",
     "Durable queue with fsync-before-ack, dead letters and replay",
     "Hash-chained audit trail and role-based access control",
-    "Deployment gate with CI exit codes (PASS, FAIL, INDETERMINATE, REFUSED)",
+    "Deployment gate with CI exit codes (PASS, FAIL, could not complete, INDETERMINATE, REFUSED)",
     "Interface estate inventory correlated across mixed engines",
     "Certificate expiry and unencrypted-feed detection",
     "Migration on-ramp: imports an incumbent engine's configuration",
