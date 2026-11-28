@@ -168,6 +168,16 @@ export default function CliReferencePage() {
           node over TLS.
         </li>
         <li>
+          <code>imaging</code> runs the imaging gateway, which receives and
+          forwards DICOM over TLS and fetches prior studies from an archive,
+          and a test archive that holds synthetic studies only.
+        </li>
+        <li>
+          <code>credential udap-register</code> registers with a UDAP server
+          through an approved target; nothing else in{" "}
+          <code>credential</code> uses the network.
+        </li>
+        <li>
           <code>ask</code>, <code>explain</code> and Orion reach Ivren&rsquo;s
           control plane; message content is refused on the machine before a
           connection opens.
