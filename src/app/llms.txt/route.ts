@@ -16,7 +16,11 @@ Ivren is an interface engine, not a layer over one. It receives and delivers ove
 
 It also imports the configuration of an incumbent engine. That is a migration on-ramp — how a hospital leaves the engine it runs today — not what Ivren is.
 
-Ivren is a desktop app — the console and the engine in one — for Windows, macOS and Linux. Windows 10/11 x64 builds are published; macOS (.dmg), Linux (.deb, .rpm, AppImage) and a Linux server container with a Helm chart are coming soon. It requires no cloud service and no internet connection to run; an ivren.io organisation issues the licence key. Air-gapped machines never contact ivren.io; Ivren connects only when you activate online or use an AI feature, and it never sends messages or patient data. It serves a local web console bound to 127.0.0.1 only. Version ${company.version}.
+Ivren is a desktop app — the console and the engine in one — for Windows, macOS and Linux. Windows 10/11 x64 installers ${
+  company.downloadUrl
+    ? "are published"
+    : "are sent on request, with no public download yet"
+}; macOS (.dmg), Linux (.deb, .rpm, AppImage) and a Linux server container with a Helm chart are coming soon. It requires no cloud service and no internet connection to run; an ivren.io organisation issues the licence key. Air-gapped machines never contact ivren.io; Ivren connects only when you activate online or use an AI feature, and it never sends messages or patient data. It serves a local web console bound to 127.0.0.1 only. Version ${company.version}.
 
 Ivren is not an EHR, not a clinical application, and not a medical device. Clinicians do not use it. Its users are hospital IT and integration teams, and revenue-cycle, compliance, and health-information-management staff.
 

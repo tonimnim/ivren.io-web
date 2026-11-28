@@ -51,7 +51,7 @@ const FACTS = [
 ];
 
 const REQUIREMENTS = [
-  "Windows 10 or 11, x64, for the builds published today",
+  "Windows 10 or 11, x64, for the Windows installers",
   "The Microsoft Edge WebView2 runtime. It is part of Windows 11; on Windows 10 the installer adds it if it is missing, which needs a connection once — deploy WebView2 first on an air-gapped Windows 10 machine",
   "No administrator rights for the per-user installer",
 ];
