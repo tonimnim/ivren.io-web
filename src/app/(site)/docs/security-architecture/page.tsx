@@ -24,7 +24,7 @@ export default function SecurityArchitecturePage() {
       <h2 id="ai-boundary">The AI boundary</h2>
       <p>
         Orion, Ivren&rsquo;s assistant, comes ready to use with every paid
-        plan: Ivren provides the model, so there is no key to bring and no
+        plan, on a machine activated online: Ivren provides the model, so there is no key to bring and no
         provider to choose. What may cross to a model: run
         metadata, counts, field paths, tokenised values, verdicts. What may
         never cross: raw or partial message content, untokenised values,

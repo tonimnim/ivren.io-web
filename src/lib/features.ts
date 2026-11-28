@@ -160,7 +160,7 @@ export const featureGroups: FeatureGroup[] = [
     key: "orion",
     title: "Orion",
     summary:
-      "Ivren's assistant, ready to use with every paid plan. Ivren provides the model; there is no key to bring.",
+      "Ivren's assistant, ready to use with every paid plan on a machine activated online. Ivren provides the model; there is no key to bring.",
     items: [
       {
         name: "Answers from what it looked up",

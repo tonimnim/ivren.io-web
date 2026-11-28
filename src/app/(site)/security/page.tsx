@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Security",
   path: "/security",
   description:
-    "How Ivren draws its data boundary: nothing is uploaded, there is no telemetry, air-gapped machines never contact us, credentials in imported exports are stripped, and optional AI features are gated so raw message content never leaves the machine.",
+    "How Ivren draws its data boundary: nothing is uploaded, there is no telemetry, air-gapped machines never contact us, credentials in imported exports are stripped, and Orion is gated so raw message content never leaves the machine.",
 });
 
 function Block({
@@ -82,7 +82,7 @@ export default function SecurityPage() {
         <Block title="The AI boundary">
           <p>
             Orion, Ivren&rsquo;s assistant, comes ready to use with every
-            paid plan. Ivren provides the model, so there is no key to bring
+            paid plan, on a machine activated online. Ivren provides the model, so there is no key to bring
             and no provider to choose. It answers only when someone asks it.
           </p>
           <p>

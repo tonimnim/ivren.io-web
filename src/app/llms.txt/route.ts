@@ -49,7 +49,7 @@ HL7 v2 (multiple versions, with an embedded data dictionary), FHIR R4 and R5 in 
 
 ## Privacy and security posture
 
-Nothing is uploaded, and there is no telemetry. Files are read in one process on the customer's machine. Passwords found inside imported engine exports are stripped at import and reported for rotation. Orion, Ivren's assistant, comes ready to use with every paid plan: Ivren provides the model, so the customer brings no key and chooses no provider. It shows the sources each answer rests on and says when it does not know; field paths, counts and verdicts may cross to a model, but raw message content, untokenised values and free-text clinical fields never may — enforced by two independent gates that fail closed. Ivren is designed for HIPAA-regulated environments; it makes no certification claims.
+Nothing is uploaded, and there is no telemetry. Files are read in one process on the customer's machine. Passwords found inside imported engine exports are stripped at import and reported for rotation. Orion, Ivren's assistant, comes ready to use with every paid plan, on a machine activated online: Ivren provides the model, so the customer brings no key and chooses no provider. It shows the sources each answer rests on and says when it does not know; field paths, counts and verdicts may cross to a model, but raw message content, untokenised values and free-text clinical fields never may — enforced by two independent gates that fail closed. Ivren is designed for HIPAA-regulated environments; it makes no certification claims.
 
 ## Licensing
 

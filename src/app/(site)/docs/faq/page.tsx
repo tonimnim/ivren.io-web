@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     q: "Can it run with no internet?",
-    a: "Yes. The console is served locally and never binds a public interface. The only feature that ever needs a network is the optional, off-by-default AI integration.",
+    a: "Yes. The console is served locally and never binds a public interface, and the engine runs with no connection. Orion needs one, because Ivren provides its model, and it answers on a machine activated online; an air-gapped machine activates with a request file instead.",
   },
 ];
 
