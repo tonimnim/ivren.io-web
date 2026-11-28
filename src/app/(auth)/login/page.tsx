@@ -8,14 +8,14 @@ export const metadata: Metadata = pageMetadata({
   title: "Sign in",
   path: "/login",
   description:
-    "Sign in to your Ivren organisation to manage licences, seats, and users.",
+    "Sign in to your Ivren organisation to manage licences, machines, and users.",
 });
 
 export default function LoginPage() {
   return (
     <AuthShell
       title="Sign in"
-      intro="Manage licences, seats, and users."
+      intro="Manage licences, machines, and users."
       footer={
         <>
           No organisation yet?{" "}
