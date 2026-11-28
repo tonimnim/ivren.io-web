@@ -17,8 +17,9 @@ export default function SecurityArchitecturePage() {
         customer&rsquo;s machine. There is no telemetry. Air-gapped machines never contact us; Ivren connects to ivren.io only when you activate online or use an AI feature, and it never sends messages or patient data. Passwords found inside imported exports are stripped at
         import and reported for rotation — they never render in the UI.
         The message archive, when the engine runs interfaces, is the only
-        component holding raw message content; it lives on customer-managed
-        storage with customer-held encryption keys.
+        component holding raw message content. It lives on the customer&rsquo;s
+        disk; customer-managed storage with customer-held encryption keys
+        (S3-compatible, envelope encryption) is built for it.
       </p>
 
       <h2 id="ai-boundary">The AI boundary</h2>
