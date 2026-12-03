@@ -41,6 +41,16 @@ export default function LicensingActivationPage() {
         sends messages or patient data.
       </p>
       <p>
+        A lapse never stops patient traffic. Routes already deployed keep
+        running, and restart after a reboot, with approved production
+        delivery; the engine prints a notice when it starts. Commands that
+        change the estate or that a paid licence adds, such as deploying,
+        adding a route, replay and gates, refuse with exit code 4, REFUSED,
+        until a new licence is installed. A licence that carries a continuity
+        date, 30 days after expiry, keeps Ivren&rsquo;s support until then;
+        after it, routes keep running without updates or support.
+      </p>
+      <p>
         An expired or unlicensed install never locks the user out of{" "}
         <code>activate</code>, <code>help</code>, <code>version</code>, or
         uninstall.

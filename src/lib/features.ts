@@ -91,7 +91,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Offline licensing",
         description:
-          "License keys with air-gapped activation: an activation request can be carried out on paper or USB and the signed license pasted back. An expired license never locks you out of activate, help, or uninstall.",
+          "License keys with air-gapped activation: an activation request can be carried out on paper or USB and the signed license pasted back. A lapse never stops deployed routes, and never locks you out of activate, help, or uninstall.",
       },
     ],
   },

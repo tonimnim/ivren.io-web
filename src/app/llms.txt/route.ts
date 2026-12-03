@@ -57,7 +57,7 @@ Nothing is uploaded, and there is no telemetry. Files are read in one process on
 
 ## Licensing
 
-The free tier maps and analyses the whole estate — offline, with no account and no time limit. Paid plans run the engine and are priced per site, per year: Pilot for a single hospital, Network for hospital groups, Enterprise for health systems; current prices are at https://ivren.io/pricing. Licences are signed keys verified locally; activation works fully air-gapped, with a request file brought to https://ivren.io/activate from any connected computer. A paid licence keeps working for 14 days after a missed online check; an expired licence falls back to the free tier, where paid commands refuse until renewal, and never blocks activation, help, or uninstall. Plans count machines, never people.
+The free tier maps and analyses the whole estate — offline, with no account and no time limit. Paid plans run the engine and are priced per site, per year: Pilot for a single hospital, Network for hospital groups, Enterprise for health systems; current prices are at https://ivren.io/pricing. Licences are signed keys verified locally; activation works fully air-gapped, with a request file brought to https://ivren.io/activate from any connected computer. A lapse never stops patient traffic: when a licence expires, routes already deployed keep running and restart after a reboot, while changes (deploying, adding a route, replay, gates) refuse until a new licence is installed. Where a licence carries a continuity date, 30 days after expiry, support runs until then; after it, routes keep running without updates or support. An expired licence never blocks activation, help, or uninstall. Plans count machines, never people.
 
 ## Contact
 

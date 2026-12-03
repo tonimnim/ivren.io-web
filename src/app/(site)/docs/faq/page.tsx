@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: "What happens when my license expires?",
-    a: "A paid licence keeps working for 14 days after a missed online check. After that, or once it expires, Ivren falls back to the free tier: the estate stays readable, and the commands a paid licence adds refuse with exit code 4, REFUSED, saying why, until it is renewed. It never locks you out of activate, help, version, or uninstall.",
+    a: "A lapse never stops patient traffic. Routes already deployed keep running, and restart after a reboot. Changes, such as deploying or adding a route, replay and gates, refuse with exit code 4, REFUSED, until a new licence is installed. The estate stays readable and the console opens. The same holds when an online licence goes unconfirmed past its 14 days of grace. It never locks you out of activate, help, version, or uninstall.",
   },
   {
     q: "Can it run with no internet?",

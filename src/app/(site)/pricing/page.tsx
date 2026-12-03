@@ -215,7 +215,7 @@ export default async function PricingPage() {
         </div>
 
         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-ink-secondary">
-          If the weekly online check is missed, a paid licence keeps working for 14 days. After that, or once it expires, Ivren falls back to the free tier: the estate stays readable, and the commands a paid licence adds, running the engine among them, refuse until it is renewed. The estate you mapped
+          A lapse never stops patient traffic. When a licence expires, or an online licence goes unconfirmed past its 14 days of grace, routes already deployed keep running and restart after a reboot. Changes refuse until a new licence is installed: deploying, adding a route, replay and gates. Where a licence carries a continuity date, 30 days after expiry, support runs until then; after it, routes keep running without updates or support. The estate you mapped
           was always yours.
         </p>
       </Section>

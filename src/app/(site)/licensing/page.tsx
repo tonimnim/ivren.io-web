@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     q: "What happens to our data if we don't renew?",
-    a: "Nothing. Everything lives on your machines. The product's licensed verbs stop; your data never does.",
+    a: "Nothing. Everything lives on your machines. Deployed routes keep running; changes refuse until a new licence is installed.",
   },
 ];
 
@@ -96,10 +96,10 @@ export default function LicensingPage() {
             <li>
               Air-gapped machines never contact us. Ivren connects to
               ivren.io only when you activate online or use an AI feature,
-              and it never sends messages or patient data. A paid licence
-              keeps working for 14 days after a missed online check; an
-              expired or unlicensed install falls back to the free tier and
-              never locks the user out of{" "}
+              and it never sends messages or patient data. A lapse never
+              stops patient traffic: deployed routes keep running, and
+              changes refuse until a new licence is installed. An expired or
+              unlicensed install never locks the user out of{" "}
               <code>activate</code>, <code>help</code>, or uninstall.
             </li>
           </ul>
