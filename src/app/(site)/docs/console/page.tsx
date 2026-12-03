@@ -29,8 +29,7 @@ export default function ConsolePage() {
           the Console, a terminal in tabs.
         </li>
         <li>
-          <strong>Assurance</strong>: Imaging, Runs &amp; gates, Shadow run,
-          Chaos, Wire and FHIR facade.
+          <strong>Assurance</strong>: Imaging, Shadow run and FHIR facade.
         </li>
         <li>
           <strong>Money</strong>: Reconciliation, Claims and Value.
@@ -41,7 +40,7 @@ export default function ConsolePage() {
           Evidence, Retention, Identity and Access.
         </li>
         <li>
-          <strong>System</strong>: Metrics, Continuity and Settings.
+          <strong>System</strong>: Settings.
         </li>
         <li>
           <strong>Orion</strong>, Ivren&rsquo;s assistant, beside every
