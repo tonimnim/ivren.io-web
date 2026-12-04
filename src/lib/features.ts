@@ -51,6 +51,11 @@ export const featureGroups: FeatureGroup[] = [
           "ivren replay replays a recorded corpus against approved, pinned, non-production targets only — a production-class target is structurally refused. ivren probe shows exactly what a connector would do without doing it.",
       },
       {
+        name: "Route bundles",
+        description:
+          "Move routes from a test installation to production as one signed bundle, carrying the maps, data contracts and consent policies they pin and never a credential or a message. Nothing runs until the bundle is planned and applied, and on production a second person approves it first (built).",
+      },
+      {
         name: "Message tooling",
         description:
           "ivren parse prints an HL7 message's field tree with spec names, backed by an embedded HL7 dictionary spanning multiple versions.",
