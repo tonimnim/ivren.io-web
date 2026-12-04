@@ -19,6 +19,7 @@ const GROUPS: { title: string; verbs: [string, string][] }[] = [
     verbs: [
       ["engine", "Run, start, stop and inspect the engine."],
       ["plan", "Preview a route change."],
+      ["routes", "Name who may send; move routes to production."],
       ["change", "Propose, review and approve a change."],
       ["contract", "Pin a data contract."],
       ["consent", "Consent rules and registry."],
@@ -55,6 +56,7 @@ const GROUPS: { title: string; verbs: [string, string][] }[] = [
     title: "Estate",
     verbs: [
       ["import", "Turn an engine export into an estate."],
+      ["migrate draft", "Draft routes from an estate, never deployed."],
       ["spec", "Write an interface specification."],
       ["posture", "Estate posture."],
       ["certificates", "Certificate expiry."],
@@ -81,6 +83,9 @@ const GROUPS: { title: string; verbs: [string, string][] }[] = [
       ["archive", "Governed S3 archive."],
       ["retention", "Retention policy."],
       ["continuity", "Continuity export."],
+      ["backup", "Back up the installation: key, create, verify."],
+      ["restore", "Restore a backup, here or on a new machine."],
+      ["export open", "Open a sealed message export with its key."],
     ],
   },
   {
