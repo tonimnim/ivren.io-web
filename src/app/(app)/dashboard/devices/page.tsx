@@ -10,7 +10,7 @@ import { getMe } from "@/lib/me";
 import { readLicence } from "@/lib/licence";
 import { formatDate } from "@/lib/format";
 
-export const metadata = { title: "Devices", robots: { index: false } };
+export const metadata = { title: "Machines", robots: { index: false } };
 
 /** The holders of licensing.manage — the roles the API lets mint a key. */
 const KEY_ROLES = ["owner", "admin"];
@@ -26,14 +26,14 @@ export default async function DevicesPage() {
   return (
     <>
       <PageHeader
-        title="Devices"
+        title="Machines"
         description="Every machine running Ivren under this organisation's licence, and how each one is activated."
       />
 
       {licence.kind === "unavailable" && (
         <div className="mb-6">
           <Notice tone="warn" title="Licensing is unavailable on our side">
-            No machine can be activated right now, online or offline, and seat
+            No machine can be activated right now, online or offline, and machine
             counts can&apos;t be read until it is back. This is ours to fix;
             the page recovers by itself when it is.
           </Notice>

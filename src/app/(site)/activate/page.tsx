@@ -105,7 +105,7 @@ export default function ActivatePage() {
                   href="/dashboard/devices"
                   className="text-accent hover:text-accent-strong"
                 >
-                  Devices
+                  Machines
                 </Link>
                 . The free tier needs no key at all.
               </p>

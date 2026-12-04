@@ -24,7 +24,7 @@ const LICENCE_FILE = "licence.txt";
 /**
  * The air-gapped half of activation: a request in, a licence out.
  *
- * Shared by the public /activate page and the dashboard's Devices screen, so
+ * Shared by the public /activate page and the dashboard's Machines screen, so
  * there is one implementation of the flow the desktop app sends people to.
  */
 export function OfflineActivation() {

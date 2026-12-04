@@ -37,7 +37,7 @@ export const dashboardNav: NavBand[] = [
         label: "Overview",
         icon: "LayoutDashboard",
         path: "/dashboard",
-        caption: "Your organisation, its seats and its licence",
+        caption: "Your organisation, its machines and its licence",
       },
       {
         id: "people",
@@ -62,7 +62,7 @@ export const dashboardNav: NavBand[] = [
     items: [
       {
         id: "devices",
-        label: "Devices",
+        label: "Machines",
         icon: "Monitor",
         path: "/dashboard/devices",
         caption: "Every machine running Ivren, and how each is activated",

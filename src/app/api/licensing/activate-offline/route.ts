@@ -63,8 +63,8 @@ function messageFor(status: number, error: unknown): string {
       const detail = detailOf(error) as { seats?: unknown } | undefined;
       const seats = typeof detail?.seats === "number" ? detail.seats : null;
       return seats === null
-        ? "Every seat on this licence is in use. Contact us to move a seat to this machine."
-        : `All ${seats} seats on this licence are in use. Contact us to move a seat to this machine.`;
+        ? "Every machine on this licence is in use. Contact us to move one to this machine."
+        : `All ${seats} machines on this licence are in use. Contact us to move one to this machine.`;
     }
     case 422:
       return "The machine details in that request couldn't be read. Generate a fresh request on that machine and try again.";

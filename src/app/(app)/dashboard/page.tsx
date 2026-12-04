@@ -120,14 +120,14 @@ export default async function OverviewPage() {
       title: "Mint the licence key",
       body: "What each machine presents when it activates. It is shown once.",
       href: "/dashboard/devices",
-      cta: "Devices",
+      cta: "Machines",
       done: entitled?.keyIssued ?? false,
     },
     {
       title: "Activate your first machine",
       body: "The machine writes an activation request; bring it to ivren.io/activate from any connected computer.",
       href: "/dashboard/devices",
-      cta: "Devices",
+      cta: "Machines",
       done: (entitled?.seatsInUse ?? 0) > 0,
     },
     {
