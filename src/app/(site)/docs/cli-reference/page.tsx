@@ -160,7 +160,7 @@ export default function CliReferencePage() {
         <li>
           <code>engine</code> delivers off the machine only to approved
           targets, at their pinned addresses, over TLS or SSH, or in the clear
-          by plain FTP or TCP to a target declared plaintext; a production
+          by plain FTP, TCP or ASTM to a target declared plaintext; a production
           target needs a second person&rsquo;s approval.
         </li>
         <li>

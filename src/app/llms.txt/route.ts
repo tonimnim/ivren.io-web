@@ -12,7 +12,7 @@ const BODY = `# Ivren
 
 ## What it is
 
-Ivren is an interface engine, not a layer over one. It receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server, and Oracle over TCPS), TCP, serial and ASTM, parses the healthcare wire formats below, runs filters and transforms through one durable reviewed pipeline, and fans out — with fsync-before-ack queues, dead letters, replay, retention, ACK semantics and a hash-chained audit trail. Off the machine it delivers only to approved, pinned targets: over TLS or SSH, or in the clear by plain FTP or TCP to a target declared plaintext. A production target needs two people's approval.
+Ivren is an interface engine, not a layer over one. It receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server, and Oracle over TCPS), TCP, serial and ASTM, parses the healthcare wire formats below, runs filters and transforms through one durable reviewed pipeline, and fans out — with fsync-before-ack queues, dead letters, replay, retention, ACK semantics and a hash-chained audit trail. Off the machine it delivers only to approved, pinned targets: over TLS or SSH, or in the clear by plain FTP, TCP or ASTM to a target declared plaintext. A production target needs two people's approval.
 
 It also imports the configuration of an incumbent engine, drafts an Ivren route for each channel that carries and names why the others don't; a draft runs nothing until someone plans and applies it. That is a migration on-ramp — how a hospital leaves the engine it runs today — not what Ivren is.
 
@@ -36,7 +36,7 @@ HL7 v2 (multiple versions, with an embedded data dictionary), FHIR R4 and R5 in 
 - IHE XDS.b, XCA, PIX, PDQ, MHD, PDQm and XUA (proved against NIST's XDS Toolkit, OpenEMPI and HAPI FHIR); XCPD initiating gateway (built).
 - C-CDA written from ADT messages (built). Direct secure messaging through a HISP (built).
 - X12 837/835, 270/271, 278 and CAQH CORE envelopes; Da Vinci PAS prior authorization, checked against the PAS 2.0.1 profiles (built).
-- ASTM E1381/E1394 lab instruments over TCP or serial, relayed or converted to HL7 ORU (built).
+- ASTM E1381/E1394 lab instruments over TCP or serial, both ways on one link: results relayed or converted to HL7 ORU, HL7 ORM and OML orders sent as ASTM (built; a real analyzer is still owed).
 - Imaging gateway: C-STORE over TLS, STOW-RS, prior studies by C-MOVE or C-GET (built).
 - OIDC sign-in (proved against Keycloak); OpenTelemetry export (proved against a stock collector); Prometheus metrics, on this machine by default (built); consent-aware routing for ABDM (built); the audit trail to a SIEM as IHE ATNA or JSON over syslog inside TLS (built, not yet run against a SIEM product); OpenHIM and DHIS2 (proved).
 
