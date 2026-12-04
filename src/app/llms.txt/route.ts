@@ -38,7 +38,7 @@ HL7 v2 (multiple versions, with an embedded data dictionary), FHIR R4 and R5 in 
 - X12 837/835, 270/271, 278 and CAQH CORE envelopes; Da Vinci PAS prior authorization, checked against the PAS 2.0.1 profiles (built).
 - ASTM E1381/E1394 lab instruments over TCP or serial, relayed or converted to HL7 ORU (built).
 - Imaging gateway: C-STORE over TLS, STOW-RS, prior studies by C-MOVE or C-GET (built).
-- OIDC sign-in (proved against Keycloak); OpenTelemetry export (proved against a stock collector); consent-aware routing for ABDM (built); the audit trail to a SIEM as IHE ATNA or JSON over syslog inside TLS (built, not yet run against a SIEM product); OpenHIM and DHIS2 (proved).
+- OIDC sign-in (proved against Keycloak); OpenTelemetry export (proved against a stock collector); Prometheus metrics, on this machine by default (built); consent-aware routing for ABDM (built); the audit trail to a SIEM as IHE ATNA or JSON over syslog inside TLS (built, not yet run against a SIEM product); OpenHIM and DHIS2 (proved).
 
 ## Core capabilities
 
