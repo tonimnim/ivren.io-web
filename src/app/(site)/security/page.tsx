@@ -117,6 +117,11 @@ export default function SecurityPage() {
               every sensitive view and change recorded.
             </li>
             <li>
+              Every listener names the senders it accepts. One listening off
+              the machine with no list, or in the clear without declaring it,
+              refuses to start.
+            </li>
+            <li>
               The audit trail can go to your SIEM as IHE ATNA or JSON over
               syslog inside TLS (built; not yet run against a SIEM product).
             </li>
