@@ -162,7 +162,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Import an existing estate",
         description:
-          "Ivren reads the configuration exports of the engine you run today and builds the estate model from them. Nobody else reads anyone else's configuration — each engine knows only its own channels — which is what makes leaving one normally a rewrite.",
+          "Ivren reads the configuration exports of the engine you run today and builds the estate model from them. Nobody else reads anyone else's configuration — each engine knows only its own channels — which is what makes leaving one normally a rewrite. For each channel Ivren says whether it carries, drafts an Ivren route for those that do and names why the others don't. A draft runs nothing until someone plans it on the Routes screen or shadows it.",
       },
       {
         name: "Shadow-run migration",

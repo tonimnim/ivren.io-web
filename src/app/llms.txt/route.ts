@@ -14,7 +14,7 @@ const BODY = `# Ivren
 
 Ivren is an interface engine, not a layer over one. It receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server, and Oracle over TCPS), TCP, serial and ASTM, parses the healthcare wire formats below, runs filters and transforms through one durable reviewed pipeline, and fans out — with fsync-before-ack queues, dead letters, replay, retention, ACK semantics and a hash-chained audit trail. Off the machine it delivers only to approved, pinned targets: over TLS or SSH, or in the clear by plain FTP or TCP to a target declared plaintext. A production target needs two people's approval.
 
-It also imports the configuration of an incumbent engine. That is a migration on-ramp — how a hospital leaves the engine it runs today — not what Ivren is.
+It also imports the configuration of an incumbent engine, drafts an Ivren route for each channel that carries and names why the others don't; a draft runs nothing until someone plans and applies it. That is a migration on-ramp — how a hospital leaves the engine it runs today — not what Ivren is.
 
 Ivren is a desktop app — the console and the engine in one — for Windows, macOS and Linux. Windows 10/11 x64 installers ${
   company.downloadUrl
