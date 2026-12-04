@@ -149,7 +149,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Around the engine",
         description:
-          "Sign-in through your own identity provider (OIDC, proved against Keycloak), OpenTelemetry export proved against a stock collector, consent-aware routing for India's ABDM (built), and OpenHIM and DHIS2, proved live.",
+          "Sign-in through your own identity provider (OIDC, proved against Keycloak), OpenTelemetry export proved against a stock collector, consent-aware routing for India's ABDM (built), the audit trail sent to your SIEM as IHE ATNA or JSON over syslog inside TLS (built, not yet run against a SIEM product), and OpenHIM and DHIS2, proved live.",
       },
     ],
   },

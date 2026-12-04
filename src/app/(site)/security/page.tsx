@@ -116,6 +116,10 @@ export default function SecurityPage() {
               detection, behind server-side role-based access control —
               every sensitive view and change recorded.
             </li>
+            <li>
+              The audit trail can go to your SIEM as IHE ATNA or JSON over
+              syslog inside TLS (built; not yet run against a SIEM product).
+            </li>
           </ul>
           <p className="border-t border-hairline-soft pt-4 font-mono text-sm text-ink">
             &ldquo;We do not claim what we cannot prove.&rdquo;
