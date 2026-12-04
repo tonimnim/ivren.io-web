@@ -84,6 +84,11 @@ export const featureGroups: FeatureGroup[] = [
           "On Windows Server the engine runs as its own Windows service, restarting after a failure and draining before shutdown, so it keeps running with nobody signed in (built). On Linux the ivren-engine package runs it under systemd as its own user, verified on Debian 13 and on Rocky Linux 9 and 10 with SELinux enforcing; the package is coming soon.",
       },
       {
+        name: "Backup and restore",
+        description:
+          "ivren backup copies a whole installation: queues, dead letters, the message archive, routes, credentials, the audit trail and the licence. ivren restore puts it back in a fresh folder and delivers what was queued. Neither needs a licence. Proved in a sandbox: 200 messages queued at the backup, every one delivered after the restore.",
+      },
+      {
         name: "Alert-on-silence",
         description:
           "An alert when an expected feed goes quiet — the failure nobody notices, because an empty queue and a green dashboard look identical to a healthy one.",

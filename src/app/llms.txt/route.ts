@@ -50,6 +50,7 @@ HL7 v2 (multiple versions, with an embedded data dictionary), FHIR R4 and R5 in 
 - Shadow-run migration: runs a proposed route over the inbound messages the existing engine received, delivers nothing, and compares the result with what the incumbent wrote out, in a signed divergence report locating any difference to the exact field. There is no live tee into production traffic.
 - Local engine: durable queues with fsync-before-ack, retry lanes with backoff, dead-letter handling, and alert-on-silence when an expected feed goes quiet.
 - Failover pair: two engines on one shared state folder, active and standby; the standby takes over when the active stops or its lease lapses, and nothing acknowledged is lost. Proved on one machine (40 kills and suspends, nothing lost), not yet across two servers.
+- Backup and restore: \`ivren backup\` copies a whole installation (queues, dead letters, archive, routes, credentials, audit trail, licence) and \`ivren restore\` puts it back and delivers what was queued; neither needs a licence.
 - Charge reconciliation: counts charge messages at both ends and reports what did not arrive, by interface and by day.
 
 ## Privacy and security posture
