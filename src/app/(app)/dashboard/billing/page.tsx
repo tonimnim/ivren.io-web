@@ -145,7 +145,10 @@ export default async function BillingPage() {
           {billing.status && FAILED.has(billing.status) && (
             <div className="mb-6">
               <Notice tone="warn" title="The last payment didn't go through">
-                Contact us to update the payment method and keep the plan.{" "}
+                Contact us to update the payment method and keep the plan. A
+                lapse never stops patient traffic: routes already deployed keep
+                running, and changes refuse until a new licence is
+                installed.{" "}
                 <a href={quoteHref} className="text-accent hover:text-accent-strong">
                   Email us
                 </a>
@@ -191,6 +194,11 @@ export default async function BillingPage() {
             <StatTile
               label={billing.cancelledAt ? "Ends" : "Renews"}
               value={billing.periodEnd ? formatDate(billing.periodEnd) : "—"}
+              hint={
+                billing.cancelledAt
+                  ? "Deployed routes keep running after it"
+                  : undefined
+              }
               icon="Calendar"
             />
           </section>

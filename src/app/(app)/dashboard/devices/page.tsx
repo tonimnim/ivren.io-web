@@ -84,7 +84,7 @@ export default async function DevicesPage() {
           <StatTile
             label="Licence period ends"
             value={licence.periodEnd ? formatDate(licence.periodEnd) : "—"}
-            hint="After it, machines fall back to the free tier"
+            hint="Deployed routes keep running after it; changes refuse"
             icon="Calendar"
           />
         </section>
