@@ -34,7 +34,8 @@ export const comingSoon: { label: string; detail: string }[] = [
   { label: "Linux desktop", detail: "The desktop app as .deb, .rpm and AppImage" },
   {
     label: "Linux server",
-    detail: "The engine as a container image, with a Helm chart for Kubernetes",
+    detail:
+      "The engine as an ivren-engine .deb or .rpm under systemd, or a container image with a Helm chart for Kubernetes",
   },
 ];
 

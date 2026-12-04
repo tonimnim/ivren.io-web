@@ -79,6 +79,11 @@ export const featureGroups: FeatureGroup[] = [
           "Two engines share one state folder, one active and one standby. The standby takes over when the active stops or stops renewing its lease, and the old active steps down by itself. Nothing acknowledged is lost; a message in flight at the failure may arrive twice. Proved on one machine by 40 kills and suspends with nothing lost; not yet run across two servers.",
       },
       {
+        name: "Runs as a service",
+        description:
+          "On Windows Server the engine runs as its own Windows service, restarting after a failure and draining before shutdown, so it keeps running with nobody signed in (built). On Linux the ivren-engine package runs it under systemd as its own user, verified on Debian 13 and on Rocky Linux 9 and 10 with SELinux enforcing; the package is coming soon.",
+      },
+      {
         name: "Alert-on-silence",
         description:
           "An alert when an expected feed goes quiet — the failure nobody notices, because an empty queue and a green dashboard look identical to a healthy one.",
