@@ -111,7 +111,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Message search & resend",
         description:
-          "Search the archive by time, interface, and type, and resend from the console — with a permission model that separates metadata, masked view, full view, and export.",
+          "Search the archive by time, outcome and control id, or a route's messages by patient identifier, and resend one copy to its destination. A message opens masked. The full view, and an export of up to 200 messages, each need a reason and a second person's approval, last 30 minutes and are watermarked; an export is sealed under a key shown once (built).",
       },
       {
         name: "Offline licensing",
