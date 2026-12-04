@@ -74,6 +74,11 @@ export const featureGroups: FeatureGroup[] = [
           "Receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server, and Oracle over TCPS), TCP, serial and ASTM; filters and transforms through one durable, reviewed pipeline; fan-out to every destination. Behind it: fsync-before-ack queues, per-destination retry lanes with backoff, dead letters, replay and retention. Every transport that talks to a server has met real server software on one machine (Apache CXF, vsftpd, OpenSSH, GreenMail, Dovecot, Kafka, RabbitMQ, ActiveMQ, IBM MQ, PostgreSQL, MySQL, SQL Server and Oracle among them), not yet a vendor's sandbox or a production system. Serial was proved over pseudo-terminals without hardware; ASTM is built, and a real analyzer is still to come. Off the machine it delivers only to approved, pinned targets: over TLS or SSH, or in the clear by plain FTP or TCP to a target declared plaintext. A production target needs a second person's approval.",
       },
       {
+        name: "Failover pair",
+        description:
+          "Two engines share one state folder, one active and one standby. The standby takes over when the active stops or stops renewing its lease, and the old active steps down by itself. Nothing acknowledged is lost; a message in flight at the failure may arrive twice. Proved on one machine by 40 kills and suspends with nothing lost; not yet run across two servers.",
+      },
+      {
         name: "Alert-on-silence",
         description:
           "An alert when an expected feed goes quiet — the failure nobody notices, because an empty queue and a green dashboard look identical to a healthy one.",
