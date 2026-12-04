@@ -101,7 +101,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Alert-on-silence",
         description:
-          "An alert when an expected feed goes quiet — the failure nobody notices, because an empty queue and a green dashboard look identical to a healthy one.",
+          "An alert when an expected feed goes quiet — the failure nobody notices, because an empty queue and a green dashboard look identical to a healthy one. Each alert and its clear can go to email, a webhook, Slack or PagerDuty (built).",
       },
       {
         name: "Transforms",
