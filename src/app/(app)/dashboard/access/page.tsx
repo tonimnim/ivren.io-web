@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { PageHeader, EmptyState } from "@/components/app/page-header";
 import { VerdictBadge } from "@/components/app/verdict-badge";
 import { RoleBadge } from "@/components/app/role-badge";
@@ -19,7 +18,7 @@ export const metadata = { title: "Access log", robots: { index: false } };
 
 export default async function AccessPage() {
   const me = await getMe();
-  if (!me) redirect("/login");
+  if (!me) return null;
   const token = await getSession();
 
   const { data, error } = await controlPlane.GET("/auth/access/events", {

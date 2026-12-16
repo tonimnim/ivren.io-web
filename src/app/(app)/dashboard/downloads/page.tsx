@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Download } from "lucide-react";
 import { PageHeader } from "@/components/app/page-header";
 import { Notice } from "@/components/app/notice";
@@ -19,7 +18,7 @@ export const metadata = { title: "Downloads", robots: { index: false } };
 
 export default async function DownloadsPage() {
   const me = await getMe();
-  if (!me) redirect("/login");
+  if (!me) return null;
 
   const published = artifacts.some((a) => artifactHref(a.file) !== null);
 

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Check } from "lucide-react";
 import { PageHeader } from "@/components/app/page-header";
 import { StatTile } from "@/components/app/stat-tile";
@@ -81,7 +80,7 @@ function licenceTile(licence: LicenceState) {
 
 export default async function OverviewPage() {
   const me = await getMe();
-  if (!me) redirect("/login");
+  if (!me) return null;
   const token = await getSession();
 
   const [licence, usage] = await Promise.all([

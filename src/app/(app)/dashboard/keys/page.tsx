@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { PageHeader, EmptyState } from "@/components/app/page-header";
 import {
   Table,
@@ -17,7 +16,7 @@ export const metadata = { title: "API keys", robots: { index: false } };
 
 export default async function KeysPage() {
   const me = await getMe();
-  if (!me) redirect("/login");
+  if (!me) return null;
   const token = await getSession();
 
   const { data, error } = await controlPlane.GET("/auth/keys", {

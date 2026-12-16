@@ -5,7 +5,8 @@ import { TopBar } from "@/components/app/top-bar";
 import { CommandPalette } from "@/components/app/command-palette";
 import { Toaster } from "@/components/ui/sonner";
 import { visibleBands } from "@/lib/dashboard-nav";
-import { getMe } from "@/lib/me";
+import { Notice } from "@/components/app/notice";
+import { readMe } from "@/lib/me";
 
 /**
  * The console shell: exactly one viewport tall, with the rail fixed and
@@ -17,8 +18,10 @@ export default async function AppLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const me = await getMe();
-  if (!me) redirect("/login");
+  const state = await readMe();
+  if (state.kind === "signed-out") redirect("/login");
+  if (state.kind === "unavailable") return <Unreachable />;
+  const me = state.me;
 
   const bands = visibleBands(me.sections ?? [], me.role ?? null);
 
@@ -43,6 +46,26 @@ export default async function AppLayout({
 
       <CommandPalette bands={bands} />
       <Toaster position="bottom-right" />
+    </div>
+  );
+}
+
+/** The shell when ivren.io can't reach its control plane. Still signed in. */
+function Unreachable() {
+  return (
+    <div className="app-surface flex h-svh flex-col overflow-hidden bg-surface">
+      <div className="flex h-14 shrink-0 items-center border-b border-hairline bg-paper px-4">
+        <Logo size="rail" href="/dashboard" />
+      </div>
+      <main id="main" className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto max-w-2xl p-4 sm:p-6">
+          <Notice tone="warn" title="ivren.io can't reach its server right now">
+            You are still signed in. This is ours to fix; refresh in a
+            minute. Ivren on your machines keeps delivering messages: it
+            doesn&apos;t need ivren.io to run.
+          </Notice>
+        </div>
+      </main>
     </div>
   );
 }

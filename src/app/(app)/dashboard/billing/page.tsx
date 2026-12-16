@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { PageHeader, EmptyState } from "@/components/app/page-header";
 import { Notice } from "@/components/app/notice";
 import { StatTile } from "@/components/app/stat-tile";
@@ -86,7 +85,7 @@ function sitesFor(seats: number | null, plan: Plan | null) {
 
 export default async function BillingPage() {
   const me = await getMe();
-  if (!me) redirect("/login");
+  if (!me) return null;
   const token = await getSession();
 
   const [billing, plans] = await Promise.all([

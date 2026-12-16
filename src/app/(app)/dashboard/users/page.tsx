@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { PageHeader, EmptyState } from "@/components/app/page-header";
 import { RoleBadge } from "@/components/app/role-badge";
 import { RoleSelect } from "@/components/app/role-select";
@@ -24,7 +23,7 @@ const MANAGER_ROLES = ["owner", "admin"];
 
 export default async function UsersPage() {
   const me = await getMe();
-  if (!me) redirect("/login");
+  if (!me) return null;
   const token = await getSession();
 
   const { data, error } = await controlPlane.GET("/auth/users", {
