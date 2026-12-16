@@ -40,7 +40,7 @@ function stateLabel(m: Machine) {
   return { text: "Removed", cls: "border-hairline bg-surface text-ink-secondary" };
 }
 
-// Whether a revoked machine has checked in since, and so has stopped.
+// Whether a revoked machine has checked in since, and so was told.
 function stateHint(m: Machine) {
   if (m.state === "active") return m.activated_at ? `Activated ${formatDate(m.activated_at)}` : null;
   if (m.state === "lapsed") return `Licence expired ${formatDate(m.expires_at)}`;
@@ -48,7 +48,7 @@ function stateHint(m: Machine) {
     m.last_checked_in_at &&
     m.revoked_at &&
     Date.parse(m.last_checked_in_at) > Date.parse(m.revoked_at);
-  return told ? "Stopped at its last check-in" : "Stops at its next check-in";
+  return told ? "Told at its last check-in" : "Changes stop at its next check-in";
 }
 
 export function MachinesTable({
