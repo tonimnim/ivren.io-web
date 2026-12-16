@@ -4,10 +4,13 @@ import { PageHeader } from "@/components/app/page-header";
 import { StatTile } from "@/components/app/stat-tile";
 import { Notice } from "@/components/app/notice";
 import { MintKey } from "@/components/app/mint-key";
+import { EmptyState } from "@/components/app/page-header";
+import { MachinesTable } from "@/components/app/machines-table";
 import { OfflineActivation } from "@/components/activate/offline-activation";
 import { getSession } from "@/lib/session";
 import { getMe } from "@/lib/me";
 import { readLicence } from "@/lib/licence";
+import { readMachines } from "@/lib/machines";
 import { formatDate } from "@/lib/format";
 
 export const metadata = { title: "Machines", robots: { index: false } };
@@ -20,7 +23,10 @@ export default async function DevicesPage() {
   if (!me) redirect("/login");
   const token = await getSession();
 
-  const licence = await readLicence(token!);
+  const [licence, machines] = await Promise.all([
+    readLicence(token!),
+    readMachines(token!),
+  ]);
   const mayMint = KEY_ROLES.includes(me.role ?? "");
 
   return (
@@ -90,6 +96,33 @@ export default async function DevicesPage() {
         </section>
       )}
 
+      {licence.kind !== "unavailable" && machines.kind === "list" && (
+        <section className="mb-6 overflow-hidden rounded-xl border border-hairline bg-paper">
+          {machines.machines.length === 0 ? (
+            <EmptyState
+              title="No machines yet"
+              body="A machine appears here when it activates with the licence key."
+            />
+          ) : (
+            <MachinesTable machines={machines.machines} mayManage={mayMint} />
+          )}
+          {machines.truncated && (
+            <p className="border-t border-hairline px-5 py-3 text-[12.5px] text-ink-label">
+              Older removed machines are not shown.
+            </p>
+          )}
+        </section>
+      )}
+
+      {licence.kind !== "unavailable" && machines.kind === "unavailable" && (
+        <div className="mb-6">
+          <Notice tone="warn" title="The machine list is unavailable on our side">
+            The counts above still hold. This is ours to fix; the list comes
+            back by itself.
+          </Notice>
+        </div>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]">
         <section className="min-w-0 rounded-xl border border-hairline bg-paper p-5 sm:p-6">
           <h2 className="text-[15px] font-medium text-ink">
@@ -119,11 +152,21 @@ export default async function DevicesPage() {
             </section>
           )}
 
-          <Notice title="The machine list isn't available yet">
-            Each machine&apos;s name, site, version and last check-in arrive
-            with the device registry, along with removing a machine. Until
-            then, the count above is how many machines are activated.
-          </Notice>
+          {machines.kind === "missing" && (
+            <Notice title="The machine list isn't available yet">
+              Each machine&apos;s version and last check-in, and removing a
+              machine, arrive with the next update of ivren.io. Until then,
+              the count above is how many machines are activated.
+            </Notice>
+          )}
+
+          {machines.kind === "list" && (
+            <Notice title="Names and sites aren't reported yet">
+              Machines report their version and check-in time, not a name or
+              a site. Match one by the licence id in its Settings, under
+              Licence.
+            </Notice>
+          )}
         </div>
       </div>
     </>
