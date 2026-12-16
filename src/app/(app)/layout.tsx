@@ -3,6 +3,7 @@ import { Logo } from "@/components/logo";
 import { RailLinks } from "@/components/app/rail-links";
 import { TopBar } from "@/components/app/top-bar";
 import { CommandPalette } from "@/components/app/command-palette";
+import { Toaster } from "@/components/ui/sonner";
 import { visibleBands } from "@/lib/dashboard-nav";
 import { getMe } from "@/lib/me";
 
@@ -41,6 +42,7 @@ export default async function AppLayout({
       </div>
 
       <CommandPalette bands={bands} />
+      <Toaster position="bottom-right" />
     </div>
   );
 }
