@@ -7,18 +7,16 @@
  * the brand blue on that first letter ties the word to the mark.
  */
 export function Wordmark({
-  onDark = false,
   className = "",
 }: {
-  onDark?: boolean;
   className?: string;
 }) {
   return (
     <span
       className={`font-display font-semibold tracking-[-0.045em] lowercase ${className}`}
     >
-      <span className={onDark ? "text-[#7cc4f5]" : "text-accent"}>i</span>
-      <span className={onDark ? "text-white" : "text-ink"}>vren</span>
+      <span className="text-accent">i</span>
+      <span className="text-ink">vren</span>
     </span>
   );
 }

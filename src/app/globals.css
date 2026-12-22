@@ -1,41 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  /*
-   * Canvas carries a 1% cool tint rather than pure #fff: low-alpha blue
-   * blooms go grey against pure white, and hairlines have nothing to sit
-   * against. Pure white is reserved for elevated surfaces.
-   */
-  --color-canvas: #fbfcfe;
-  --color-paper: #ffffff;
-  --color-surface: #f4f6f9;
-  --color-surface-2: #edf0f4;
+  /* Pure black page; elevation is a slightly lighter black, never a shadow. */
+  --color-canvas: #000000;
+  --color-paper: #0c0c0c;
+  --color-surface: #0f0f0f;
+  --color-surface-2: #191919;
 
   /* Structure */
-  --color-hairline: #e2e5ea;
-  --color-hairline-soft: #edeff2;
+  --color-hairline: #262626;
+  --color-hairline-soft: #1b1b1b;
 
   /* Ink */
-  --color-ink: #14181d;
-  --color-ink-secondary: #4a525b;
-  --color-ink-label: #6f7883;
+  --color-ink: #f5f5f5;
+  --color-ink-secondary: #a3a3a3;
+  --color-ink-label: #8a8a8a;
 
-  /* Brand accent (from the Ivren mark) */
-  --color-accent: #0d63b3;
-  --color-accent-strong: #0a4f8f;
-  --color-accent-soft: #e8f1fa;
+  /*
+   * Two blues. `accent` is a fill that carries white text at 4.5:1; as text
+   * on black it would be too dark, so `text-accent` resolves to the lighter
+   * `accent-ink` through the text-color namespace below.
+   */
+  --color-accent: #386cf4;
+  --color-accent-strong: #2c5ce0;
+  --color-accent-ink: #7aa5ff;
+  --color-accent-ink-strong: #a9c5ff;
+  --color-accent-soft: #0d1830;
 
   /* Status */
-  --color-ok: #1a6f45;
-  --color-ok-soft: #e5f3ea;
-  --color-warn: #6f4e00;
-  --color-warn-soft: #faf1dc;
-  --color-flag: #9d3419;
-  --color-flag-soft: #fbe9e4;
+  --color-ok: #4ade80;
+  --color-ok-soft: #0b2415;
+  --color-warn: #fbbf24;
+  --color-warn-soft: #291e07;
+  --color-flag: #f87171;
+  --color-flag-soft: #2c1111;
 
   /* Terminal / code */
-  --color-terminal-bg: #14181d;
-  --color-terminal-ink: #e8eaed;
+  --color-terminal-bg: #0c0c0c;
+  --color-terminal-ink: #e5e5e5;
 
   --spacing-page: 1.5rem;
 }
@@ -53,6 +55,8 @@
   --color-accent: var(--color-accent);
   --color-accent-strong: var(--color-accent-strong);
   --color-accent-soft: var(--color-accent-soft);
+  --text-color-accent: var(--color-accent-ink);
+  --text-color-accent-strong: var(--color-accent-ink-strong);
   --color-ok: var(--color-ok);
   --color-ok-soft: var(--color-ok-soft);
   --color-warn: var(--color-warn);
@@ -62,7 +66,7 @@
   --color-terminal-bg: var(--color-terminal-bg);
   --color-terminal-ink: var(--color-terminal-ink);
 
-  /* One utilitarian sans family site-wide; mono for technical strings. */
+  /* One family everywhere, dashboard included; mono for technical strings. */
   --font-sans: var(--font-inter);
   --font-display: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
@@ -190,33 +194,91 @@ body {
   font-feature-settings: "tnum" 1;
 }
 
-/*
- * Display weight stays at 500–600, never 700. Current references in this
- * category sit at 300–500; heavy hero type is the clearest dated tell.
- */
 h1,
 h2,
 h3,
 h4 {
   font-family: var(--font-sans);
   letter-spacing: -0.022em;
-  font-weight: 550;
+  font-weight: 600;
 }
 
-/* Monospace kicker — an engineering signal where a pill badge would read as marketing. */
+/*
+ * Display sizes. Large type is set tight and solid; the size does the work
+ * that eyebrows, rules and backgrounds would do elsewhere.
+ */
+.display-xl,
+.display-lg,
+.display-md,
+.display-sm {
+  font-weight: 600;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.display-xl {
+  font-size: clamp(4rem, 13.5vw, 11.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+
+.display-lg {
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.display-md {
+  font-size: clamp(2.125rem, 4.4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.042em;
+}
+
+.display-sm {
+  font-size: clamp(1.625rem, 2.4vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+}
+
+/* The second line of a two-line heading steps in, where there is room. */
+.step-in {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .step-in {
+    padding-left: 1.1em;
+  }
+}
+
+/* Body lead: gray, with the phrases that matter in full ink. */
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  color: var(--color-ink-secondary);
+  text-wrap: pretty;
+}
+
+.lead strong,
+.statement strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.statement {
+  font-size: clamp(1.75rem, 4.4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: #6b6b6b;
+}
+
+/* A quiet label inside the interactive demo and dense panels. */
 .kicker {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.17em;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--color-ink-label);
-}
-
-/* Kicker color override for dark surfaces — declared after .kicker so the
- * unlayered cascade resolves in its favor. */
-.kicker-dark {
-  color: rgb(255 255 255 / 0.6);
 }
 
 .text-pretty {
@@ -227,126 +289,14 @@ h4 {
   font-variant-numeric: tabular-nums;
 }
 
-/*
- * Faint blueprint grid. Masked so it never touches a section edge —
- * that mask is what separates this from a graph-paper background.
- */
-.bg-grid {
-  background-image:
-    linear-gradient(90deg, rgba(20, 24, 29, 0.045) 1px, transparent 1px),
-    linear-gradient(rgba(20, 24, 29, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(
-    115% 85% at 50% 0%,
-    #000 28%,
-    transparent 72%
-  );
-  mask-image: radial-gradient(115% 85% at 50% 0%, #000 28%, transparent 72%);
-}
-
-@media (max-width: 640px) {
-  .bg-grid {
-    background-size: 48px 48px;
-  }
-}
-
-/*
- * Brand bloom. Multi-stop with an ease-out ramp — a two-stop radial
- * falls off linearly and the eye reads that as a visible ring edge.
- * Every stop terminates on the brand hue at zero alpha rather than the
- * `transparent` keyword, which resolves to transparent black and casts
- * grey over large fills. Centers sit off-canvas so this reads as
- * atmosphere rather than a light source.
- */
-/*
- * The home hero: a full-bleed, center-lit field of the brand blue —
- * light type sits on top. One hue, several tints; the "light source"
- * sits behind the content, vignetting toward the edges.
- */
-.bg-hero-deep {
-  background-color: #071b2e;
-  background-image:
-    /* center light source */
-    radial-gradient(
-        62% 56% at 50% 36%,
-        rgb(64 148 220 / 0.5) 0%,
-        rgb(38 116 190 / 0.3) 35%,
-        rgb(20 90 160 / 0.12) 60%,
-        rgb(20 90 160 / 0) 80%
-      ),
-    /* upper-left light tint */
-    radial-gradient(
-        45% 40% at 16% 10%,
-        rgb(124 196 245 / 0.16) 0%,
-        rgb(124 196 245 / 0) 70%
-      ),
-    /* upper-right depth */
-    radial-gradient(
-        50% 45% at 86% 16%,
-        rgb(13 99 179 / 0.38) 0%,
-        rgb(13 99 179 / 0) 72%
-      ),
-    linear-gradient(180deg, #082036 0%, #071b2e 55%, #061627 100%);
-}
-
-/*
- * Footer field — same family as the hero, lit from the top (the page
- * above is the light source), settling to near-black at the bottom.
- */
-.bg-footer-deep {
-  background-color: #061627;
-  background-image:
-    radial-gradient(
-        70% 55% at 50% 0%,
-        rgb(38 116 190 / 0.28) 0%,
-        rgb(20 90 160 / 0.12) 40%,
-        rgb(20 90 160 / 0) 72%
-      ),
-    linear-gradient(180deg, #082036 0%, #061627 45%, #040d18 100%);
-}
-
-/* Blueprint grid for the deep hero — white lines, same edge mask. */
-.bg-grid-dark {
-  background-image:
-    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(
-    115% 85% at 50% 0%,
-    #000 28%,
-    transparent 72%
-  );
-  mask-image: radial-gradient(115% 85% at 50% 0%, #000 28%, transparent 72%);
-}
-
-@media (max-width: 640px) {
-  .bg-grid-dark {
-    background-size: 48px 48px;
-  }
-}
-
-/* Lighter bloom for interior page headers. */
-.bg-bloom-soft {
-  background: radial-gradient(
-    52% 58% at 84% 0%,
-    rgb(13 99 179 / 0.11) 0%,
-    rgb(13 99 179 / 0.06) 32%,
-    rgb(13 99 179 / 0.022) 58%,
-    rgb(13 99 179 / 0) 84%
-  );
-}
-
 .prose-docs h1 {
-  font-size: 2rem;
-  line-height: 1.15;
-  margin-bottom: 0.75rem;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.042em;
+  margin-bottom: 1.25rem;
 }
 
-.prose-docs > p:first-of-type {
-  font-size: 1.125rem;
-  color: var(--color-ink-secondary);
-  margin-bottom: 2.5rem;
-}
+
 
 .prose-docs h2 {
   font-size: 1.375rem;
@@ -356,10 +306,23 @@ h4 {
   border-top: 1px solid var(--color-hairline-soft);
 }
 
-.prose-docs h2:first-of-type {
+.prose-docs h1 + p + h2,
+.prose-docs h1 + p + section > h2,
+.prose-docs h1 + p + div > h2 {
   margin-top: 0;
   padding-top: 0;
   border-top: none;
+}
+
+/* In base, so a link that sets its own colour keeps it. */
+@layer base {
+  .prose-docs a {
+    color: var(--color-accent-ink);
+  }
+
+  .prose-docs a:hover {
+    color: var(--color-accent-ink-strong);
+  }
 }
 
 .prose-docs h3 {
@@ -372,6 +335,12 @@ h4 {
   margin-top: 1rem;
   line-height: 1.75;
   color: var(--color-ink-secondary);
+}
+
+.prose-docs h1 + p {
+  font-size: 1.125rem;
+  color: var(--color-ink-secondary);
+  margin-bottom: 2.5rem;
 }
 
 .prose-docs ul,
@@ -509,9 +478,9 @@ h4 {
   --muted-foreground: var(--color-ink-label);
 
   --accent: var(--color-accent-soft);
-  --accent-foreground: var(--color-accent);
+  --accent-foreground: var(--color-accent-ink);
 
-  --destructive: var(--color-flag);
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
 
   --border: var(--color-hairline);
@@ -546,22 +515,4 @@ h4 {
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-}
-
-/* ----------------------------------------------------------------------
- * Dashboard surface.
- *
- * Geist, matching the installed console, so the hosted dashboard and the
- * desktop app read as the same product. Scoped to this class rather than
- * set globally — the marketing site keeps Inter.
- * -------------------------------------------------------------------- */
-.app-surface {
-  font-family: var(--font-geist), system-ui, -apple-system, "Segoe UI",
-    sans-serif;
-}
-
-.app-surface code,
-.app-surface pre,
-.app-surface .font-mono {
-  font-family: var(--font-geist-mono), ui-monospace, "Cascadia Mono", monospace;
 }

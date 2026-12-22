@@ -26,7 +26,7 @@ export default async function AppLayout({
   const bands = visibleBands(me.sections ?? [], me.role ?? null);
 
   return (
-    <div className="app-surface flex h-svh overflow-hidden bg-surface">
+    <div className="flex h-svh overflow-hidden bg-surface">
       <aside className="hidden w-[236px] shrink-0 flex-col border-r border-hairline bg-paper md:flex">
         <div className="flex h-14 shrink-0 items-center border-b border-hairline px-4">
           <Logo size="rail" href="/dashboard" />
@@ -53,7 +53,7 @@ export default async function AppLayout({
 /** The shell when ivren.io can't reach its control plane. Still signed in. */
 function Unreachable() {
   return (
-    <div className="app-surface flex h-svh flex-col overflow-hidden bg-surface">
+    <div className="flex h-svh flex-col overflow-hidden bg-surface">
       <div className="flex h-14 shrink-0 items-center border-b border-hairline bg-paper px-4">
         <Logo size="rail" href="/dashboard" />
       </div>

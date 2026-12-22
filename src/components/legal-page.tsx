@@ -13,8 +13,8 @@ export function LegalPage({
 }) {
   return (
     <>
-      <PageHero eyebrow="Legal" title={title} />
-      <Section hairline={false}>
+      <PageHero title={title} />
+      <Section>
         <div className="max-w-2xl space-y-5 text-base leading-relaxed text-ink-secondary">
           {draftNote && (
             <p className="rounded-lg border border-dashed border-warn/50 bg-warn-soft px-4 py-3 text-sm text-warn">

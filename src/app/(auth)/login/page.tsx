@@ -15,7 +15,7 @@ export default function LoginPage() {
   return (
     <AuthShell
       title="Sign in"
-      intro="Manage licences, machines, and users."
+      intro="Your licences, machines and people."
       footer={
         <>
           No organisation yet?{" "}

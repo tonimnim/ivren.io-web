@@ -43,7 +43,7 @@ export function NewsletterSignup() {
   return (
     <form onSubmit={onSubmit} className="w-full max-w-md">
       {/* Single bordered group: the field and its action read as one control. */}
-      <div className="flex items-center gap-2 rounded-xl border border-hairline bg-canvas p-1.5 transition-colors duration-200 focus-within:border-accent/60">
+      <div className="flex items-center gap-2 rounded-[14px] border border-white/[0.14] bg-paper p-1.5 transition-colors duration-200 focus-within:border-accent/60">
         <label htmlFor="newsletter-email" className="sr-only">
           Work email
         </label>
@@ -59,7 +59,7 @@ export function NewsletterSignup() {
         <button
           type="submit"
           disabled={state === "sending"}
-          className="shrink-0 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18)] transition-colors duration-150 hover:bg-accent-strong disabled:opacity-60"
+          className="shrink-0 rounded-[9px] bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-strong disabled:opacity-60"
         >
           {state === "sending" ? "…" : "Subscribe"}
         </button>
@@ -70,8 +70,8 @@ export function NewsletterSignup() {
         className="mt-3 min-h-[1.25rem] text-xs text-ink-label"
       >
         {state === "idle" &&
-          "Release notes and interface engineering write-ups. No cadence, no selling."}
-        {state === "done" && "Thanks — you're on the list."}
+          "Release notes only."}
+        {state === "done" && "Thanks. You're on the list."}
         {state === "error" && (
           <>
             That didn&rsquo;t send. Email{" "}

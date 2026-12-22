@@ -30,13 +30,13 @@ export function CommandPalette({ bands }: { bands: NavBand[] }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-ink/20 px-4 pt-[12vh] backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-[2px]"
       onClick={() => setOpen(false)}
     >
       <Command
         label="Search"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg overflow-hidden rounded-xl border border-hairline bg-paper shadow-[0_16px_48px_-16px_rgb(20_24_29/0.28)]"
+        className="w-full max-w-lg overflow-hidden rounded-xl border border-hairline bg-paper shadow-[0_24px_64px_-16px_rgb(0_0_0/0.8)]"
       >
         <Command.Input
           autoFocus

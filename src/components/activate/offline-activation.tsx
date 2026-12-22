@@ -159,7 +159,7 @@ export function OfflineActivation() {
               <button
                 type="button"
                 onClick={download}
-                className="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(13_99_179/0.2)] transition-colors duration-150 hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 Download {LICENCE_FILE}
               </button>
@@ -235,7 +235,7 @@ export function OfflineActivation() {
           aria-describedby={`${id}-hint`}
           aria-invalid={error ? true : undefined}
           placeholder={`${HEADER}\n…\n${FOOTER}`}
-          className="mt-2 w-full resize-y rounded-lg border border-hairline bg-paper px-3.5 py-3 font-mono text-[12.5px] leading-relaxed text-ink shadow-[inset_0_1px_2px_rgb(20_24_29/0.03)] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink-label/60 hover:border-ink-label/40 focus:border-accent focus:shadow-[0_0_0_3px_rgb(13_99_179/0.12)]"
+          className="mt-2 w-full resize-y rounded-lg border border-hairline bg-paper px-3.5 py-3 font-mono text-[12.5px] leading-relaxed text-ink outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink-label/60 hover:border-ink-label/40 focus:border-accent focus:shadow-[0_0_0_3px_rgb(13_99_179/0.12)]"
         />
         <p
           id={`${id}-hint`}

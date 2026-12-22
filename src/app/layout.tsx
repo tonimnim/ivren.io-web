@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/json-ld";
 import {
   SITE_DESCRIPTION,
+  SITE_TITLE,
   SITE_URL,
   jsonLdGraph,
   organizationSchema,
@@ -17,23 +18,6 @@ const inter = Inter({
   display: "swap",
 });
 
-/*
- * Geist matches the installed console's typeface, so the hosted dashboard
- * and the desktop app read as one product. Loaded here so the variables
- * exist document-wide; only the (app) subtree actually applies them.
- */
-const geist = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
@@ -43,8 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Ivren — the healthcare interface engine that proves it",
+    default: SITE_TITLE,
     template: "%s — Ivren",
   },
   description: SITE_DESCRIPTION,
@@ -83,7 +66,7 @@ export const metadata: Metadata = {
    * to be the homepage. Pages set their own via pageMetadata().
    */
   openGraph: {
-    title: "Ivren — the healthcare interface engine that proves it",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     siteName: "Ivren",
     locale: "en_US",
@@ -91,22 +74,22 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ivren — the healthcare interface engine that proves it",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
 };
 
 export const viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "light" as const,
+  themeColor: "#000000",
+  colorScheme: "dark" as const,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${geist.variable} ${geistMono.variable} h-full`}
-      style={{ colorScheme: "light" }}
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full`}
+      style={{ colorScheme: "dark" }}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink">
         <JsonLd

@@ -52,7 +52,7 @@ export function TopBar({
             <MenuIcon className="h-[18px] w-[18px]" />
           </Drawer.Trigger>
           <Drawer.Portal>
-            <Drawer.Backdrop className="fixed inset-0 z-40 bg-ink/25" />
+            <Drawer.Backdrop className="fixed inset-0 z-40 bg-black/60" />
             <Drawer.Popup className="fixed inset-y-0 left-0 z-50 flex w-[264px] flex-col bg-paper">
               <div className="flex h-14 items-center border-b border-hairline px-4">
                 <Logo size="rail" href="/dashboard" />
@@ -112,7 +112,7 @@ export function TopBar({
           </Menu.Trigger>
           <Menu.Portal>
             <Menu.Positioner sideOffset={8} align="end">
-              <Menu.Popup className="min-w-[220px] rounded-xl border border-hairline bg-paper p-1.5 shadow-[0_12px_32px_-12px_rgb(20_24_29/0.24)]">
+              <Menu.Popup className="min-w-[220px] rounded-xl border border-hairline bg-paper p-1.5 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.7)]">
                 <div className="px-3 py-2">
                   <p className="truncate text-[13px] font-medium text-ink">
                     {orgName}

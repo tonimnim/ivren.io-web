@@ -36,7 +36,7 @@ export function StatTile({
   return (
     <div className="min-w-0 rounded-xl border border-hairline bg-paper p-5">
       <div className="flex items-start justify-between gap-3">
-        <p className="font-mono text-[10px] font-medium tracking-[0.14em] text-ink-label uppercase">
+        <p className="text-[13px] font-medium text-ink-label">
           {label}
         </p>
         <Icon className={`h-4 w-4 shrink-0 ${ICON_TONE[tone]}`} />

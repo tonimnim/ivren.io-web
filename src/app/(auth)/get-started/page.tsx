@@ -8,14 +8,14 @@ export const metadata: Metadata = pageMetadata({
   title: "Get started",
   path: "/get-started",
   description:
-    "Start with Ivren free. Use the hosted console, install the engine locally, or both.",
+    "Create an Ivren organisation for your licence key, machines and people.",
 });
 
 export default function GetStartedPage() {
   return (
     <AuthShell
       title="Get started"
-      intro="Free to start — hosted console, local engine, or both."
+      intro="Create an organisation. It holds your licence key, your machines and your people."
       footer={
         <>
           Already have an organisation?{" "}
