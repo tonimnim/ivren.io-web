@@ -32,7 +32,7 @@ export function DocsToc() {
 
   return (
     <nav className="sticky top-24 hidden max-h-[calc(100vh-8rem)] w-48 shrink-0 overflow-y-auto xl:block">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-ink-label">
+      <p className="mb-3 text-sm font-semibold text-ink">
         On this page
       </p>
       <ul className="space-y-2 border-l border-hairline">

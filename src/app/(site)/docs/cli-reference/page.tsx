@@ -120,8 +120,8 @@ export default function CliReferencePage() {
     <div>
       <h1>CLI reference</h1>
       <p>
-        Every command <code>ivren help</code> lists. Run{" "}
-        <code>ivren help &lt;command&gt;</code> for its flags, and{" "}
+        The commands, by what they are for. <code>ivren help</code> prints
+        the full list. Run <code>ivren help &lt;command&gt;</code> for its flags, and{" "}
         <code>ivren help network</code> for exactly what leaves the machine.
       </p>
 

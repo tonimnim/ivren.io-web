@@ -5,12 +5,12 @@ export const metadata: Metadata = { title: "Licensing & activation" };
 export default function LicensingActivationPage() {
   return (
     <div>
-      <h1>Licensing & activation</h1>
+      <h1>Licensing and activation</h1>
       <p>
-        Free to map and analyse the whole estate, with no licence at all.
+        Mapping your interfaces is free and needs no licence.
         Paid plans run the engine and are priced per site, per year — see{" "}
         <a href="/pricing">Pricing</a>, and{" "}
-        <a href="/licensing">How licensing & billing works</a> for the full
+        <a href="/licensing">Licensing and billing</a> for the full
         purchase path.
       </p>
 

@@ -17,7 +17,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
               onClick={onNavigate}
               className={`block rounded-md px-3 py-1.5 text-sm transition-colors duration-150 ${
                 active
-                  ? "bg-accent-soft font-medium text-accent"
+                  ? "bg-surface-2 font-medium text-ink"
                   : "text-ink-secondary hover:bg-surface hover:text-ink"
               }`}
             >
@@ -33,7 +33,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 export function DocsSidebar() {
   return (
     <nav>
-      <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-[0.1em] text-ink-label">
+      <p className="mb-3 px-3 text-sm font-semibold text-ink">
         Docs
       </p>
       <NavList />

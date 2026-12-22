@@ -11,14 +11,14 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const BLURBS: Record<string, string> = {
-  "/docs/quick-start": "Download, run, and open the console in three steps.",
+  "/docs/quick-start": "Install it, create the administrator, and open it.",
   "/docs/importing-your-estate":
-    "How to export from your interface engine and load the estate.",
-  "/docs/console": "A tour of the screens, and what a finding means.",
-  "/docs/cli-reference": "Every verb, its purpose, and the exit-code vocabulary.",
-  "/docs/licensing-activation": "Tiers, online activation, and the full air-gapped flow.",
-  "/docs/security-architecture": "The data boundary and AI boundary, in reviewer depth.",
-  "/docs/faq": "Short answers to the questions we get most.",
+    "Export from your current engine and load it into Ivren.",
+  "/docs/console": "The screens, and what a finding means.",
+  "/docs/cli-reference": "The commands and their exit codes.",
+  "/docs/licensing-activation": "Activating online and offline, and what a lapse does.",
+  "/docs/security-architecture": "What stays, what crosses, and how it is enforced.",
+  "/docs/faq": "Short answers.",
 };
 
 export default function DocsIndexPage() {
@@ -26,8 +26,7 @@ export default function DocsIndexPage() {
     <div>
       <h1>Documentation</h1>
       <p>
-        Everything here reflects the shipped build — the same one you
-        download.
+        How to install Ivren, bring in your interfaces, and run it.
       </p>
       <ul className="!mt-8 !list-none !space-y-4 !pl-0">
         {docsNav.map((item) => (
