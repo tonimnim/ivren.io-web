@@ -1,13 +1,10 @@
-import { Section, Eyebrow, Container } from "@/components/container";
+import Image from "next/image";
+import { Section, Container } from "@/components/container";
 import { Button } from "@/components/button";
-import { MessageHero } from "@/components/hero/message-hero";
+import { MessageDemo } from "@/components/hero/message-hero";
 import { TerminalPanel } from "@/components/terminal-panel";
-import { WindowChrome } from "@/components/window-chrome";
-import { Reveal } from "@/components/reveal";
-import { featureGroups } from "@/lib/features";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
-
-const HOME_TITLE = "Ivren — the healthcare interface engine that proves it";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
+import consoleAudit from "../../../public/product/console-audit.webp";
 
 /*
  * openGraph is spelled out in full rather than just adding `url`:
@@ -18,7 +15,7 @@ export const metadata = {
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website" as const,
-    title: HOME_TITLE,
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -26,210 +23,193 @@ export const metadata = {
   },
 };
 
-const PROBLEMS = [
-  {
-    title: "The estate is undocumented.",
-    body: "Dozens to hundreds of feeds carry orders, admissions, results, and charges between systems. The diagram, if one exists, is out of date, and the person who built half of it has left.",
-  },
-  {
-    title: "Changes ship on hope.",
-    body: "There is usually no way to know what a field change breaks three systems downstream until something breaks three systems downstream.",
-  },
-  {
-    title: "Silence looks like success.",
-    body: "When a feed stops, nothing alarms. The queue is empty, the dashboard is green, and the first signal is a phone call from someone who noticed missing results.",
-  },
+const FORMATS = [
+  { name: "HL7 v2", note: "admissions, orders, results", tilt: "-rotate-3" },
+  { name: "FHIR", note: "R4 and R5, JSON and XML", tilt: "rotate-2 lg:translate-y-6" },
+  { name: "DICOM", note: "imaging and worklists", tilt: "-rotate-1 lg:-translate-y-3" },
+  { name: "X12", note: "claims and eligibility", tilt: "rotate-3 lg:translate-y-4" },
+  { name: "C-CDA", note: "clinical documents", tilt: "rotate-1 lg:-translate-y-2" },
+  { name: "NCPDP", note: "pharmacy claims", tilt: "-rotate-2 lg:translate-y-5" },
+  { name: "ASTM", note: "lab analyzers", tilt: "rotate-2 lg:-translate-y-1" },
+  { name: "JSON", note: "from REST APIs", tilt: "-rotate-3 lg:translate-y-3" },
 ];
 
-const STANCES = [
+const MOVES = [
   {
-    title: "It moves the messages.",
-    body: "MLLP, HTTP, file, SFTP, SOAP, message brokers, databases, serial lines: 24 transports in all. HL7 v2 across twelve embedded dictionaries, plus FHIR R4 and R5, CDA, ASTM, plain JSON, DICOM, X12 and NCPDP. Filters and transforms through one durable pipeline, then fan-out — with fsync-before-ack, dead letters, replay and retention behind it.",
+    title: "Import it.",
+    body: "Ivren reads your current engine's export, draws every interface in it, and says which ones it can carry.",
   },
   {
-    title: "It proves what it did.",
-    body: "Every other engine moves messages and forgets. Ivren keeps a hash-chained record of what it carried, and treats a change the way modern software treats code: versioned, tested against recorded traffic, and gated on evidence that can never become PASS by being absent.",
+    title: "Shadow it.",
+    body: "Run the new route on the same messages. Ivren delivers nothing and lists every field that came out different.",
   },
   {
-    title: "The estate is the source of truth, not one server.",
-    body: "Certificates that expire, feeds running unencrypted, interfaces that die when a vendor moves — Ivren inventories them across the whole estate and correlates each finding to the interfaces that depend on it. No incumbent does this, because each one only knows its own channels.",
+    title: "Switch it.",
+    body: "When the report reads zero, move that one interface. The rest stay where they are.",
   },
 ];
 
 export default function Home() {
   return (
-    <>
-      {/* Hero — full-bleed deep-blue field, light type */}
-      <section className="bg-hero-deep relative isolate -mt-14 overflow-hidden pt-14 sm:-mt-16 sm:pt-16">
-        <div aria-hidden className="bg-grid-dark absolute inset-0 -z-10" />
+    <div className="overflow-x-clip">
+      <section>
+        <Container className="grid items-center gap-14 pt-14 pb-16 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-10 lg:pb-28">
+          <div>
+            <h1 className="display-lg">
+              See what breaks before you ship it.
+            </h1>
+            <p className="lead mt-8 max-w-[31rem]">
+              Ivren is <strong>the interface engine for hospitals.</strong> It
+              carries HL7, FHIR, DICOM and X12 between your systems,{" "}
+              <strong>keeps a record of what it carried,</strong> and lets you{" "}
+              <strong>test a change on recorded traffic</strong> before it goes
+              live.
+            </p>
+            <div className="mt-9 grid max-w-[31rem] gap-3 sm:grid-cols-2">
+              <Button href="/download" className="sm:col-span-2">
+                Get Ivren for Windows
+              </Button>
+              <Button href="/docs/quick-start" variant="secondary">
+                Quick start
+              </Button>
+              <Button href="/pricing" variant="secondary">
+                See pricing
+              </Button>
+            </div>
+            <p className="mt-4 text-sm text-ink-label">
+              Free to map every interface you have. No account.
+            </p>
+          </div>
 
-        <Container className="pt-12 pb-14 sm:pt-14 sm:pb-16 lg:pt-14 lg:pb-20">
-          <MessageHero />
+          <figure className="lg:-mr-[16vw] xl:-mr-[12vw]">
+            <div className="origin-left overflow-hidden rounded-xl border border-white/[0.14] lg:rotate-[3deg] lg:rounded-2xl">
+              <Image
+                src={consoleAudit}
+                alt="The Audit screen of the Ivren console: chain intact, 46 entries, checked just now."
+                preload
+                sizes="(min-width: 1024px) 60vw, 170vw"
+                className="-ml-[31%] h-auto w-[170%] max-w-none lg:ml-0 lg:w-full"
+              />
+            </div>
+          </figure>
         </Container>
       </section>
 
-      {/* The problem */}
-      <Section hairline={false} className="bg-surface">
-        <Reveal>
-          <Eyebrow>The problem</Eyebrow>
-          <h2 className="max-w-3xl text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
-            The interface layer runs the hospital, and almost nobody can
-            see it.
-          </h2>
-        </Reveal>
-        <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {PROBLEMS.map((p) => (
-            <Reveal key={p.title}>
-              <h3 className="text-lg font-medium leading-snug text-ink">
-                {p.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                {p.body}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* What Ivren is */}
-      <Section>
-        <Reveal>
-          <Eyebrow>What Ivren is</Eyebrow>
-        </Reveal>
-        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {STANCES.map((s, i) => (
-            <Reveal key={s.title}>
-              <p className="font-mono text-sm text-accent">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-3 text-lg font-medium leading-snug text-ink">
-                {s.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                {s.body}
-              </p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* Deployment gate */}
-      <Section>
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <Eyebrow>Prove it before it ships</Eyebrow>
-            <h2 className="text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
-              A deployment gate a pipeline can trust.
-            </h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-secondary">
-              Exit codes with no ambiguity: 0 PASS · 1 FAIL · 2 could not
-              complete · 3 INDETERMINATE · 4 REFUSED. An answer your CI doesn&rsquo;t
-              understand is an answer it refuses to deploy — and missing
-              evidence can never become PASS.
-            </p>
-            <div className="mt-6">
-              <Button href="/docs/cli-reference" variant="ghost">
-                Read the CLI reference →
-              </Button>
-            </div>
-          </Reveal>
-          <Reveal>
-            <TerminalPanel />
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* Sample data */}
-      <Section>
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <Reveal className="order-2 lg:order-1">
-            <WindowChrome title="ivren — explore with sample data" />
-          </Reveal>
-          <Reveal className="order-1 lg:order-2">
-            <Eyebrow>See it without a file</Eyebrow>
-            <h2 className="text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
-              Explore with sample data.
-            </h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-secondary">
-              Every install ships with bundled synthetic interfaces. One
-              click loads the full console — overview, interfaces, live
-              status, health — with no file of your own required. The
-              product is the demo; there is nothing to book.
-            </p>
-            <p className="mt-4 text-sm text-ink-label">
-              Screenshots on this site are of the real product, taken
-              against labeled synthetic data.
-            </p>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* Platform */}
-      <Section className="bg-surface">
-        <Reveal>
-          <Eyebrow>The platform</Eyebrow>
-          <h2 className="text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
-            Map. Prove. Run. Migrate.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
-            One platform for the whole lifecycle of a hospital interface —
-            from the first import of your estate to the day you cut a route
-            over.
-          </p>
-        </Reveal>
-
-        <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-          {featureGroups.map((group) => (
-            <div
-              key={group.key}
-              className="group min-w-0 bg-canvas p-6 transition-colors duration-200 ease-out hover:bg-surface-2"
+      <Section className="!pt-10 lg:!pb-32">
+        <h2 className="display-xl">
+          It speaks
+          <span className="step-in">hospital.</span>
+        </h2>
+        <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-20 lg:grid-cols-4">
+          {FORMATS.map((f) => (
+            <li
+              key={f.name}
+              className={`rounded-3xl border border-white/10 bg-surface p-5 sm:p-7 ${f.tilt}`}
             >
-              <h3 className="text-base font-medium text-ink transition-colors duration-200 group-hover:text-accent">
-                {group.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                {group.summary}
+              <p className="text-[clamp(1.625rem,3vw,2.75rem)] leading-none font-semibold tracking-[-0.045em] text-ink">
+                {f.name}
               </p>
-              <ul className="mt-4 space-y-2">
-                {group.items.slice(0, 3).map((item) => (
-                  <li
-                    key={item.name}
-                    className="border-t border-hairline-soft pt-2 text-sm text-ink-secondary"
-                  >
-                    {item.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
+              <p className="mt-3 text-sm leading-snug text-ink-secondary">
+                {f.note}
+              </p>
+            </li>
           ))}
-        </div>
-
-        <div className="mt-8">
-          <Button href="/product" variant="secondary">
-            See the full platform
-          </Button>
-        </div>
+        </ul>
+        <p className="lead mt-14 max-w-[46ch] lg:mt-20 lg:ml-auto">
+          Over <strong>24 transports</strong>, from MLLP and SFTP to Kafka,
+          IBM MQ and a serial cable. A message is{" "}
+          <strong>on disk before Ivren acknowledges it.</strong>
+        </p>
       </Section>
 
-      {/* CTA */}
       <Section>
-        <Reveal className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
-              Download Ivren.
-            </h2>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-secondary">
-              The desktop app for Windows, with macOS and Linux coming
-              soon. No internet required, and
-              air-gapped machines never contact us. The free tier maps the
-              whole estate, with no account and no time limit.
-            </p>
-          </div>
-          <Button href="/download" className="shrink-0">
-            Download Ivren
-          </Button>
-        </Reveal>
+        <h2 className="display-lg">
+          Change a field.
+          <span className="step-in">See who breaks.</span>
+        </h2>
+        <p className="lead mt-8 max-w-[52ch]">
+          Click a highlighted field in this admit message and give it a new
+          value. Ivren replays recorded traffic through the change and names{" "}
+          <strong>the systems it would break.</strong>
+        </p>
+        <div className="mt-12">
+          <MessageDemo />
+        </div>
+        <p className="mt-4 text-sm text-ink-label">
+          A demo with a made-up patient. It runs in this page.
+        </p>
       </Section>
-    </>
+
+      <Section className="md:!py-36">
+        <p className="statement max-w-[24ch] sm:max-w-none">
+          When a feed stops, the queue is empty and the dashboard is green.{" "}
+          <strong>Nothing looks wrong.</strong> The first alarm is a phone call
+          from a ward asking where its results went.{" "}
+          <strong>Ivren alerts on the silence.</strong>
+        </p>
+      </Section>
+
+      <Section>
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div>
+            <h2 className="display-md">Your pipeline can say no.</h2>
+            <p className="lead mt-7 max-w-[44ch]">
+              <code className="font-mono text-[0.92em] text-ink">
+                ivren gate
+              </code>{" "}
+              returns an exit code your CI already understands. 0 passes.
+              Everything else stops the deploy.{" "}
+              <strong>Missing evidence never counts as a pass.</strong>
+            </p>
+            <Button
+              href="/docs/cli-reference"
+              variant="secondary"
+              className="mt-8"
+            >
+              CLI reference
+            </Button>
+          </div>
+          <TerminalPanel />
+        </div>
+      </Section>
+
+      <Section className="lg:!py-32">
+        <h2 className="display-lg max-w-[17ch]">
+          Leave your old engine one interface at a time.
+        </h2>
+        <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-12">
+          {MOVES.map((m) => (
+            <li key={m.title}>
+              <h3 className="text-2xl tracking-[-0.035em] text-ink">
+                {m.title}
+              </h3>
+              <p className="mt-3 max-w-[36ch] text-[17px] leading-normal text-ink-secondary">
+                {m.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section className="lg:!py-32">
+        <h2 className="display-xl">
+          It stays
+          <span className="step-in">inside.</span>
+        </h2>
+        <div className="mt-12 flex flex-col gap-9 lg:mt-16 lg:flex-row lg:items-end lg:justify-between">
+          <p className="lead max-w-[48ch]">
+            Ivren runs <strong>on your machine, with or without a network.</strong>{" "}
+            No telemetry. It never sends us messages or patient data, and an
+            air-gapped machine never contacts us at all.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button href="/download">Get Ivren for Windows</Button>
+            <Button href="/security" variant="secondary">
+              Read the security page
+            </Button>
+          </div>
+        </div>
+      </Section>
+    </div>
   );
 }

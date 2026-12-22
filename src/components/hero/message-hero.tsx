@@ -9,7 +9,6 @@ import {
   X,
   XCircle,
 } from "lucide-react";
-import { Button } from "@/components/button";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import {
   DESTINATIONS,
@@ -26,7 +25,7 @@ import {
 } from "@/components/hero/hero-scenarios";
 
 /*
- * The home hero: one HL7 message, read, routed and proved.
+ * The interactive demo: one HL7 message, read, routed and tested.
  *
  * It plays its story once when it scrolls into view — the message is read
  * (fields annotated, identifiers masked), routed to three destinations, a
@@ -52,8 +51,6 @@ type Stage = {
   count: number;
   /** The intro has handed over; hints show and fields invite a click. */
   idle: boolean;
-  /** "that proves it." has been earned on screen. */
-  proven: boolean;
   /** Bumped on every replay so CSS animations run again. */
   run: number;
 };
@@ -76,7 +73,6 @@ const REST: Stage = {
   outcome: null,
   count: 0,
   idle: false,
-  proven: false,
   run: 0,
 };
 
@@ -87,7 +83,6 @@ const FINAL: Stage = {
   outcome: outcomeFor(INTRO),
   count: REPLAYED,
   idle: true,
-  proven: true,
   run: 0,
 };
 
@@ -155,7 +150,7 @@ function Hl7({ text, tone = "text-white/85" }: { text: string; tone?: string }) 
 }
 
 function Segment({ id }: { id: string }) {
-  return <span className="font-medium text-[#7cc4f5]">{id}</span>;
+  return <span className="font-medium text-[#7aa5ff]">{id}</span>;
 }
 
 /** An identifier Ivren never shows, not even here. */
@@ -184,7 +179,7 @@ function Note({
 }) {
   return (
     <span
-      className={`pointer-events-none absolute left-0 border-l border-[#7cc4f5]/60 pl-1.5 font-mono text-[8.5px] leading-none tracking-[0.14em] whitespace-nowrap text-[#7cc4f5]/85 uppercase transition-[opacity,transform] duration-500 sm:text-[9.5px] ${
+      className={`pointer-events-none absolute left-0 border-l border-[#7aa5ff]/60 pl-1.5 font-mono text-[8.5px] leading-none whitespace-nowrap text-[#7aa5ff]/85 transition-[opacity,transform] duration-500 sm:text-[9.5px] ${
         below ? "top-full mt-1.5" : "bottom-full mb-1.5"
       } ${
         show
@@ -225,7 +220,7 @@ function Line({
           className="pointer-events-none absolute inset-x-0 top-[1.5rem] h-[1.6em] overflow-hidden"
         >
           <span
-            className="absolute inset-y-0 left-0 w-1/4 animate-[hero-sweep_900ms_cubic-bezier(0.4,0,0.2,1)_both] bg-[linear-gradient(90deg,rgb(124_196_245/0),rgb(124_196_245/0.24),rgb(124_196_245/0))] opacity-0"
+            className="absolute inset-y-0 left-0 w-1/4 animate-[hero-sweep_900ms_cubic-bezier(0.4,0,0.2,1)_both] bg-[linear-gradient(90deg,rgb(122_165_255/0),rgb(122_165_255/0.24),rgb(122_165_255/0))] opacity-0"
             style={{ animationDelay: `${index * 320}ms` }}
           />
         </span>
@@ -294,9 +289,9 @@ function FieldButton({
         onClick={() => onOpen(k)}
         aria-pressed={active}
         aria-label={`${k}, ${field.name}: ${shown || "empty"}. Change it and run the gate.`}
-        className={`-mx-[3px] rounded-[4px] px-[3px] transition-[background-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7cc4f5] ${
+        className={`-mx-[3px] rounded-[4px] px-[3px] transition-[background-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff] ${
           active
-            ? "bg-[#7cc4f5]/20 shadow-[inset_0_0_0_1px_rgb(124_196_245/0.55)]"
+            ? "bg-[#7aa5ff]/20 shadow-[inset_0_0_0_1px_rgb(122_165_255/0.55)]"
             : "hover:bg-white/[0.08]"
         } ${
           stage.idle && !diff
@@ -314,9 +309,9 @@ function FieldButton({
             </span>
             <ins className="no-underline">
               {diff.value ? (
-                <Hl7 text={diff.value} tone="text-[#a8dcff]" />
+                <Hl7 text={diff.value} tone="text-[#a9c5ff]" />
               ) : (
-                <span className="text-[#a8dcff]">∅</span>
+                <span className="text-[#a9c5ff]">∅</span>
               )}
             </ins>
           </>
@@ -376,7 +371,7 @@ function TicketStatus({
     case "received":
       return (
         <span className="inline-flex items-center gap-2 text-white/65">
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#7cc4f5]" />
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#7aa5ff]" />
           Receiving ADT^A01
         </span>
       );
@@ -385,7 +380,7 @@ function TicketStatus({
         <span className="inline-flex w-full items-center gap-2 text-white/55">
           <span
             aria-hidden
-            className="h-1 flex-1 animate-[hero-shimmer_1.1s_linear_infinite] rounded-full bg-[linear-gradient(90deg,rgb(255_255_255/0.06),rgb(124_196_245/0.5),rgb(255_255_255/0.06))] bg-[length:200%_100%]"
+            className="h-1 flex-1 animate-[hero-shimmer_1.1s_linear_infinite] rounded-full bg-[linear-gradient(90deg,rgb(255_255_255/0.06),rgb(122_165_255/0.5),rgb(255_255_255/0.06))] bg-[length:200%_100%]"
           />
           Replaying
         </span>
@@ -416,7 +411,7 @@ function TicketStatus({
 
 /* -------------------------------------------------------------------- hero */
 
-export function MessageHero() {
+export function MessageDemo() {
   const reduced = usePrefersReducedMotion();
   const [state, setState] = useState<Stage>(REST);
   // Reduced motion never plays the story; it starts at the end of it.
@@ -459,7 +454,6 @@ export function MessageHero() {
           outcome,
           count: REPLAYED,
           idle: true,
-          proven: true,
         }));
         return;
       }
@@ -488,7 +482,6 @@ export function MessageHero() {
           phase: "verdict",
           outcome,
           count: REPLAYED,
-          proven: true,
         }));
         after(T.idleAfter, () => setState((s) => ({ ...s, idle: true })));
       });
@@ -610,56 +603,12 @@ export function MessageHero() {
           : "Waiting for the message to be read and routed.";
 
   return (
-    <>
-      <div className="mx-auto max-w-[840px] text-center">
-        <p className="kicker kicker-dark flex items-center justify-center gap-3">
-          <span aria-hidden className="inline-block h-px w-6 bg-white/30 sm:w-8" />
-          Healthcare integration · Interface assurance
-          <span aria-hidden className="inline-block h-px w-6 bg-white/30 sm:w-8" />
-        </p>
-
-        <h1 className="mt-6 text-[clamp(2.5rem,6.5vw,4.5rem)] leading-[1.02] font-medium tracking-[-0.028em] text-balance text-white">
-          The interface engine{" "}
-          <span
-            className={`font-normal transition-colors duration-1000 ${
-              stage.proven ? "text-white" : "text-white/50"
-            }`}
-          >
-            that proves it.
-          </span>
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-[52ch] text-base leading-[1.65] text-pretty text-white/75 sm:text-lg">
-          Ivren routes clinical messages like any interface engine — and
-          unlike any of them, shows you what it carried, what changed, and
-          what a change would break, before you ship it.
-        </p>
-
-        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
-          <Button href="/download" variant="onDark" className="w-full sm:w-auto">
-            Download Ivren
-          </Button>
-          <Button
-            href="/docs"
-            variant="onDarkSecondary"
-            className="w-full sm:w-auto"
-          >
-            Explore the docs
-          </Button>
-        </div>
-      </div>
-
       <figure
         ref={stageRef}
         aria-label="A synthetic HL7 admit message, routed to three destinations, with the deployment gate's verdict on a proposed change"
-        className="relative mx-auto mt-10 max-w-5xl sm:mt-12"
+        className="relative"
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-8 -top-16 h-32 bg-[radial-gradient(50%_100%_at_50%_100%,rgb(124_196_245/0.22),rgb(124_196_245/0)_100%)] blur-md"
-        />
-
-        <div className="relative overflow-hidden rounded-xl border border-white/[0.12] bg-[#051729]/80 text-left shadow-[0_40px_90px_-40px_rgb(0_0_0/0.75)] backdrop-blur-sm">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c0c] text-left shadow-[0_40px_90px_-40px_rgb(0_0_0/0.75)] backdrop-blur-sm">
           {/* the feed */}
           <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-2.5 font-mono text-[10.5px] tracking-[0.06em] sm:px-6">
             <span className="flex min-w-0 items-center gap-2 whitespace-nowrap text-white/55">
@@ -677,7 +626,7 @@ export function MessageHero() {
               <button
                 type="button"
                 onClick={replay}
-                className="inline-flex items-center gap-1.5 rounded p-0.5 text-white/45 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7cc4f5]"
+                className="inline-flex items-center gap-1.5 rounded p-0.5 text-white/45 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff]"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden />
                 <span className="sr-only sm:not-sr-only">Replay</span>
@@ -764,14 +713,14 @@ export function MessageHero() {
                           type="button"
                           onClick={() => tryChange({ key, value: preset.value })}
                           aria-pressed={current}
-                          className={`rounded-full border px-2.5 py-1 text-[11.5px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7cc4f5] ${
+                          className={`rounded-full border px-2.5 py-1 text-[11.5px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff] ${
                             current
-                              ? "border-[#7cc4f5]/60 bg-[#7cc4f5]/15 text-white"
+                              ? "border-[#7aa5ff]/60 bg-[#7aa5ff]/15 text-white"
                               : "border-white/15 text-white/75 hover:border-white/40 hover:text-white"
                           }`}
                         >
                           <span className="font-mono text-white/45">{key}</span>{" "}
-                          <span className="font-mono text-[#a8dcff]">{preset.value}</span>{" "}
+                          <span className="font-mono text-[#a9c5ff]">{preset.value}</span>{" "}
                           <span className="text-white/55">{preset.hint}</span>
                         </button>
                       );
@@ -789,12 +738,12 @@ export function MessageHero() {
                     e.preventDefault();
                     submit(draft);
                   }}
-                  className="mx-4 mb-4 rounded-lg border border-[#7cc4f5]/25 bg-[#7cc4f5]/[0.05] p-3.5 sm:mx-6"
+                  className="mx-4 mb-4 rounded-lg border border-[#7aa5ff]/25 bg-[#7aa5ff]/[0.05] p-3.5 sm:mx-6"
                 >
                   <div className="flex flex-wrap items-center gap-2.5">
                     <label
                       htmlFor={inputId}
-                      className="font-mono text-[10px] tracking-[0.14em] text-[#7cc4f5] uppercase"
+                      className="font-mono text-[10px] text-[#7aa5ff]"
                     >
                       {editing} · {EDITABLE[editing].name}
                     </label>
@@ -810,11 +759,11 @@ export function MessageHero() {
                       autoComplete="off"
                       autoCapitalize="characters"
                       maxLength={editing === "PV1-3" ? 16 : 3}
-                      className="w-[9.5rem] rounded-md border border-white/15 bg-[#030d18]/70 px-2.5 py-1.5 font-mono text-[13px] text-white outline-none transition-colors focus:border-[#7cc4f5]/70"
+                      className="w-[9.5rem] rounded-md border border-white/15 bg-black px-2.5 py-1.5 font-mono text-[13px] text-white outline-none transition-colors focus:border-[#7aa5ff]/70"
                     />
                     <button
                       type="submit"
-                      className="rounded-md bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#071b2e] transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7cc4f5]"
+                      className="rounded-md bg-white px-3 py-1.5 text-[12.5px] font-medium text-black transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7aa5ff]"
                     >
                       Run the gate
                     </button>
@@ -842,7 +791,7 @@ export function MessageHero() {
                           aria-pressed={current}
                           className={`rounded-full border px-2.5 py-1 font-mono text-[11.5px] transition-colors ${
                             current
-                              ? "border-[#7cc4f5]/60 bg-[#7cc4f5]/15 text-white"
+                              ? "border-[#7aa5ff]/60 bg-[#7aa5ff]/15 text-white"
                               : "border-white/15 text-white/80 hover:border-white/40 hover:text-white"
                           }`}
                         >
@@ -915,7 +864,7 @@ export function MessageHero() {
                           <span
                             key={`${stage.run}-${d.id}`}
                             aria-hidden
-                            className="absolute top-1/2 -left-6 hidden h-[5px] w-[5px] animate-[hero-tick_650ms_ease-in_both] rounded-full bg-[#7cc4f5] opacity-0 shadow-[0_0_8px_rgb(124_196_245/0.9)] lg:block"
+                            className="absolute top-1/2 -left-6 hidden h-[5px] w-[5px] animate-[hero-tick_650ms_ease-in_both] rounded-full bg-[#7aa5ff] opacity-0 shadow-[0_0_8px_rgb(122_165_255/0.9)] lg:block"
                             style={{ animationDelay: `${760 + i * 90}ms` }}
                           />
                         )}
@@ -939,7 +888,7 @@ export function MessageHero() {
           </div>
 
           {/* the gate */}
-          <div className="mx-4 mb-4 rounded-lg border border-white/10 bg-[#030d18]/55 px-4 py-3.5 sm:mx-6 sm:px-5">
+          <div className="mx-4 mb-4 rounded-lg border border-white/10 bg-black/60 px-4 py-3.5 sm:mx-6 sm:px-5">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11.5px]">
               <span className="tracking-[0.18em] text-white/40">GATE</span>
               {stage.change && reached(stage.phase, "propose") ? (
@@ -949,7 +898,7 @@ export function MessageHero() {
                     {EDITABLE[stage.change.key].original}
                   </span>{" "}
                   <span className="text-white/35">→</span>{" "}
-                  <span className="text-[#a8dcff]">{stage.change.value || "∅"}</span>
+                  <span className="text-[#a9c5ff]">{stage.change.value || "∅"}</span>
                 </span>
               ) : (
                 <span className="text-white/40">waiting for a change</span>
@@ -989,13 +938,5 @@ export function MessageHero() {
 
         </div>
       </figure>
-
-      <div className="kicker mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 font-tabular">
-        <span className="text-white/60">HL7 v2 · FHIR · CDA · ASTM · DICOM · X12 · NCPDP</span>
-        <span className="text-white/40">
-          Runs offline · No telemetry · Never sends patient data
-        </span>
-      </div>
-    </>
   );
 }
