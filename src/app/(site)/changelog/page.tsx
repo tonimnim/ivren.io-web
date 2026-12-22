@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Changelog",
   path: "/changelog",
   description:
-    "Ivren release notes, newest first — written for the analyst who reads diffs.",
+    "Ivren release notes, newest first.",
 });
 
 type Release = {
@@ -84,9 +84,8 @@ export default function ChangelogPage() {
   return (
     <>
       <PageHero
-        eyebrow="Changelog"
-        title="Newest first."
-        intro="Written for the analyst who reads diffs. No marketing language in entries."
+        title="What changed."
+        intro="Every published version, newest first."
       />
 
       <Section>
@@ -94,8 +93,8 @@ export default function ChangelogPage() {
           {RELEASES.map((r) => (
             <article key={r.version}>
               <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-hairline pt-8">
-                <h2 className="font-mono text-lg font-medium text-accent">
-                  v{r.version}
+                <h2 className="display-sm">
+                  {r.version}
                 </h2>
                 <time className="font-mono text-sm text-ink-label">
                   {r.date}
@@ -109,7 +108,7 @@ export default function ChangelogPage() {
               <div className="mt-8 space-y-8">
                 {r.sections.map((s) => (
                   <section key={s.heading}>
-                    <h3 className="text-xs font-semibold tracking-[0.14em] text-ink-label uppercase">
+                    <h3 className="text-lg text-ink">
                       {s.heading}
                     </h3>
                     <ul className="mt-3 space-y-2.5">

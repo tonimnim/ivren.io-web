@@ -18,39 +18,39 @@ export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   path: "/pricing",
   description:
-    "Ivren is free to map and analyse your whole estate — offline, with no account. Paid plans run the engine, priced per site per year. Licences activate offline, so an air-gapped network is a first-class deployment.",
+    "Ivren is free to map every interface you have, offline and with no account. Paid plans run the engine and are priced per site, per year. Licences activate offline.",
 });
 
 /**
  * What the free tier does: the binary's unlicensed verbs, in plain words.
  * `unlicensedVerbs` in the engine decides this list, not this page — with one
- * deliberate exception. The AI layer (Astra: explain and ask) is never free;
+ * deliberate exception. Orion is never free;
  * it belongs to the paid plans the catalogue marks `ai_layer`. The engine
  * still lists `ask` and `explain` as unlicensed, which is the engine's bug to
  * fix, not a reason to list them here.
  */
 const FREE = [
-  "Import your current engine's configuration and map the whole estate",
-  "The console, served locally, with every interface in one model",
-  "Living interface specs, generated from the estate",
-  "Capacity and retention analysis",
-  "Message tooling: HL7 v2 field trees and CDA inspection",
-  "Passive wire discovery from a packet capture",
-  "The coverage catalogue: every transport, format and authentication method",
+  "Import your current engine's export and see every interface",
+  "The console, on your machine",
+  "Interface specifications, written from what you imported",
+  "Storage and retention sizing",
+  "HL7 v2 and CDA readers",
+  "Discovery from a packet capture",
+  "The list of every transport, format and sign-in method",
 ];
 
 /** What a paid plan adds: the verbs behind the licence. */
 const PAID = [
-  "The engine: listeners, the reviewed pipeline and durable fan-out",
-  "Regression testing and the deployment gate",
-  "Replay and probe against approved non-production targets",
+  "The engine: listeners, the pipeline and delivery",
+  "Comparing output, and the deployment gate",
+  "Replay and probe against approved test targets",
   "Shadow runs against your current engine's output",
   "Charge reconciliation",
-  "Certificate expiry watch",
-  "Change governance with separate approval",
-  "Vendor self-test kits",
+  "Certificate expiry",
+  "Changes approved by a second person",
+  "Test kits for vendors",
   "The pack registry",
-  "Encryption posture reports",
+  "Encryption reports",
   "DICOM worklist and imaging checks",
 ];
 
@@ -101,8 +101,8 @@ function Card({
     <div className="flex min-w-0 flex-col bg-canvas p-6 transition-colors duration-200 ease-out hover:bg-surface sm:p-8">
       <h2 className="text-lg font-medium text-ink">{name}</h2>
       <p className="mt-1 text-sm text-ink-secondary">{audience}</p>
-      <p className="mt-6 font-tabular text-2xl font-medium text-ink">{price}</p>
-      <p className="mt-1 text-xs text-ink-label">{priceNote}</p>
+      <p className="mt-8 font-tabular text-[2.75rem] leading-none font-semibold tracking-[-0.045em] text-ink">{price}</p>
+      <p className="mt-2 text-sm text-ink-label">{priceNote}</p>
       <ul className="mt-6 flex-1 space-y-2.5">
         {details.map((d) => (
           <li
@@ -128,36 +128,41 @@ export default async function PricingPage() {
   // never claims more than the AI gate, which reads the same flag, enforces.
   const paid =
     plans && plans.length > 0 && plans.every((p) => p.ai_layer)
-      ? ["The AI layer: explain and ask", ...PAID]
+      ? ["Orion, the assistant", ...PAID]
       : PAID;
 
   return (
     <>
       <PageHero
-        eyebrow="Pricing"
-        title="Free to map. Priced per site to run."
-        intro="The free tier is your whole estate, understood — offline, with no account and no time limit. A paid plan runs the engine, per site, per year. Licences activate offline, so an air-gapped network is a first-class deployment."
+        title="Free to map. Paid to run."
+        intro={
+          <>
+            Seeing every interface you have <strong>costs nothing</strong> and
+            has no time limit. Running the engine is{" "}
+            <strong>priced per site, per year.</strong>
+          </>
+        }
       />
 
       <Section>
         <div
-          className={`grid gap-px overflow-hidden rounded-lg border border-hairline bg-hairline md:grid-cols-2 ${
+          className={`grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline md:grid-cols-2 ${
             plans && plans.length >= 3 ? "xl:grid-cols-4" : ""
           }`}
         >
           <Card
             name="Free"
-            audience="Anyone, for as long as you like"
+            audience="Anyone"
             price="$0"
             priceNote="no account, no time limit"
             details={[
-              "Map and analyse the whole estate",
-              "Runs offline; nothing leaves the machine",
+              "See every interface you have",
+              "Works offline, on your machine",
               "No licence key needed",
             ]}
             cta={
               <Button href="/download" className="w-full">
-                Download Ivren
+                Get Ivren
               </Button>
             }
           />
@@ -174,8 +179,8 @@ export default async function PricingPage() {
                   siteBand(plan),
                   `${plan.seats_per_site} machines per site`,
                   plan.ai_layer
-                    ? "The AI layer: explain and ask"
-                    : "The AI layer is not included",
+                    ? "Orion, the assistant"
+                    : "Orion is not included",
                 ]}
                 cta={
                   CARD_CHECKOUT_AVAILABLE && isSelfServe(plan) ? (
@@ -188,7 +193,7 @@ export default async function PricingPage() {
                       variant="secondary"
                       className="w-full"
                     >
-                      Request a quote
+                      Get a quote
                     </Button>
                   )
                 }
@@ -207,7 +212,7 @@ export default async function PricingPage() {
               ]}
               cta={
                 <Button href="#contact" variant="secondary" className="w-full">
-                  Request a quote
+                  Get a quote
                 </Button>
               }
             />
@@ -215,16 +220,23 @@ export default async function PricingPage() {
         </div>
 
         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-ink-secondary">
-          A lapse never stops patient traffic. When a licence expires, or an online licence goes unconfirmed past its 14 days of grace, routes already deployed keep running and restart after a reboot. Changes refuse until a new licence is installed: deploying, adding a route, replay and gates. Where a licence carries a continuity date, 30 days after expiry, support runs until then; after it, routes keep running without updates or support. The estate you mapped
-          was always yours.
+          <strong className="font-semibold text-ink">
+            A lapse never stops patient traffic.
+          </strong>{" "}
+          When a licence expires, or an online licence goes unconfirmed past
+          its 14 days of grace, deployed routes keep running and restart after
+          a reboot. Changes wait for a new licence: deploying, adding a route,
+          replay and gates. Where a licence carries a continuity date, 30 days
+          after expiry, support runs until then; after it, routes keep running
+          without updates or support.
         </p>
       </Section>
 
       <Section>
         <div className="grid gap-12 md:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-ink">
-              Free, for good
+            <h2 className="display-sm">
+              Free
             </h2>
             <ul className="mt-6 divide-y divide-hairline-soft border-t border-hairline">
               {FREE.map((f) => (
@@ -236,7 +248,7 @@ export default async function PricingPage() {
             </ul>
           </div>
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-ink">
+            <h2 className="display-sm">
               A paid plan adds
             </h2>
             <ul className="mt-6 divide-y divide-hairline-soft border-t border-hairline">
@@ -253,14 +265,13 @@ export default async function PricingPage() {
 
       <Section>
         <div className="max-w-2xl">
-          <h2 className="text-2xl font-medium tracking-tight text-ink">
-            Licences activate offline
+          <h2 className="display-sm">
+            Activating with no internet
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-            Every machine that runs the engine activates with your
-            organisation&apos;s licence key. A machine that never touches the
-            internet writes a request; bring it to ivren.io from any connected
-            computer, and take the licence back.
+            Every machine that runs the engine activates with your licence key.
+            A machine with no connection writes a request. Carry it to ivren.io
+            on any computer that has one, and carry the licence back.
           </p>
           <Button href="/activate" variant="secondary" className="mt-6">
             Activate an offline machine
@@ -268,13 +279,13 @@ export default async function PricingPage() {
         </div>
       </Section>
 
-      <Section id="contact" className="bg-surface">
+      <Section id="contact" className="scroll-mt-16">
         <div className="max-w-xl">
-          <h2 className="text-2xl font-medium tracking-tight text-ink">
-            Request a quote
+          <h2 className="display-sm">
+            Ask for a quote
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink-secondary">
-            We accept purchase orders. Quotes within one business day. Email{" "}
+            You&rsquo;ll have it within one business day. Email{" "}
             <a
               href={`mailto:${company.email}?subject=Ivren%20quote%20request`}
               className="text-accent hover:text-accent-strong"
@@ -296,7 +307,7 @@ export default async function PricingPage() {
               external
               className="w-full sm:w-auto"
             >
-              Request a quote
+              Email us
             </Button>
             <Button
               href={company.phoneHref}

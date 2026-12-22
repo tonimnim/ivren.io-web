@@ -15,11 +15,11 @@ export const metadata: Metadata = pageMetadata({
 const STEPS = [
   {
     title: "The machine writes a request",
-    body: "On the offline machine, Ivren saves an activation request — a short block of text between two ----- lines.",
+    body: "On the offline machine, Ivren saves an activation request: a short block of text between two ----- lines.",
   },
   {
     title: "Carry it here",
-    body: "From any computer with a connection — on a USB stick, by email, however your site allows. You don't need to sign in.",
+    body: "On a USB stick, by email, however your site allows. You don't need to sign in.",
   },
   {
     title: "Carry the licence back",
@@ -37,12 +37,11 @@ export default function ActivatePage() {
   return (
     <>
       <PageHero
-        eyebrow="Activation"
-        title="Activate a machine that never touches the internet."
-        intro="This is activation without a connection. The machine writes a request, you bring it here from any connected computer, and you take a licence back."
+        title="Activate offline."
+        intro="The machine writes a request. You bring it here on any computer with a connection, and take a licence back."
       />
 
-      <Section hairline={false} className="!pt-10 md:!pt-14">
+      <Section className="!pt-10 md:!pt-14">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-16">
           <div className="min-w-0">
             <OfflineActivation />

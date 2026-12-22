@@ -5,7 +5,7 @@ import { company } from "@/lib/company";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "How licensing & billing works",
+  title: "Licensing and billing",
   path: "/licensing",
   description:
     "How Ivren licensing works: signed Ed25519 keys verified locally, privacy-preserving machine binding, fully air-gapped activation, and purchase by PO.",
@@ -13,9 +13,9 @@ export const metadata: Metadata = pageMetadata({
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="border-t border-hairline py-12 first:border-t-0 first:pt-0">
-      <h2 className="text-2xl font-medium tracking-tight text-ink">{title}</h2>
-      <div className="mt-5 max-w-3xl space-y-4 text-base leading-relaxed text-ink-secondary">
+    <div className="grid gap-6 py-10 first:pt-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16 lg:py-14">
+      <h2 className="display-sm">{title}</h2>
+      <div className="max-w-2xl space-y-4 text-[17px] leading-relaxed text-ink-secondary">
         {children}
       </div>
     </div>
@@ -24,20 +24,20 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
 
 const FAQS = [
   {
-    q: "Can we get a W-9 / supplier forms?",
+    q: "Can we get a W-9 or supplier forms?",
     a: (
       <>
-        Yes — email {company.email}.
+        Yes. Email {company.email}.
       </>
     ),
   },
   {
-    q: "Do licenses phone home?",
+    q: "Do licences phone home?",
     a: (
       <>
         Air-gapped machines never contact us. Ivren connects to ivren.io
         only when you activate online or use an AI feature, and it never
-        sends messages or patient data — see{" "}
+        sends messages or patient data. See{" "}
         <a href="/security" className="text-accent hover:text-accent-strong">
           Security
         </a>
@@ -47,7 +47,7 @@ const FAQS = [
   },
   {
     q: "Can we add machines mid-term?",
-    a: "Contact us; changes are prorated.",
+    a: "Yes. Contact us, and we prorate the change.",
   },
   {
     q: "What happens to our data if we don't renew?",
@@ -59,39 +59,36 @@ export default function LicensingPage() {
   return (
     <>
       <PageHero
-        eyebrow="How licensing & billing works"
-        title="Everything here is the real, built system."
-        intro="Where the purchase pipeline isn’t live yet, this page says “contact us” rather than pretending."
+        title="Licensing and billing."
+        intro="How a licence works, how to buy one, and what happens when it runs out."
       />
 
       <Section>
         <Block title="The model">
           <ul className="list-disc space-y-3 pl-5">
             <li>
-              Free to map and analyse the whole estate, with no license.
-              Paid plans — Pilot, Network and Enterprise — run the engine
+              Mapping your interfaces is free and needs no licence.
+              The paid plans, Pilot, Network and Enterprise, run the engine
               and are priced per site, per year; see{" "}
               <a href="/pricing" className="text-accent hover:text-accent-strong">
                 Pricing
               </a>
-              . A license is a signed key (Ed25519), verified locally by the
-              product; nothing about licensing requires it to be online.
+              . A licence is a signed key (Ed25519) that Ivren checks on your
+              machine. It doesn&rsquo;t have to be online.
             </li>
             <li>
-              Each activated machine is one of your plan&rsquo;s licensed
-              machines, bound by a privacy-preserving fingerprint — a hash of a few ordinary
-              machine signals. The license server never learns hostnames or
-              MAC addresses.
+              Each machine you activate counts as one of your plan&rsquo;s
+              machines. It is recognised by a hash of a few ordinary machine
+              signals. We never learn its hostname or MAC address.
             </li>
             <li>
-              Activation also works fully offline: the product writes an
-              activation request (armored text, safe to print or carry on
-              USB); bring it to{" "}
+              You can activate with no connection. Ivren writes a request as
+              plain text, safe to print or carry on USB. Bring it to{" "}
               <a href="/activate" className="text-accent hover:text-accent-strong">
                 ivren.io/activate
               </a>{" "}
-              from any connected machine or send it to us, and load the signed
-              license back. Line-wrapping by email clients cannot break it.
+              on any connected computer, or send it to us, and load the signed
+              licence. An email client that wraps the lines won&rsquo;t break it.
             </li>
             <li>
               Air-gapped machines never contact us. Ivren connects to
@@ -103,17 +100,12 @@ export default function LicensingPage() {
               <code>activate</code>, <code>help</code>, or uninstall.
             </li>
           </ul>
-          <p className="border-t border-hairline-soft pt-4 font-mono text-sm text-ink">
-            &ldquo;Locking a hospital out of the command that fixes the lock
-            is the one failure this gate must not have.&rdquo;
-          </p>
         </Block>
 
-        <Block title="The purchase path — hospitals buy by PO">
+        <Block title="Buying by purchase order">
           <ol className="list-decimal space-y-3 pl-5">
             <li>
-              Request a quote — organization, contact, plan and number of
-              sites — to{" "}
+              Send your organisation, plan and number of sites to{" "}
               <a
                 href={`mailto:${company.email}`}
                 className="text-accent hover:text-accent-strong"
@@ -124,30 +116,30 @@ export default function LicensingPage() {
               within one business day.
             </li>
             <li>
-              Invoice → on payment, the license key is issued and emailed
+              We send an invoice. Once it is paid, your licence key is emailed
               within one business day.
             </li>
             <li>
-              Renewals: keys are dated; renewal issues a fresh key, with a
-              reminder email 30 days out.
+              Keys are dated. We email a reminder 30 days before yours ends, and
+              renewing gives you a new one.
             </li>
           </ol>
         </Block>
 
-        <Block title="Support, not a portal maze">
+        <Block title="Support">
           <p>
-            License questions — machines, invoices, key rotation — go to{" "}
+            For machines, invoices or a new key, write to{" "}
             <a
               href={`mailto:${company.email}`}
               className="text-accent hover:text-accent-strong"
             >
               {company.email}
             </a>
-            , and a human fixes it within a business day.
+            . A person fixes it within a business day.
           </p>
         </Block>
 
-        <Block title="FAQ for procurement">
+        <Block title="Questions from procurement">
           <div className="space-y-6">
             {FAQS.map((f) => (
               <div key={f.q}>

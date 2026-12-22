@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Download",
   path: "/download",
   description:
-    "Download Ivren — the desktop app, console and engine in one. Windows now, as a per-user installer or an MSI for managed deployment; macOS, Linux and a server container are coming soon. No cloud requirement; it runs fully offline.",
+    "Get Ivren for Windows, as an installer for one person or an MSI for managed deployment. macOS, Linux and a server container are coming soon. It needs no cloud service and runs fully offline.",
 });
 
 const code = (s: string) => (
@@ -30,29 +30,29 @@ const STEPS = [
     body: (
       <>
         {code(artifacts[0].file)} for a single machine, or the{" "}
-        {code(artifacts[1].file)} to deploy across a fleet.
+        {code(artifacts[1].file)} to deploy to many.
       </>
     ),
   },
   {
     title: "Install",
-    body: "The installer sets Ivren up for the signed-in user and needs no administrator rights. IT can push the MSI through its usual deployment tooling instead.",
+    body: "The installer sets Ivren up for the person signed in and needs no administrator rights. IT can push the MSI with the tools it already uses.",
   },
   {
-    title: "Map the estate",
-    body: "The free tier maps and analyses your whole estate with no account and no network. To run the engine, activate the machine with your organisation's licence key — offline machines use a request file at ivren.io/activate.",
+    title: "Look around",
+    body: "Mapping your interfaces needs no account, no key and no network. To run the engine, activate the machine with your licence key. A machine with no connection uses a request file at ivren.io/activate.",
   },
 ];
 
 const FACTS = [
-  "Your licence key comes from your ivren.io organisation. The engine needs no connection to run.",
-  "No internet connection required — everything but the AI features works fully offline; the console is served locally at 127.0.0.1 and never binds a public interface.",
-  "Air-gapped machines never contact us. Ivren connects to ivren.io only when you activate online or use an AI feature, and it never sends messages or patient data.",
+  "Everything but Orion works with no connection. The console opens at 127.0.0.1 and is never served to the network.",
+  "Ivren connects to ivren.io only when you activate online or use an AI feature. It never sends us messages or patient data.",
+  "An air-gapped machine never contacts us.",
 ];
 
 const REQUIREMENTS = [
   "Windows 10 or 11, x64, for the Windows installers",
-  "The Microsoft Edge WebView2 runtime. It is part of Windows 11; on Windows 10 the installer adds it if it is missing, which needs a connection once — deploy WebView2 first on an air-gapped Windows 10 machine",
+  "The Microsoft Edge WebView2 runtime. It is part of Windows 11; on Windows 10 the installer adds it if it is missing, which needs a connection once. Deploy WebView2 first on an air-gapped Windows 10 machine",
   "No administrator rights for the per-user installer",
 ];
 
@@ -62,9 +62,13 @@ export default function DownloadPage() {
   return (
     <>
       <PageHero
-        eyebrow="Download"
-        title="Download, install, and open Ivren."
-        intro="The desktop app is the console and the engine in one. No cloud requirement. Nothing is uploaded, and air-gapped machines never contact us."
+        title="Get Ivren."
+        intro={
+          <>
+            <strong>One app, for Windows.</strong> The console and the engine
+            come together, and nothing is uploaded.
+          </>
+        }
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Button
@@ -73,28 +77,27 @@ export default function DownloadPage() {
             className="w-full sm:w-auto"
           >
             {primary
-              ? `Download for Windows — v${company.version}`
-              : `Request the v${company.version} installer`}
+              ? `Download ${company.version} for Windows`
+              : `Ask for the ${company.version} installer`}
           </Button>
           <Button
             href="/docs/quick-start"
             variant="secondary"
             className="w-full sm:w-auto"
           >
-            Read the quick start
+            Quick start
           </Button>
         </div>
       </PageHero>
 
       <Section>
         <ol className="grid gap-10 md:grid-cols-3">
-          {STEPS.map((step, i) => (
+          {STEPS.map((step) => (
             <li key={step.title}>
-              <p className="font-mono text-sm text-ink-label">0{i + 1}</p>
-              <h2 className="mt-3 text-xl font-medium text-ink">
+                            <h2 className="display-sm">
                 {step.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
                 {step.body}
               </p>
             </li>
@@ -103,7 +106,7 @@ export default function DownloadPage() {
       </Section>
 
       <Section>
-        <h2 className="text-2xl font-medium tracking-tight text-ink">
+        <h2 className="display-sm">
           Releases
         </h2>
         <div className="mt-6 overflow-x-auto">
@@ -158,16 +161,15 @@ export default function DownloadPage() {
           ))}
         </ul>
         <p className="mt-4 text-sm text-ink-label">
-          Every release ships an SHA-256 checksum alongside the artifact,
-          and releases are signed with Ed25519 release manifests. Verify
-          before you install.
+          Every release comes with a SHA-256 checksum and a signed manifest
+          (Ed25519). Check them before you install.
         </p>
       </Section>
 
       <Section>
         <div className="grid gap-12 md:grid-cols-2">
           <div>
-            <h2 className="text-xl font-medium text-ink">Facts</h2>
+            <h2 className="display-sm">Good to know</h2>
             <ul className="mt-4 space-y-3">
               {FACTS.map((f) => (
                 <li
@@ -180,8 +182,8 @@ export default function DownloadPage() {
             </ul>
           </div>
           <div>
-            <h2 className="text-xl font-medium text-ink">
-              System requirements
+            <h2 className="display-sm">
+              What it needs
             </h2>
             <ul className="mt-4 space-y-3">
               {REQUIREMENTS.map((f) => (

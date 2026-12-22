@@ -15,18 +15,16 @@ export default function AccessibilityPage() {
   return (
     <>
       <PageHero
-        eyebrow="Accessibility statement"
-        title="We target WCAG 2.2 AA."
+        title="It should work for everyone."
       />
-      <Section hairline={false}>
+      <Section>
         <div className="max-w-2xl space-y-5 text-base leading-relaxed text-ink-secondary">
           <p>
             This site targets WCAG 2.2 Level AA: visible focus rings on
             every interactive element, text and status colors checked for
             contrast on their backgrounds, keyboard operability throughout,
-            and alt text on every screenshot. Motion — the hero animation,
-            the terminal set piece, scroll reveals — is paused entirely
-            under a reduced-motion preference.
+            and alt text on every screenshot. The message demo and the
+            terminal don&rsquo;t animate if your system asks for less motion.
           </p>
           <p>
             Every page is built to render sensibly with JavaScript
@@ -34,7 +32,7 @@ export default function AccessibilityPage() {
             that way.
           </p>
           <p>
-            Known gaps: none tracked. If you find one, tell us —{" "}
+            We don&rsquo;t know of any gaps. If you find one, tell us:{" "}
             <a
               href={`mailto:${company.email}`}
               className="text-accent hover:text-accent-strong"

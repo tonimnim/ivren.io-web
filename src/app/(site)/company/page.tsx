@@ -15,65 +15,47 @@ export default function CompanyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Company"
-        title="Built by people who read the exports nobody else would."
-        intro={`${company.legalName} builds the interface engine that carries orders, admissions, results, and charges between hospital systems — and proves what it carried. A product of ${company.parent}, based in ${company.location}.`}
+        title="We build the part nobody sees."
+        intro={
+          <>
+            Ivren makes <strong>the interface engine for hospitals.</strong>{" "}
+            It is a product of {company.parent}, based in {company.location}.
+          </>
+        }
       />
 
       <Section>
-        <div className="max-w-2xl space-y-5 text-base leading-relaxed text-ink-secondary">
+        <div className="lead max-w-[60ch] space-y-6">
           <p>
-            Every hospital runs on interfaces. Orders, admissions, results,
-            and charges move between clinical systems as HL7, FHIR, DICOM,
-            X12, and NCPDP messages, around the clock, largely unwatched.
-            The teams responsible for them are small, and the tooling they
-            inherited was built to move messages — not to explain them.
+            Orders, admissions, results and charges move through a hospital as
+            messages, all day and all night.{" "}
+            <strong>Small teams keep them moving,</strong> with tools that move
+            a message and then forget it.
           </p>
           <p>
-            Ivren exists because that gap is where the expensive failures
-            live. A field changes and three systems downstream break. A feed
-            goes quiet and nobody notices until someone asks where their
-            results went. A migration gets deferred for years because no
-            one can prove it is safe.
+            So a field changes and three systems break. A feed goes quiet and
+            nobody notices until someone asks where their results went. An old
+            engine stays for years because no one can show that leaving it is
+            safe. The person who built channel 47 has left, and so has the
+            reason it works.
           </p>
           <p>
-            The incumbents&rsquo; unit of thought is the channel — a live
-            configuration object on one server, edited in place through a
-            GUI, sometimes in production at 02:00. Nobody reviews one. When
-            the person who built channel 47 leaves, the truth leaves with
-            them.
+            We built an engine that <strong>remembers what it carried</strong>{" "}
+            and <strong>shows what a change would break.</strong> It runs on
+            the hospital&rsquo;s own machine, because patient data has no
+            business on ours. We started there.
           </p>
           <p>
-            So we built an engine whose unit of thought is the interface as
-            a versioned artifact, with the estate — not any one server — as
-            the source of truth. It routes the same messages every engine
-            routes, and it can tell you what it carried, what changed, and
-            what a change would break before it ships. It runs entirely on
-            your own machine: no upload, no telemetry, and no patient data
-            ever leaves it. That
-            last constraint is not a feature we added. It is the premise we
-            started from.
-          </p>
-          <p className="border-t border-hairline pt-6 font-mono text-sm text-ink">
-            &ldquo;We do not claim what we cannot prove. If you catch this
-            site saying something the product can&rsquo;t do, we want to
-            know.&rdquo;
+            If this site says something the product can&rsquo;t do, tell us.
+            We&rsquo;ll fix it.
           </p>
         </div>
       </Section>
 
       <Section>
         <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="text-xl font-medium text-ink">Offices</h2>
-          <p className="font-mono text-[11px] tracking-[0.1em] text-ink-label uppercase">
-            {offices.length} location{offices.length === 1 ? "" : "s"}
-          </p>
+          <h2 className="display-sm">Offices</h2>
         </div>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-          Ivren runs on your own machines, so support never depends on a
-          data centre near you — but the people do sit somewhere, and this
-          is where.
-        </p>
 
         {/*
           Row layout rather than a card grid: reads as intentional with a
@@ -93,7 +75,7 @@ export default function CompanyPage() {
               </div>
 
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[10.5px] tracking-[0.1em] text-accent uppercase">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink">
                   {o.role}
                 </span>
                 <p className="mt-2.5 max-w-md text-sm leading-relaxed text-ink-secondary">
@@ -115,7 +97,7 @@ export default function CompanyPage() {
       </Section>
 
       <Section>
-        <h2 className="text-xl font-medium text-ink">Contact</h2>
+        <h2 className="display-sm">Contact</h2>
         <dl className="mt-5 max-w-md space-y-4 text-sm">
           <div className="flex justify-between gap-6 border-t border-hairline-soft pt-4">
             <dt className="text-ink-label">Email</dt>

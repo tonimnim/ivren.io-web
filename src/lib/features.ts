@@ -4,226 +4,235 @@ export type Feature = {
 };
 
 export type FeatureGroup = {
+  /** Anchor on the product page. */
   key: string;
   title: string;
   summary: string;
   items: Feature[];
 };
 
+/*
+ * "Built" means built and tested in Ivren's own labs. A claim of a test
+ * against real software says which software, and what has not been tried yet.
+ */
 export const featureGroups: FeatureGroup[] = [
   {
-    key: "map",
-    title: "Map",
+    key: "run",
+    title: "It moves the messages.",
     summary:
-      "One estate model across every interface Ivren routes — and every one it imported on the way in.",
+      "Listeners, one pipeline, and delivery to every system that needs the message.",
     items: [
       {
-        name: "Estate mapping",
+        name: "24 transports",
         description:
-          "Every interface Ivren runs, in one model: source, destinations, protocols, and which fields carry patient identifiers. Findings correlate across the whole estate rather than one server's channel list — which certificates expire, which feeds run unencrypted, and exactly which interfaces depend on each.",
+          "MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, PostgreSQL, MySQL, SQL Server, Oracle over TCPS, TCP, serial and ASTM. Each one that talks to a server has met real server software on one machine, not yet a vendor's sandbox or a production system. Serial has been tested without hardware, and ASTM still needs a real analyzer.",
       },
       {
-        name: "Impact analysis",
+        name: "On disk before it's acknowledged",
         description:
-          "See what breaks downstream if a field changes, before you change it. Credentials found inside exports are stripped at import and reported so they can be rotated. A malformed or truncated export is reported as a located finding, never silently skipped.",
+          "A message is on disk before Ivren acknowledges it. Each destination has its own queue and retries with backoff. What can't be delivered goes to dead letters, where you can see it and send it again.",
       },
       {
-        name: "The console",
+        name: "Approved targets only",
         description:
-          "A local web console served by the binary itself, bound to 127.0.0.1 only. Its screens cover the estate, operations, assurance, money and compliance, and each person sees the ones their role can open. One click loads bundled synthetic sample data so you can see the whole product without supplying a file. Keyboard-accessible.",
+          "Off the machine, Ivren delivers only to targets you approved and pinned: over TLS or SSH, or in the clear to a target declared plaintext. A production target needs a second person.",
+      },
+      {
+        name: "Maps that report what they drop",
+        description:
+          "Ivren checks a declared field map before it runs and names the fields it would lose.",
+      },
+      {
+        name: "An alert when a feed goes quiet",
+        description:
+          "Ivren learns how often each feed speaks, hour by hour, or you set the interval. When one stops, the alert goes to email, a webhook, Slack or PagerDuty, and so does the all-clear (built).",
+      },
+      {
+        name: "Search and resend",
+        description:
+          "Find a message by time, outcome, control id or patient identifier, and send one copy again. Messages open masked. Seeing one in full, or exporting up to 200, takes a reason and a second person's approval, lasts 30 minutes and is watermarked (built).",
+      },
+      {
+        name: "A full disk",
+        description:
+          "Below a reserve, 512 MB by default, Ivren refuses new messages so the senders hold them, raises an alert, keeps delivering, and starts again by itself when there is room. We filled the disk twelve times under load. Every acknowledged message was delivered.",
+      },
+      {
+        name: "A failover pair",
+        description:
+          "Two engines share one state folder. When the active one stops, the standby takes over. A message in flight at that moment may arrive twice. We killed or suspended the active engine 40 times on one machine and lost nothing. It has not run across two servers yet.",
+      },
+      {
+        name: "A service, not a window",
+        description:
+          "On Windows Server the engine is its own service. It restarts after a failure and keeps running with nobody signed in (built). The Linux package runs it under systemd, checked on Debian 13 and Rocky Linux 9 and 10, and is coming soon.",
+      },
+      {
+        name: "Backup and restore",
+        description:
+          "One command copies the whole installation: queues, archive, routes, credentials, audit trail and licence. Another puts it back and delivers what was waiting. Neither needs a licence. In a sandbox test, all 200 queued messages were delivered after the restore.",
       },
     ],
   },
   {
     key: "prove",
-    title: "Prove",
-    summary:
-      "Interfaces as provable artifacts: versioned, tested against recorded traffic, and gated on evidence.",
+    title: "It tests the change.",
+    summary: "On recorded traffic, before the change reaches a live system.",
     items: [
       {
-        name: "Regression testing & the deployment gate",
+        name: "Compare",
         description:
-          "ivren run compares two output sets and decides PASS or FAIL. ivren gate decides whether a change may deploy, with an exit-code vocabulary built for CI: 0 PASS, 1 FAIL, 2 could-not-complete, 3 INDETERMINATE, 4 REFUSED.",
+          "ivren run compares two sets of output and says PASS or FAIL.",
       },
       {
-        name: "Replay & probe",
+        name: "Gate",
         description:
-          "ivren replay replays a recorded corpus against approved, pinned, non-production targets only — a production-class target is structurally refused. ivren probe shows exactly what a connector would do without doing it.",
+          "ivren gate decides whether a change may deploy: 0 PASS, 1 FAIL, 2 could not complete, 3 INDETERMINATE, 4 REFUSED. Missing evidence is never a PASS.",
+      },
+      {
+        name: "Replay",
+        description:
+          "Send a recording to an approved test target. A target marked production is refused.",
+      },
+      {
+        name: "Probe",
+        description: "See what a connector would do, without it doing it.",
       },
       {
         name: "Route bundles",
         description:
-          "Move routes from a test installation to production as one signed bundle, carrying the maps, data contracts and consent policies they pin and never a credential or a message. Nothing runs until the bundle is planned and applied, and on production a second person approves it first (built).",
-      },
-      {
-        name: "Message tooling",
-        description:
-          "ivren parse prints an HL7 message's field tree with spec names, backed by an embedded HL7 dictionary spanning multiple versions.",
-      },
-      {
-        name: "Wire-format depth",
-        description:
-          "Parsers and conformance machinery for HL7 v2 (multiple versions), FHIR R4 and R5 in JSON and XML, C-CDA, ASTM lab records, DICOM metadata and worklists (studies are relayed, held encrypted only while in transit, never kept as an archive of record), X12 claims envelopes, NCPDP pharmacy claims, plain JSON, and HL7 batch files (FHS/BHS), with LOINC, SNOMED CT, ICD-10 and RxNorm codes, plus database-to-database connector modeling. It performs every transport a route may declare: MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server, and Oracle over TCPS), TCP, serial and ASTM.",
+          "Move routes from test to production as one signed file, with the maps, contracts and consent rules they use. It never carries a credential or a message. On production a second person approves it before it applies (built).",
       },
     ],
   },
   {
-    key: "run",
-    title: "Run",
-    summary:
-      "The engine itself: listeners, one reviewed pipeline, and durable fan-out that is honest about failure.",
+    key: "map",
+    title: "It knows your interfaces.",
+    summary: "All of them, on one screen, including the ones you inherited.",
     items: [
       {
-        name: "The engine",
+        name: "The whole estate",
         description:
-          "Receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server, and Oracle over TCPS), TCP, serial and ASTM; filters and transforms through one durable, reviewed pipeline; fan-out to every destination. Behind it: fsync-before-ack queues, per-destination retry lanes with backoff, dead letters, replay and retention. Every transport that talks to a server has met real server software on one machine (Apache CXF, vsftpd, OpenSSH, GreenMail, Dovecot, Kafka, RabbitMQ, ActiveMQ, IBM MQ, PostgreSQL, MySQL, SQL Server and Oracle among them), not yet a vendor's sandbox or a production system. Serial was proved over pseudo-terminals without hardware; ASTM is built, and a real analyzer is still to come. Off the machine it delivers only to approved, pinned targets: over TLS or SSH, or in the clear by plain FTP, TCP or ASTM to a target declared plaintext. A production target needs a second person's approval.",
+          "Every interface with its source, its destinations, its protocol and the fields that identify a patient. See which certificates are about to expire, which feeds run unencrypted, and which interfaces depend on each.",
       },
       {
-        name: "A disk that fills",
+        name: "What a change would break",
         description:
-          "Below a free-space reserve, 512 MB by default, the engine refuses new messages with AE so senders hold them, raises an alert, keeps delivering, and takes messages again by itself once there is room. Proved in a drill of twelve full-disk rounds under load: every acknowledged message delivered.",
+          "See what breaks downstream if a field changes, before you change it.",
       },
       {
-        name: "Failover pair",
+        name: "The console",
         description:
-          "Two engines share one state folder, one active and one standby. The standby takes over when the active stops or stops renewing its lease, and the old active steps down by itself. Nothing acknowledged is lost; a message in flight at the failure may arrive twice. Proved on one machine by 40 kills and suspends with nothing lost; not yet run across two servers.",
+          "It opens on your machine, at 127.0.0.1, and people see the screens their role allows. Sample data comes with it, so you can look around before you bring a file. It works from the keyboard.",
       },
       {
-        name: "Runs as a service",
+        name: "Eight roles",
         description:
-          "On Windows Server the engine runs as its own Windows service, restarting after a failure and draining before shutdown, so it keeps running with nobody signed in (built). On Linux the ivren-engine package runs it under systemd as its own user, verified on Debian 13 and on Rocky Linux 9 and 10 with SELinux enforcing; the package is coming soon.",
-      },
-      {
-        name: "Backup and restore",
-        description:
-          "ivren backup copies a whole installation: queues, dead letters, the message archive, routes, credentials, the audit trail and the licence. ivren restore puts it back in a fresh folder and delivers what was queued. Neither needs a licence. Proved in a sandbox: 200 messages queued at the backup, every one delivered after the restore.",
-      },
-      {
-        name: "Alert-on-silence",
-        description:
-          "An alert when an expected feed goes quiet — the failure nobody notices, because an empty queue and a green dashboard look identical to a healthy one. Each alert and its clear can go to email, a webhook, Slack or PagerDuty (built).",
-      },
-      {
-        name: "Transforms",
-        description:
-          "Declarative field mapping with static “silent drop” analysis — finding fields a mapping loses before it runs.",
-      },
-      {
-        name: "Message search & resend",
-        description:
-          "Search the archive by time, outcome and control id, or a route's messages by patient identifier, and resend one copy to its destination. A message opens masked. The full view, and an export of up to 200 messages, each need a reason and a second person's approval, last 30 minutes and are watermarked; an export is sealed under a key shown once (built).",
-      },
-      {
-        name: "Offline licensing",
-        description:
-          "License keys with air-gapped activation: an activation request can be carried out on paper or USB and the signed license pasted back. A lapse never stops deployed routes, and never locks you out of activate, help, or uninstall.",
-      },
-    ],
-  },
-  {
-    key: "connect",
-    title: "Connect",
-    summary:
-      "The profiles hospitals are asked for: FHIR, IHE exchange, payers, documents, lab instruments and imaging.",
-    items: [
-      {
-        name: "FHIR",
-        description:
-          "FHIR R4 and R5, in JSON and XML. A FHIR facade over the engine and bulk export. US Core 6.1.0 for Patient and vital signs, not a full US Core server.",
-      },
-      {
-        name: "Health information exchange",
-        description:
-          "IHE XDS.b, XCA, PIX, PDQ, MHD, PDQm and XUA, each proved against reference software (NIST's XDS Toolkit, OpenEMPI, HAPI FHIR). XCPD as an initiating gateway is built.",
-      },
-      {
-        name: "Documents",
-        description:
-          "C-CDA documents written from ADT messages. Direct secure messaging through your HISP, with delivery followed per recipient (built).",
-      },
-      {
-        name: "Payers",
-        description:
-          "X12 837 and 835, 270 and 271, 278 and CAQH CORE envelopes. Da Vinci PAS prior authorization over FHIR, checked against the PAS 2.0.1 profiles (built; a payer's live endpoint is still to come).",
-      },
-      {
-        name: "Lab instruments and imaging",
-        description:
-          "ASTM E1381 and E1394 with analyzers over TCP or a serial port, both ways on one link: results relayed or turned into HL7 ORU, and HL7 ORM and OML orders sent as ASTM orders (built; a real analyzer is still to come). An imaging gateway: C-STORE over TLS, STOW-RS, and prior studies fetched by C-MOVE or C-GET.",
-      },
-      {
-        name: "Around the engine",
-        description:
-          "Sign-in through your own identity provider (OIDC, proved against Keycloak), OpenTelemetry export proved against a stock collector, Prometheus metrics on this machine by default (built), consent-aware routing for India's ABDM (built), the audit trail sent to your SIEM as IHE ATNA or JSON over syslog inside TLS (built, not yet run against a SIEM product), and OpenHIM and DHIS2, proved live.",
+          "Owner, admin, engineer, operator, auditor, revenue, safety and registrar, enforced on the server. Every sensitive view and change goes into a hash-chained audit trail.",
       },
     ],
   },
   {
     key: "migrate",
-    title: "Migrate",
-    summary:
-      "The on-ramp off your current engine — proved one interface at a time, not promised.",
+    title: "It takes over slowly.",
+    summary: "One interface at a time, while the old engine keeps running.",
     items: [
       {
-        name: "Import an existing estate",
+        name: "Import",
         description:
-          "Ivren reads the configuration exports of the engine you run today and builds the estate model from them. Nobody else reads anyone else's configuration — each engine knows only its own channels — which is what makes leaving one normally a rewrite. For each channel Ivren says whether it carries, drafts an Ivren route for those that do and names why the others don't. A draft runs nothing until someone plans it on the Routes screen or shadows it.",
+          "Ivren reads your current engine's export and drafts a route for each channel it can carry. For the rest it says why not. Passwords in the export are removed and listed so you can change them. One broken file doesn't stop the others.",
       },
       {
-        name: "Shadow-run migration",
+        name: "Shadow run",
         description:
-          "Run a proposed Ivren route over the same inbound messages your existing engine received, deliver nothing, and compare what Ivren would have sent with what the incumbent wrote out, in a signed divergence report that locates any difference to the exact field. Cut over one interface at a time when the report reads zero.",
+          "Run a new route on the messages your old engine received. Ivren delivers nothing. It compares what it would have sent with what the old engine wrote, and signs a report naming each field that differs. Switch when the report reads zero.",
+      },
+    ],
+  },
+  {
+    key: "connect",
+    title: "It speaks the standards.",
+    summary: "The formats and profiles a hospital gets asked for.",
+    items: [
+      {
+        name: "Formats",
+        description:
+          "HL7 v2 with twelve versions of the dictionary built in, FHIR R4 and R5 in JSON and XML, C-CDA, DICOM, X12, NCPDP, ASTM, plain JSON and HL7 batch files, with LOINC, SNOMED CT, ICD-10 and RxNorm codes.",
       },
       {
-        name: "Role-based access",
+        name: "FHIR",
         description:
-          "Eight roles, closed and enforced on the server: owner, admin, engineer, operator, auditor, revenue for the revenue cycle, safety for the clinical safety officer who signs the safety file, and registrar for health information management. Every sensitive view and change is recorded in a hash-chained audit trail.",
+          "A FHIR facade over the engine, and bulk export. US Core 6.1.0 for Patient and vital signs, not a full US Core server.",
+      },
+      {
+        name: "Health information exchange",
+        description:
+          "IHE XDS.b, XCA, PIX, PDQ, MHD, PDQm and XUA, tested against NIST's XDS Toolkit, OpenEMPI and HAPI FHIR. XCPD as an initiating gateway is built.",
+      },
+      {
+        name: "Payers",
+        description:
+          "X12 837, 835, 270, 271 and 278, with CAQH CORE envelopes. Da Vinci PAS prior authorization over FHIR, checked against the PAS 2.0.1 profiles (built, not yet run against a payer's live endpoint).",
+      },
+      {
+        name: "Documents",
+        description:
+          "C-CDA documents written from ADT messages, and Direct secure messaging through your HISP with delivery tracked for each recipient (built).",
+      },
+      {
+        name: "Lab and imaging",
+        description:
+          "ASTM analyzers over TCP or serial, both ways: results in, orders out (built, still needs a real analyzer). Imaging over C-STORE with TLS and STOW-RS, with prior studies fetched by C-MOVE or C-GET. Images are relayed, never kept as an archive.",
+      },
+      {
+        name: "Your own systems",
+        description:
+          "Sign-in through your identity provider with OIDC, tested against Keycloak. OpenTelemetry, tested against a stock collector. Prometheus metrics, and consent-aware routing for India's ABDM (built). The audit trail to your SIEM over TLS (built, not yet run against a SIEM product). OpenHIM and DHIS2, tested live.",
       },
     ],
   },
   {
     key: "orion",
-    title: "Orion",
+    title: "It answers questions.",
     summary:
-      "Ivren's assistant, ready to use with every paid plan on a machine activated online. Ivren provides the model; there is no key to bring.",
+      "Orion is Ivren's assistant. It comes with every paid plan, on a machine activated online. Ivren provides the model, so there is no key to bring.",
     items: [
       {
-        name: "Answers from what it looked up",
+        name: "It shows its sources",
         description:
-          "Orion answers from what it looked up and says when it does not know. Every answer lists its sources, and each statement is checked against them before it is shown.",
+          "Every answer lists what Orion looked up, and each statement is checked against that before you see it. When it doesn't know, it says so.",
       },
       {
-        name: "Knows this installation",
+        name: "It knows this installation",
         description:
-          "Whether the engine is running, what routes and queues are doing, which alerts are open, what became a dead letter and where a message went, by its control id. Each person sees only what their own role can open.",
+          "Ask whether the engine is running, what a queue is doing, or where a message went. You see only what your own role can open.",
       },
       {
-        name: "Suggests, never acts",
+        name: "It suggests, you decide",
         description:
-          "Orion can suggest starting or stopping the engine, or a route change, which opens in the route editor for a person to plan and decide. It changes nothing by itself.",
+          "Orion can suggest a route change, or starting or stopping the engine. A person decides. It changes nothing by itself.",
       },
       {
-        name: "Message content stays home",
+        name: "Messages stay out of it",
         description:
-          "Every question and lookup is checked on the hospital's computer first, and a pasted HL7 message is refused. Conversations are kept on that computer, sealed with the installation's key.",
+          "Each question is checked on your computer first, and a pasted HL7 message is refused. Conversations stay on that computer, sealed with the installation's key.",
       },
     ],
   },
   {
     key: "money",
-    title: "Money",
-    summary:
-      "Give revenue-cycle and compliance staff their own reasons to care about the interface layer.",
+    title: "It counts the charges.",
+    summary: "For the people who find out at month end.",
     items: [
       {
         name: "Charge reconciliation",
         description:
-          "Hospital charges travel as interface messages. When a feed drops them, that's unbilled revenue nobody connects to the IT queue. Ivren counts both ends and reports exactly what didn't arrive, by interface and by day.",
+          "Charges travel as messages, and a dropped one is never billed. Ivren counts both ends and lists what didn't arrive, by interface and by day.",
       },
       {
-        name: "Claims pre-flight",
+        name: "Claims checks",
         description:
-          "X12 and NCPDP claims validation before submission — catch a rejectable claim before the clearinghouse does.",
+          "Check X12 and NCPDP claims before you submit them, and fix the ones that would bounce.",
       },
     ],
   },

@@ -45,9 +45,8 @@ export default function GlossaryPage() {
       />
 
       <PageHero
-        eyebrow="Glossary"
-        title="The vocabulary of hospital integration."
-        intro="Every term below is one we use elsewhere on this site. Definitions are written to be read once and understood, not to be impressive."
+        title="What the words mean."
+        intro="The terms we use on this site, in plain language."
       />
 
       <Section>
@@ -76,7 +75,7 @@ export default function GlossaryPage() {
                 id={group.toLowerCase().replace(/\s+/g, "-")}
                 className="scroll-mt-28"
               >
-                <h2 className="text-xs font-semibold tracking-[0.14em] text-ink-label uppercase">
+                <h2 className="display-sm">
                   {group}
                 </h2>
                 <dl className="mt-6 divide-y divide-hairline-soft border-t border-hairline">
