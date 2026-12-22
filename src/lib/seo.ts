@@ -36,11 +36,11 @@ export const CORE_TERMS = [
  * The tagline. Claims the category an evaluator's checklist actually
  * has, then the difference.
  */
-export const SITE_TAGLINE = "The interface engine that proves it.";
+export const SITE_TAGLINE = "See what breaks before you ship it.";
 
 /** Default title. Leads with the category term buyers search for. */
 export const SITE_TITLE =
-  "Ivren — the healthcare interface engine that proves it";
+  "Ivren: the interface engine for hospitals";
 
 /**
  * One canonical description used as the default across the site.
@@ -51,7 +51,7 @@ export const SITE_TITLE =
  * product.
  */
 export const SITE_DESCRIPTION =
-  "Ivren is a healthcare interface engine. It routes HL7 v2, FHIR R4 and R5 (JSON and XML), C-CDA, DICOM, X12, NCPDP, ASTM and plain JSON messages through one durable, audited pipeline — and unlike any other engine, shows you what it carried, what changed, and what a change would break before you ship it. Runs entirely on your own machine and works fully air-gapped.";
+  "Ivren is a healthcare interface engine. It carries HL7 v2, FHIR R4 and R5, C-CDA, DICOM, X12, NCPDP, ASTM and plain JSON between hospital systems, keeps a record of what it carried, and tests a change against recorded traffic before it goes live. It runs on your own machine and works fully air-gapped.";
 
 type PageSeoInput = {
   title: string;
@@ -188,7 +188,7 @@ export const softwareSchema = {
     price: "0",
     priceCurrency: "USD",
     description:
-      "Free tier — map and analyse the whole estate, offline, with no time limit. Paid plans run the engine, priced per site per year.",
+      "Free to map every interface, offline, with no time limit. Paid plans run the engine, priced per site per year.",
   },
 };
 

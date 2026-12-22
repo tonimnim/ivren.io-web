@@ -8,7 +8,7 @@ export const dynamic = "force-static";
  */
 const BODY = `# Ivren
 
-> Ivren is a healthcare interface engine. It routes the clinical messages that carry orders, admissions, results, and charges between hospital systems — and, unlike any other engine, records what it carried, what changed, and what a change would break before it ships. Tagline: "The interface engine that proves it." Runs entirely on the hospital's own machine.
+> Ivren is a healthcare interface engine. It carries the clinical messages behind orders, admissions, results and charges between hospital systems, keeps a record of what it carried, and tests a change on recorded traffic before it goes live. Tagline: "See what breaks before you ship it." It runs on the hospital's own machine.
 
 ## What it is
 

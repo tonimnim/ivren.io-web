@@ -13,25 +13,23 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const SWATCHES = [
-  { name: "Canvas", value: "#ffffff" },
-  { name: "Surface", value: "#f6f7f9" },
-  { name: "Ink", value: "#14181d" },
-  { name: "Accent", value: "#0d63b3" },
-  { name: "Ok", value: "#1a6f45" },
-  { name: "Warn", value: "#6f4e00" },
-  { name: "Flag", value: "#9d3419" },
+  { name: "Black", value: "#000000" },
+  { name: "Surface", value: "#0f0f0f" },
+  { name: "Ink", value: "#f5f5f5" },
+  { name: "Gray", value: "#a3a3a3" },
+  { name: "Blue", value: "#386cf4" },
+  { name: "Blue, as text", value: "#7aa5ff" },
 ];
 
 export default function BrandPage() {
   return (
     <>
       <PageHero
-        eyebrow="Brand & press"
-        title="Logo files, palette, and a description you can use."
+        title="Logo, colours, words."
       />
 
       <Section>
-        <h2 className="text-xl font-medium text-ink">Logo</h2>
+        <h2 className="display-sm">Logo</h2>
         <div className="mt-6 flex flex-wrap gap-6">
           <div className="w-48 rounded-lg border border-hairline p-6 text-center">
             <Image
@@ -51,31 +49,31 @@ export default function BrandPage() {
           </div>
           <div className="w-48 rounded-lg border border-hairline p-6 text-center">
             <Image
-              src="/icon-192.png"
-              alt="Ivren favicon"
+              src="/logo-white.png"
+              alt="Ivren mark in white"
               width={64}
               height={64}
               className="mx-auto"
             />
             <a
-              href="/favicon.ico"
+              href="/logo-white.png"
               download
               className="mt-4 block text-sm text-accent hover:text-accent-strong"
             >
-              ivren.ico
+              logo-white.png
             </a>
           </div>
         </div>
         <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink-secondary">
-          Never recolor, stretch, add effects, or place the mark on a
-          background darker than white. Keep clear space around it of at
-          least half its height. For an SVG, request one — don&rsquo;t
-          auto-trace the PNG.
+          Use the blue mark or the white one, on black or a plain dark
+          background; the blue one also works on white. Don&rsquo;t recolour
+          it, stretch it or add effects. Leave space around it of at least
+          half its height. If you need an SVG, ask us for one.
         </p>
       </Section>
 
       <Section>
-        <h2 className="text-xl font-medium text-ink">Palette</h2>
+        <h2 className="display-sm">Colours</h2>
         <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {SWATCHES.map((s) => (
             <div key={s.name}>
@@ -91,14 +89,13 @@ export default function BrandPage() {
       </Section>
 
       <Section>
-        <h2 className="text-xl font-medium text-ink">Company description</h2>
+        <h2 className="display-sm">A description you can quote</h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
-          Ivren is a healthcare interface engine. It routes the clinical
-          messages that carry orders, admissions, results, and charges
-          between hospital systems &mdash; and, unlike any other engine,
-          records what it carried, what changed, and what a change would
-          break before it ships. It runs entirely on the hospital&rsquo;s
-          own machine. Ivren is a product of 42degrees.
+          Ivren is a healthcare interface engine. It carries the messages
+          behind orders, admissions, results and charges between hospital
+          systems, keeps a record of what it carried, and tests a change on
+          recorded traffic before it goes live. It runs on the
+          hospital&rsquo;s own machine. Ivren is a product of 42degrees.
         </p>
         <p className="mt-6 max-w-2xl text-sm leading-relaxed text-ink-secondary">
           Press and analyst enquiries, including requests for additional
