@@ -31,7 +31,7 @@ async function readPage(page: { title: string; href: string }) {
   ];
   html
     .querySelectorAll(
-      "[data-docs-content] :is(h2, h3, p, li, tr):not(li :is(p, li))",
+      "[data-docs-content] :is(h2, h3, p, li, tr, pre):not(li :is(p, li))",
     )
     .forEach((node) => {
       const text =

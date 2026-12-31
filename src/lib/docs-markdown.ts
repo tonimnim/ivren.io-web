@@ -46,15 +46,24 @@ function block(node: Element): string[] {
     case "FIGCAPTION":
       return [text()];
     case "UL":
-    case "OL":
+    case "OL": {
+      const start = Number(node.getAttribute("start") ?? 1);
       return [
         Array.from(node.children, (li, i) => {
-          const mark = node.tagName === "OL" ? `${i + 1}.` : "-";
+          const mark = node.tagName === "OL" ? `${start + i}.` : "-";
           return `${mark} ${inline(li).trim()}`;
         }).join("\n"),
       ];
+    }
+    case "BLOCKQUOTE":
+      return [`> ${text()}`];
     case "TABLE":
       return [table(node)];
+    case "PRE": {
+      const language = node.getAttribute("data-language") ?? "";
+      const code = (node.textContent ?? "").replace(/\n$/, "");
+      return [`\`\`\`${language}\n${code}\n\`\`\``];
+    }
     case "SVG":
     case "svg":
       return [];

@@ -385,6 +385,35 @@ h4 {
   padding: 0.15em 0.35em;
 }
 
+.prose-docs blockquote {
+  margin-top: 1.25rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
+}
+
+.prose-docs blockquote p {
+  margin-top: 0;
+}
+
+.prose-docs pre {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: 0.5rem;
+  background: var(--color-paper);
+  padding: 0.9rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.prose-docs pre code {
+  font-size: inherit;
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+
 /* A table sits in a scrolling frame. */
 .prose-docs div:has(> table) {
   margin-top: 1.25rem;

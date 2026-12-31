@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { docsGroups } from "@/lib/nav";
@@ -15,8 +16,23 @@ function item(active: boolean) {
 /** Every docs page by group, in the sidebar and in the phone drawer. */
 export function DocsNavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const nav = useRef<HTMLElement>(null);
+
+  // A page low in the list is opened with its entry in view. Only the list
+  // scrolls, never the page.
+  useEffect(() => {
+    const list = nav.current?.parentElement;
+    const link = nav.current?.querySelector('[aria-current="page"]');
+    if (!list || !link) return;
+    const box = list.getBoundingClientRect();
+    const at = link.getBoundingClientRect();
+    if (at.top < box.top || at.bottom > box.bottom) {
+      list.scrollTop += at.top - box.top - box.height / 3;
+    }
+  }, [pathname]);
+
   return (
-    <nav aria-label="Docs">
+    <nav ref={nav} aria-label="Docs">
       <Link
         href="/docs"
         onClick={onNavigate}
