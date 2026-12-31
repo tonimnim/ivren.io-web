@@ -26,7 +26,7 @@ export default async function DownloadsPage() {
     <>
       <PageHeader
         title="Downloads"
-        description="The desktop app — console and engine in one — for every machine in this organisation."
+        description="The desktop app for Windows and the engine package for Linux servers, for every machine in this organisation."
       />
 
       <div className="overflow-hidden rounded-xl border border-hairline bg-paper">

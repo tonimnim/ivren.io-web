@@ -16,7 +16,9 @@ export default function QuickStartPage() {
         Get the desktop app for Windows 10/11 (x64) from the{" "}
         <a href="/download">Download page</a>:{" "}
         <code>{artifacts[0].file}</code> for a single machine, or the MSI to
-        deploy across a fleet.
+        deploy across a fleet. On a Linux server, follow{" "}
+        <Link href="/docs/linux-server">Install on a Linux server</Link>{" "}
+        instead of this page.
       </p>
 
       <h2 id="run">Install it</h2>

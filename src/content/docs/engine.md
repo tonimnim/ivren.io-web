@@ -78,4 +78,6 @@ $state = "$env:LOCALAPPDATA\io.ivren.console\engine-state"
 ivren engine status -state $state
 ```
 
-For a service, use `"$env:ProgramData\Ivren\engine"` instead. Only administrators and the Windows account that set the service up can open that folder. `ivren service engine status` says how the service itself is doing.
+On a Linux server, run `sudo ivrenctl` in place of `ivren` and leave `-state` out. See [Install on a Linux server](/docs/linux-server).
+
+For a Windows service, use `"$env:ProgramData\Ivren\engine"` instead. Only administrators and the Windows account that set the service up can open that folder. `ivren service engine status` says how the service itself is doing.

@@ -1,13 +1,13 @@
 import { company } from "@/lib/company";
 
 /**
- * What a hospital downloads: the desktop app, which is the console and the
- * engine in one, built as a per-user installer and as an MSI for managed
- * deployment.
+ * What a hospital downloads. On Windows, the desktop app: the console and the
+ * engine in one, as a per-user installer and as an MSI for managed
+ * deployment. On a Linux server, the ivren-engine package, named as
+ * deploy/linux/build.py names it.
  *
- * Only published builds are artifacts. Ivren runs on Windows, macOS and
- * Linux; a platform whose build is not published yet is listed as coming
- * soon, never as available.
+ * Only builds that have been installed and run are artifacts. The rest are
+ * listed as coming soon, never as available.
  */
 export type Artifact = {
   file: string;
@@ -26,16 +26,25 @@ export const artifacts: Artifact[] = [
     label: "Windows MSI",
     detail: "For managed deployment across a fleet",
   },
+  {
+    file: `ivren-engine_${company.version}.0_amd64.deb`,
+    label: "Linux server .deb",
+    detail: "Debian and Ubuntu servers, x64, under systemd",
+  },
+  {
+    file: `ivren-engine-${company.version}.0-1.x86_64.rpm`,
+    label: "Linux server .rpm",
+    detail: "RHEL, Rocky and AlmaLinux servers, x64, under systemd",
+  },
 ];
 
-/** Platforms Ivren supports whose builds are not published yet. */
+/** Builds that have not been run yet. */
 export const comingSoon: { label: string; detail: string }[] = [
   { label: "macOS", detail: "The desktop app as a .dmg" },
   { label: "Linux desktop", detail: "The desktop app as .deb, .rpm and AppImage" },
   {
-    label: "Linux server",
-    detail:
-      "The engine as an ivren-engine .deb or .rpm under systemd, or a container image with a Helm chart for Kubernetes",
+    label: "Container",
+    detail: "The engine as an image, with a Helm chart for Kubernetes",
   },
 ];
 
@@ -49,4 +58,8 @@ export function artifactHref(file: string): string | null {
 /** Where an installer is asked for while no public build URL exists. */
 export const installerRequestHref = `mailto:${company.email}?subject=${encodeURIComponent(
   `Ivren ${company.version} installer request`,
+)}`;
+
+export const linuxRequestHref = `mailto:${company.email}?subject=${encodeURIComponent(
+  `Ivren ${company.version} Linux server package request`,
 )}`;

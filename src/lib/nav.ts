@@ -74,6 +74,11 @@ export const docsGroups: { title: string; pages: DocsPage[] }[] = [
         description: "Install it, create the administrator, and open it.",
       },
       {
+        title: "Install on a Linux server",
+        href: "/docs/linux-server",
+        description: "The .deb and .rpm, as a systemd service.",
+      },
+      {
         title: "Your first route",
         href: "/docs/your-first-route",
         description: "From no routes to a test message delivered, on one machine.",

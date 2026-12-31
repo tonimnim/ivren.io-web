@@ -65,7 +65,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "A service, not a window",
         description:
-          "On Windows Server the engine is its own service. It restarts after a failure and keeps running with nobody signed in (built). The Linux package runs it under systemd, checked on Debian 13 and Rocky Linux 9 and 10, and is coming soon.",
+          "On Windows Server the engine is its own service. It restarts after a failure and keeps running with nobody signed in (built). The Linux package runs it under systemd, checked on Debian 13 and Rocky Linux 9 and 10.",
       },
       {
         name: "Backup and restore",

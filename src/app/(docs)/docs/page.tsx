@@ -20,7 +20,8 @@ export default function DocsIndexPage() {
       <ol>
         <li>
           <Link href="/docs/quick-start">Install Ivren</Link> on a Windows
-          computer and create the administrator account.
+          computer, or <Link href="/docs/linux-server">on a Linux server</Link>
+          , and create the administrator account.
         </li>
         <li>
           <Link href="/docs/importing-your-estate">Import the export</Link>{" "}

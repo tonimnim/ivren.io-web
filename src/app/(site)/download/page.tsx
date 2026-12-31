@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Section } from "@/components/container";
 import { PageHero } from "@/components/page-hero";
 import { Button } from "@/components/button";
@@ -9,13 +10,14 @@ import {
   artifacts,
   comingSoon,
   installerRequestHref,
+  linuxRequestHref,
 } from "@/lib/releases";
 
 export const metadata: Metadata = pageMetadata({
   title: "Download",
   path: "/download",
   description:
-    "Get Ivren for Windows, as an installer for one person or an MSI for managed deployment. macOS, Linux and a server container are coming soon. It needs no cloud service and runs fully offline.",
+    "Get Ivren for Windows, as an installer or an MSI, and for Linux servers, as a .deb or .rpm. macOS, the Linux desktop app and a container are coming soon. It needs no cloud service and runs fully offline.",
 });
 
 const code = (s: string) => (
@@ -30,13 +32,14 @@ const STEPS = [
     body: (
       <>
         {code(artifacts[0].file)} for a single machine, or the{" "}
-        {code(artifacts[1].file)} to deploy to many.
+        {code(artifacts[1].file)} to deploy to many. A Linux server takes the{" "}
+        {code(".deb")} or {code(".rpm")}.
       </>
     ),
   },
   {
     title: "Install",
-    body: "The installer sets Ivren up for the person signed in and needs no administrator rights. IT can push the MSI with the tools it already uses.",
+    body: "The installer sets Ivren up for the person signed in and needs no administrator rights. IT can push the MSI with the tools it already uses. On Linux, install the package and run the engine as a service.",
   },
   {
     title: "Look around",
@@ -54,10 +57,12 @@ const REQUIREMENTS = [
   "Windows 10 or 11, x64, for the Windows installers",
   "The Microsoft Edge WebView2 runtime. It is part of Windows 11; on Windows 10 the installer adds it if it is missing, which needs a connection once. Deploy WebView2 first on an air-gapped Windows 10 machine",
   "No administrator rights for the per-user installer",
+  "On Linux, an x64 server with systemd 250 or later: RHEL, Rocky or AlmaLinux 9, Debian 12, Ubuntu 24.04, or newer. Tested on Rocky Linux 9 and 10 and Debian 13",
 ];
 
 export default function DownloadPage() {
   const primary = artifactHref(artifacts[0].file);
+  const linux = artifactHref(artifacts[2].file);
 
   return (
     <>
@@ -65,8 +70,8 @@ export default function DownloadPage() {
         title="Get Ivren."
         intro={
           <>
-            <strong>One app, for Windows.</strong> The console and the engine
-            come together, and nothing is uploaded.
+            <strong>For Windows, and for Linux servers.</strong> The console
+            and the engine come together, and nothing is uploaded.
           </>
         }
       >
@@ -78,7 +83,15 @@ export default function DownloadPage() {
           >
             {primary
               ? `Download ${company.version} for Windows`
-              : `Ask for the ${company.version} installer`}
+              : `Ask for the Windows installer`}
+          </Button>
+          <Button
+            href={linux ? "#releases" : linuxRequestHref}
+            external={!linux}
+            variant="secondary"
+            className="w-full sm:w-auto"
+          >
+            {linux ? "Linux server packages" : "Ask for the Linux package"}
           </Button>
           <Button
             href="/docs/quick-start"
@@ -106,7 +119,7 @@ export default function DownloadPage() {
       </Section>
 
       <Section>
-        <h2 className="display-sm">
+        <h2 id="releases" className="display-sm scroll-mt-24">
           Releases
         </h2>
         <div className="mt-6 overflow-x-auto">
@@ -151,6 +164,16 @@ export default function DownloadPage() {
             </tbody>
           </table>
         </div>
+        <p className="mt-4 text-sm text-ink-secondary">
+          Setting up a Linux server:{" "}
+          <Link
+            href="/docs/linux-server"
+            className="text-accent hover:text-accent-strong"
+          >
+            install guide
+          </Link>
+          .
+        </p>
         <h3 className="mt-10 text-lg font-medium text-ink">Coming soon</h3>
         <ul className="mt-3 divide-y divide-hairline-soft text-sm">
           {comingSoon.map((p) => (

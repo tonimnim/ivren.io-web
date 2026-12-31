@@ -49,7 +49,7 @@ export default function ProductPage() {
         <h2 className="display-lg max-w-[14ch]">Try it on your own exports.</h2>
         <p className="lead mt-7">Or start with the sample data. It&rsquo;s in the app.</p>
         <Button href="/download" className="mt-8">
-          Get Ivren for Windows
+          Get Ivren
         </Button>
       </Section>
     </>

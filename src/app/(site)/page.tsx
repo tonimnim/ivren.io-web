@@ -67,7 +67,7 @@ export default function Home() {
             </p>
             <div className="mt-9 grid max-w-[31rem] gap-3 sm:grid-cols-2">
               <Button href="/download" className="sm:col-span-2">
-                Get Ivren for Windows
+                Get Ivren
               </Button>
               <Button href="/docs/quick-start" variant="secondary">
                 Quick start
@@ -203,7 +203,7 @@ export default function Home() {
             air-gapped machine never contacts us at all.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button href="/download">Get Ivren for Windows</Button>
+            <Button href="/download">Get Ivren</Button>
             <Button href="/security" variant="secondary">
               Read the security page
             </Button>
