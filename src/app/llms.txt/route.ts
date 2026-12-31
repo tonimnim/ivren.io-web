@@ -12,7 +12,7 @@ const BODY = `# Ivren
 
 ## What it is
 
-Ivren is an interface engine, not a layer over one. It receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server, and Oracle over TCPS), TCP, serial and ASTM, parses the healthcare wire formats below, runs filters and transforms through one durable reviewed pipeline, and fans out — with fsync-before-ack queues, dead letters, replay, retention, ACK semantics and a hash-chained audit trail. Off the machine it delivers only to approved, pinned targets: over TLS or SSH, or in the clear by plain FTP, TCP or ASTM to a target declared plaintext. A production target needs two people's approval.
+Ivren is an interface engine, not a layer over one. It receives and delivers over MLLP, HTTP and HTTPS, file, SFTP, FTPS and FTP, SMTP, IMAP and POP3, SOAP with WS-Security, STOMP, AMQP 0-9-1 and 1.0, Kafka, IBM MQ, databases (PostgreSQL, MySQL, SQL Server, and Oracle over TCPS), TCP, serial and ASTM, parses the healthcare wire formats below, runs filters and transforms through one durable reviewed pipeline, and fans out — with fsync-before-ack queues, dead letters, replay, retention, ACK semantics and a hash-chained audit trail. Off the machine it delivers only to approved, pinned targets: over TLS or SSH, or in the clear by plain FTP, MLLP, TCP or ASTM to a target declared plaintext. A production target needs two people's approval.
 
 It also imports the configuration of an incumbent engine, drafts an Ivren route for each channel that carries and names why the others don't; a draft runs nothing until someone plans and applies it. That is a migration on-ramp — how a hospital leaves the engine it runs today — not what Ivren is.
 
@@ -48,7 +48,7 @@ HL7 v2 (multiple versions, with an embedded data dictionary), FHIR R4 and R5 in 
 - Deployment gate: \`ivren gate\` decides whether a change may deploy, using CI exit codes — 0 PASS, 1 FAIL, 2 could-not-complete, 3 INDETERMINATE, 4 REFUSED. Missing evidence can never become PASS.
 - Replay and probe: \`ivren replay\` replays a recorded corpus against approved non-production targets only; production-class targets are structurally refused. \`ivren probe\` shows what a connector would do without doing it.
 - Route bundles: routes move from a test installation to production as one signed bundle with the maps, contracts and consent policies they pin, never credentials or messages; on production a second person approves before it applies (built).
-- Shadow-run migration: runs a proposed route over the inbound messages the existing engine received, delivers nothing, and compares the result with what the incumbent wrote out, in a signed divergence report locating any difference to the exact field. There is no live tee into production traffic.
+- Shadow run: runs a proposed route beside production on real traffic, delivers nothing from it, and compares what it would have sent with what was sent, in signed reports locating any difference to the exact field. It takes a copy and cannot hold production up. A second person approves the cutover. \`ivren shadow\` makes the same comparison offline, on recorded files.
 - Message search: the archive by time, outcome, control id, or a route's messages by patient identifier; a message opens masked; the full view and an export need a reason and a second person's approval through break-glass (built).
 - Local engine: durable queues with fsync-before-ack, retry lanes with backoff, dead-letter handling, and alert-on-silence when an expected feed goes quiet; alerts and their clears go to email, a webhook, Slack or PagerDuty (built).
 - Full disk: below a free-space reserve (512 MB by default) the engine refuses new messages with AE, alerts, keeps delivering and resumes by itself; proved in a twelve-round drill with every acknowledged message delivered.
@@ -78,6 +78,14 @@ Location: ${company.location}
 - https://ivren.io/pricing — tiers and licensing
 - https://ivren.io/security — data boundary, AI boundary, audit
 - https://ivren.io/docs — documentation index
+- https://ivren.io/docs/your-first-route — a test message, end to end
+- https://ivren.io/docs/connecting-a-system — connecting a real system
+- https://ivren.io/docs/transports — every transport and what it does
+- https://ivren.io/docs/route-file — the route document, field by field
+- https://ivren.io/docs/maps — maps and code tables
+- https://ivren.io/docs/shadow-and-cutover — shadow runs and cutover
+- https://ivren.io/docs/queues-and-dead-letters — retries and parked messages
+- https://ivren.io/docs/limits — limits and defaults
 - https://ivren.io/docs/cli-reference — the CLI commands and exit codes
 - https://ivren.io/docs/importing-your-estate — how to import engine exports
 - https://ivren.io/docs/faq — common questions
