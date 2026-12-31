@@ -8,7 +8,7 @@ Nobody can register themselves. The first account is created at first run, and a
 2. Give them the username and password.
 3. At first sign-in they leave the code empty, scan their own authenticator and choose their own password.
 
-A password needs at least six characters and cannot be a common one. **Withdraw invitation** cancels one that nobody has used.
+A password needs at least six characters and cannot be a common one. Changing it, in Settings, signs out your other sessions. **Withdraw invitation** cancels one that nobody has used.
 
 ## Roles
 
@@ -73,6 +73,6 @@ The engine keeps running while the screen is locked.
 
 ## Remove access
 
-**Disable** ends the person's sessions at once and keeps the account in the list, so the audit trail still names them. There is no way to enable it again in this build, or to use the same username for a new account.
+**Disable** ends the person's sessions at once and keeps the account in the list, so the audit trail still names them. There is no way to enable it again in this build, or to use the same username for a new account. For someone who signs in through your provider, **Remove account** then clears the row, and they stay refused.
 
 Someone disabled only at your identity provider keeps their session until it ends, up to 12 hours. Disable them in Ivren as well to end it at once.

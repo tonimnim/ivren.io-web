@@ -104,7 +104,7 @@ const GROUPS: { title: string; verbs: [string, string][] }[] = [
       ["packs list / show", "What the packs in this build cover."],
       ["registry pull / install / list / activate / rollback", "Signed packs."],
       ["credential", "The credential store. ivren help credential lists its commands."],
-      ["account begin / confirm", "The first account."],
+      ["account provision / begin / confirm", "Seal the root key, and create the first account."],
       ["account reset / finish", "The way back in for a locked-out administrator."],
       ["account custody / reseal", "What guards the root key."],
     ],
@@ -220,6 +220,11 @@ export default function CliReferencePage() {
         <li>
           OpenTelemetry export sends nothing until a collector is set, and
           then only to it.
+        </li>
+        <li>
+          <code>audit verify</code> reads the locked copies in your own bucket,
+          if you set one up; <code>-local-only</code> skips that. The console
+          contacts your time-stamp authority and that bucket while it is open.
         </li>
       </ul>
 

@@ -39,7 +39,10 @@ ivren activate`}</code>
       </pre>
       <p>
         The first writes the request, the second installs what you bring
-        back, and the third says what the licence allows.
+        back, and the third says what the licence allows. The licence is kept
+        in <code>%LOCALAPPDATA%\Ivren</code>, or{" "}
+        <code>~/.local/state/ivren</code> on Linux. Set{" "}
+        <code>IVREN_LICENCE_DIR</code> to use another folder.
       </p>
       <p>
         Line-wrapping by email clients cannot break the request — it&rsquo;s
@@ -56,8 +59,10 @@ ivren activate`}</code>
         The weekly check is made by a running engine, however the machine was
         activated. It sends the licence&rsquo;s ID, the machine&rsquo;s hashed
         fingerprint and the engine&rsquo;s version. If there is no answer,
-        nothing changes and it tries again within the hour. If the licence has
-        been revoked, deployed routes keep running and changes are refused.
+        it tries again within the hour. Once a machine has confirmed its
+        licence online, going 14 days past a missed weekly check has the same
+        effect as a lapse, until it connects again. A machine that has never
+        connected is not affected. If the licence has been revoked, deployed routes keep running and changes are refused.
       </p>
       <p>
         A lapse never stops patient traffic. Routes already deployed keep

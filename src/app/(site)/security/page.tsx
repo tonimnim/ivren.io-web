@@ -58,8 +58,9 @@ export default function SecurityPage() {
             listed, so you can change them. The console never shows them.
           </p>
           <p>
-            Message content stays on your disk, encrypted: in the queue until
-            it is delivered, and in the message archive for 90 days or 4 GB.
+            Message content stays on your disk, encrypted: in the queues and
+            dead letters until it is settled, and in the message archive for 90
+            days or 4 GB.
           </p>
         </Block>
 
