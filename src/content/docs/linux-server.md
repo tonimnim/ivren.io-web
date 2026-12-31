@@ -111,9 +111,8 @@ systemd restarts the engine 30 seconds after a failure. It does not restart one 
 The service runs `/etc/ivren/routes.json`. The console keeps its own copy of the routes, and everything else you set there, in the engine's folder, `/var/lib/ivren/.ivren/engine`. So routes applied in the console do not reach the service. Copy `routes.json` to `/etc/ivren`, and with it every file and folder the routes name, such as `maps`, `contracts`, `consent`, `mandated` and program modules. The engine looks for them beside its route file, and does not start if one is missing. Let the `ivren` group read them, then restart. With maps, for example:
 
 ```shell
-cd /etc/ivren
-sudo chown -R root:ivren routes.json maps
-sudo chmod -R u=rwX,g=rX,o= routes.json maps
+sudo chown -R root:ivren /etc/ivren/routes.json /etc/ivren/maps
+sudo chmod -R u=rwX,g=rX,o= /etc/ivren/routes.json /etc/ivren/maps
 sudo systemctl restart ivren
 ```
 
