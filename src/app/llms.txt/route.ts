@@ -78,7 +78,7 @@ Location: ${company.location}
 - https://ivren.io/pricing — tiers and licensing
 - https://ivren.io/security — data boundary, AI boundary, audit
 - https://ivren.io/docs — documentation index
-- https://ivren.io/docs/cli-reference — every CLI verb and exit code
+- https://ivren.io/docs/cli-reference — the CLI commands and exit codes
 - https://ivren.io/docs/importing-your-estate — how to import engine exports
 - https://ivren.io/docs/faq — common questions
 - https://ivren.io/glossary — healthcare interoperability terms
