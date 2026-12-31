@@ -34,7 +34,7 @@ A filter tests one field. A message that fails a route's filter is not delivered
 ]
 ```
 
-Every filter in the list must pass. The file is configuration, so never put a patient identifier in a filter.
+Every filter in the list must pass. There is no OR and no pattern matching: use `in`, or two destinations. Values must match exactly, capitals included. `not_equals` and `not_in` also pass when the field is empty. The file is configuration, so never put a patient identifier in a filter.
 
 ## Transforms
 
@@ -62,11 +62,21 @@ Every filter in the list must pass. The file is configuration, so never put a pa
 
 `on_miss` has no default. Choose `keep`, `clear` or `park` for a value the table does not hold.
 
-To change a message's type, release or standard, use a [map](/docs/maps).
+If a transform cannot be done, such as a `set` on a segment the message does not have, the whole message is parked and no destination gets it. `MSH-1` and `MSH-2` cannot be changed.
+
+Filters and transforms work on HL7 v2 and JSON routes. To change a message's type, release or standard, use a [map](/docs/maps).
 
 ## Chain routes
 
-A destination with the `route` transport hands its copy to another route. Use it to split work, or to share one step between feeds.
+A destination with the `route` transport hands its copy to another route. Use it to split work, or to share one step between feeds. Both ends name each other: the first route's destination gives the second route's key, and the second route's source gives the first's. A route has one route feeding it at most, and a loop is refused.
+
+```json
+{ "key": "to-lab", "name": "To the lab route", "enabled": true, "transport": "route", "address": "lab-orders" }
+```
+
+```json
+"source": { "name": "From intake", "transport": "route", "address": "intake" }
+```
 
 ## Hold duplicates
 
@@ -76,7 +86,7 @@ Dedupe holds a copy of a message the route already took, judged by its control I
 "dedupe": { "window_seconds": 600 }
 ```
 
-It is off unless you add it, because some systems reuse control IDs and a correction can arrive with the ID of the message it corrects. A held copy waits in Dead letters, and replaying it from there delivers it. It works on HL7 v2 routes.
+The window is 60 seconds to a day. It is off unless you add it, because some systems reuse control IDs and a correction can arrive with the ID of the message it corrects. A held copy waits in Dead letters, and replaying it from there delivers it. It works on HL7 v2 routes.
 
 ## Hold a route
 

@@ -7,13 +7,30 @@ A route carries one standard. A job that needs two is two routes, because a fiel
 | Standard | Versions | Filter | Transform | Map |
 | --- | --- | --- | --- | --- |
 | HL7 v2 | 2.1 to 2.8.2 | yes | yes | yes |
-| FHIR | R4 (4.0.0, 4.0.1) and R5 (5.0.0) | no | no | yes |
+| FHIR | R4 (4.0.0, 4.0.1) and R5 (5.0.0) | no | no | no |
 | JSON | any document | yes | yes | no |
 | X12 | 5010 claims and other transactions | no | no | no |
 | NCPDP | D.0 pharmacy claims | no | no | no |
 | CDA | R2 and C-CDA document types | no | no | no |
 | ASTM | E1394 records | no | no | no |
 | Document | any file, such as a PDF | no | no | no |
+
+A map reads HL7 v2 and writes HL7 v2 or FHIR.
+
+## How to write it in a route
+
+| Standard | `standard` | `version` | `types`, for example |
+| --- | --- | --- | --- |
+| HL7 v2 | `hl7v2` | `2.5.1` | `{ "code": "ADT", "trigger": "A01" }` |
+| FHIR | `fhir` | `4.0.1` | `{ "code": "Patient" }` |
+| JSON | `json` | none | none |
+| X12 | `x12` | `005010X222A1` | `{ "code": "837" }` |
+| NCPDP | `ncpdp` | `D0` | `{ "code": "B1" }` |
+| CDA | `cda` | `R2` | `{ "code": "discharge-summary" }` |
+| ASTM | `astm` | `E1394` | `{ "code": "result" }` |
+| Document | `document` | none | none |
+
+With no `types`, the route takes every type. An HL7 type with no `trigger` takes every trigger. A message of a type that is not listed is refused.
 
 ## HL7 v2
 
@@ -63,4 +80,4 @@ ivren parse message.hl7
 ivren cda inspect document.xml
 ```
 
-`parse` prints the field tree. `cda inspect` lists templates, sections and findings without printing what the document says. Both run on this machine and need no licence to understand an estate.
+`parse` prints the field tree. Add `-raw` for the values as sent, or `-names=false` to leave out the field names. `cda inspect` lists templates, sections and findings without printing what the document says. Both run on this machine and need no licence to understand an estate.

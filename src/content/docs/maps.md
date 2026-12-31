@@ -49,7 +49,56 @@ Any rule can have a condition. Because a map is not a program, Ivren can say wit
 }
 ```
 
-One message can become several FHIR resources, such as one Observation for each `OBX`.
+FHIR paths count from zero, so the first name is `Patient.name[0]`.
+
+### Conditions
+
+`when` runs a rule only if a field passes a test: `present`, `absent`, `equals`, `not_equals` or `in`.
+
+```json
+{
+  "id": "inpatient",
+  "op": "copy",
+  "from": ["PV1-3"],
+  "to": "PV1-6",
+  "when": { "path": "PV1-2", "test": "equals", "values": ["I"] }
+}
+```
+
+`pick` has the same shape and chooses one segment among several, such as the `OBX` whose `OBX-3.1` is `8462-4`. None writes nothing, and two refuse the message.
+
+### One message, several resources
+
+`"each": { "segment": "OBX" }` on the map writes one output for each segment, such as one Observation for each result. One message can make up to 500.
+
+### Limits
+
+A map can hold 2,048 rules and 128 tables of 4,096 rows, and be up to 4 MB.
+
+## Add a map to a destination
+
+```json
+"map": {
+  "file": "maps/adt-to-patient.xlate.json",
+  "digest": "<64 hex characters>",
+  "emits": "fhir",
+  "release": "4.0.1"
+}
+```
+
+`file` is beside the route document. `emits` is `hl7v2` or `fhir`, and `release` goes with FHIR only. If the digest is wrong, the engine refuses to start and prints the right one.
+
+The engine also refuses a map when:
+
+- the route lists any message type but the one the map reads, or none,
+- the route's version is not the map's,
+- a field the target requires has no rule,
+- it writes FHIR and the destination is MLLP,
+- the route carries claims or has a consent policy.
+
+## Start from a template
+
+On **Assisted mapping**, **Templates** adds a ready draft: scheduling to orders (`SIU^S12` to `ORM^O01`), and three that write FHIR for Epic: vital signs, blood pressure and clinical notes. Change the codes to your site's before you use one.
 
 ## Draft a map from samples
 
@@ -64,7 +113,7 @@ The samples stay on this computer. Ivren keeps which positions they fill, not th
 
 ## Put a draft to use
 
-1. Press **Use on route** beside the draft. The route editor opens a plan with the map added.
+1. Press **Use on route** beside the draft. The route editor opens a plan with the map added. If the map writes FHIR, change `"emits": "hl7v2"` to `"emits": "fhir"` in the editor first.
 2. Run a [shadow run](/docs/shadow-and-cutover) that includes it.
 3. After a clean period, someone who did not write the draft approves it.
 
@@ -82,6 +131,8 @@ The **Map** screen shows each map in use, its tables and every row, with who add
 | `empty` | The field is emptied. |
 | `default` | A set value is written. |
 | `fail` | The message is parked. |
+
+To add rows by hand or from a file, open **Code table**, then **Import CSV**. **Targets are LOINC** checks each code you add.
 
 **Codes no table holds** lists the codes that were missed, and how often. Add a row, save, and restart the engine to run it.
 
@@ -101,4 +152,4 @@ An import changes the map file, so its digest changes too. Put the digest the co
 
 ## Build a whole interface
 
-**New interface**, on Assisted mapping, builds a route, its maps, a data contract and test cases from a description. Review the parts, run the cases, then plan it like any change. Nothing runs until the plan is applied.
+**New interface**, on Assisted mapping, builds a route, its maps, a data contract and test cases from a description. Under **Implementation guide** you can add the other system's PDF, which is read on this computer. **Build package** checks the parts and runs the cases. **Accept and plan** takes it to the route editor. Nothing runs until the plan is applied.

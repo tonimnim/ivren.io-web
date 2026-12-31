@@ -9,7 +9,7 @@ A data contract is a set of rules the messages on a route must meet, such as "PI
 | `observe` | Goes on, and is flagged. |
 | `inline` | Is held. |
 
-A contract that names no mode observes. Start there, see what it flags, then enforce. A rule with the severity `review` never holds a message.
+A contract that names no mode observes. Start there, see what it flags, then enforce. A rule with the severity `review` or `informational` never holds a message.
 
 A contract that flags or holds messages raises an [alert](/docs/alerts).
 
@@ -48,9 +48,11 @@ A contract that flags or holds messages raises an [alert](/docs/alerts).
 
 Paths are checked against the HL7 dictionary when the contract loads, so a mistyped path is refused instead of never failing.
 
+Counts are written `1..1`, `0..1` or `1..*`.
+
 ## Pin it on a route
 
-Keep the file beside the route document and run:
+Keep the file in a `contracts` folder beside the route document, named after the contract's `id`, and run:
 
 ```shell
 ivren contract pin -contract contracts/site.adt-demographics.json
