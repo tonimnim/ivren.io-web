@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { docsMetadata } from "@/lib/docs-metadata";
 
-export const metadata: Metadata = { title: "CLI reference" };
+export const metadata: Metadata = docsMetadata("/docs/cli-reference");
 
 // The groups and verbs of `ivren help`, in its order.
 const GROUPS: { title: string; verbs: [string, string][] }[] = [

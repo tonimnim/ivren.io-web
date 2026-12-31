@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { docsMetadata } from "@/lib/docs-metadata";
 
-export const metadata: Metadata = { title: "Security architecture" };
+export const metadata: Metadata = docsMetadata("/docs/security-architecture");
 
 export default function SecurityArchitecturePage() {
   return (

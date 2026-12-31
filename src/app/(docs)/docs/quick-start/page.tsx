@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { docsMetadata } from "@/lib/docs-metadata";
 import { artifacts } from "@/lib/releases";
 
-export const metadata: Metadata = { title: "Quick start" };
+export const metadata: Metadata = docsMetadata("/docs/quick-start");
 
 export default function QuickStartPage() {
   return (

@@ -61,12 +61,60 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   },
 ];
 
-export const docsNav: { title: string; href: string }[] = [
-  { title: "Quick start", href: "/docs/quick-start" },
-  { title: "Importing your estate", href: "/docs/importing-your-estate" },
-  { title: "The console", href: "/docs/console" },
-  { title: "CLI reference", href: "/docs/cli-reference" },
-  { title: "Licensing and activation", href: "/docs/licensing-activation" },
-  { title: "Security architecture", href: "/docs/security-architecture" },
-  { title: "FAQ", href: "/docs/faq" },
+export type DocsPage = { title: string; href: string; description: string };
+
+/** The docs sidebar, the docs index and the previous/next order. */
+export const docsGroups: { title: string; pages: DocsPage[] }[] = [
+  {
+    title: "Getting started",
+    pages: [
+      {
+        title: "Quick start",
+        href: "/docs/quick-start",
+        description: "Install it, create the administrator, and open it.",
+      },
+      {
+        title: "Importing your estate",
+        href: "/docs/importing-your-estate",
+        description: "Export from your current engine and load it into Ivren.",
+      },
+      {
+        title: "FAQ",
+        href: "/docs/faq",
+        description: "Short answers to common questions.",
+      },
+    ],
+  },
+  {
+    title: "Using Ivren",
+    pages: [
+      {
+        title: "The console",
+        href: "/docs/console",
+        description: "The screens, and what a finding means.",
+      },
+      {
+        title: "CLI reference",
+        href: "/docs/cli-reference",
+        description: "The commands, what uses the network, and the exit codes.",
+      },
+    ],
+  },
+  {
+    title: "Licensing and security",
+    pages: [
+      {
+        title: "Licensing and activation",
+        href: "/docs/licensing-activation",
+        description: "Activating online and offline, and what a lapse does.",
+      },
+      {
+        title: "Security architecture",
+        href: "/docs/security-architecture",
+        description: "What stays, what crosses, and how it is enforced.",
+      },
+    ],
+  },
 ];
+
+export const docsNav: DocsPage[] = docsGroups.flatMap((g) => g.pages);

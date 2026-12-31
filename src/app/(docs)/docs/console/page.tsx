@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { docsMetadata } from "@/lib/docs-metadata";
 
-export const metadata: Metadata = { title: "The console" };
+export const metadata: Metadata = docsMetadata("/docs/console");
 
 export default function ConsolePage() {
   return (

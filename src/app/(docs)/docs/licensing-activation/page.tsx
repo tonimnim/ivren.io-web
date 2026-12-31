@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { docsMetadata } from "@/lib/docs-metadata";
 
-export const metadata: Metadata = { title: "Licensing & activation" };
+export const metadata: Metadata = docsMetadata("/docs/licensing-activation");
 
 export default function LicensingActivationPage() {
   return (

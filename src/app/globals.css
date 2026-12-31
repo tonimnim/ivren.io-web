@@ -289,70 +289,69 @@ h4 {
   font-variant-numeric: tabular-nums;
 }
 
-.prose-docs h1 {
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
-  line-height: 1;
-  letter-spacing: -0.042em;
-  margin-bottom: 1.25rem;
-}
-
-
-
-.prose-docs h2 {
-  font-size: 1.375rem;
-  scroll-margin-top: 6rem;
-  padding-top: 2.5rem;
-  margin-top: 2.5rem;
-  border-top: 1px solid var(--color-hairline-soft);
-}
-
-.prose-docs h1 + p + h2,
-.prose-docs h1 + p + section > h2,
-.prose-docs h1 + p + div > h2 {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: none;
-}
-
-/* In base, so a link that sets its own colour keeps it. */
-@layer base {
-  .prose-docs a {
-    color: var(--color-accent-ink);
-  }
-
-  .prose-docs a:hover {
-    color: var(--color-accent-ink-strong);
-  }
-}
-
-.prose-docs h3 {
-  font-size: 1.05rem;
-  margin-top: 1.75rem;
-  margin-bottom: 0.5rem;
-}
-
-.prose-docs p {
-  margin-top: 1rem;
+.prose-docs {
+  font-size: 0.98rem;
   line-height: 1.75;
   color: var(--color-ink-secondary);
 }
 
-.prose-docs h1 + p {
-  font-size: 1.125rem;
-  color: var(--color-ink-secondary);
-  margin-bottom: 2.5rem;
+.prose-docs h1,
+.prose-docs h2 {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.prose-docs h1 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.prose-docs h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  scroll-margin-top: 6rem;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+}
+
+.prose-docs h3 {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  scroll-margin-top: 6rem;
+  margin-top: 1.7rem;
+  margin-bottom: 0.65rem;
+}
+
+/* In base, so a link that sets its own style keeps it. */
+@layer base {
+  .prose-docs a {
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .prose-docs a:hover {
+    text-decoration-color: var(--color-ink);
+  }
+}
+
+.prose-docs p {
+  margin-top: 1rem;
 }
 
 .prose-docs ul,
 .prose-docs ol {
   margin-top: 1rem;
-  padding-left: 1.25rem;
-  color: var(--color-ink-secondary);
-}
-
-.prose-docs li {
-  margin-top: 0.5rem;
-  line-height: 1.7;
+  padding-left: 1.6rem;
 }
 
 .prose-docs ul {
@@ -363,55 +362,62 @@ h4 {
   list-style: decimal;
 }
 
-.prose-docs code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background: var(--color-surface-2);
-  border-radius: 0.25rem;
-  padding: 0.15em 0.4em;
+.prose-docs li {
+  margin-top: 0.5rem;
+  padding-left: 0.35rem;
 }
 
-.prose-docs pre {
-  margin-top: 1.25rem;
-  overflow-x: auto;
-  border-radius: 0.5rem;
-  background: var(--color-terminal-bg);
-  color: var(--color-terminal-ink);
-  padding: 1.1rem 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.7;
-}
-
-.prose-docs pre code {
-  background: none;
-  padding: 0;
-}
-
-.prose-docs table {
-  margin-top: 1.5rem;
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.875rem;
-}
-
-.prose-docs th {
-  text-align: left;
+.prose-docs li::marker {
   color: var(--color-ink-label);
-  font-weight: 500;
-  border-bottom: 1px solid var(--color-hairline);
-  padding: 0.5rem 0.75rem 0.5rem 0;
-}
-
-.prose-docs td {
-  border-bottom: 1px solid var(--color-hairline-soft);
-  padding: 0.6rem 0.75rem 0.6rem 0;
-  color: var(--color-ink-secondary);
 }
 
 .prose-docs strong {
   color: var(--color-ink);
   font-weight: 600;
+}
+
+.prose-docs code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border-radius: 0.3rem;
+  padding: 0.15em 0.35em;
+}
+
+/* A table sits in a scrolling frame. */
+.prose-docs div:has(> table) {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--color-hairline-soft);
+  border-radius: 0.5rem;
+}
+
+.prose-docs table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.prose-docs th,
+.prose-docs td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.7rem 0.75rem;
+}
+
+.prose-docs td:first-child {
+  width: 34%;
+}
+
+.prose-docs th {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.prose-docs tr + tr > td,
+.prose-docs thead + tbody > tr > td {
+  border-top: 1px solid var(--color-hairline-soft);
 }
 
 .reveal {
