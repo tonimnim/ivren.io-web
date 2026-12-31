@@ -16,11 +16,13 @@ The engine must be running, because it holds the recorded traffic. A plan rehear
 | --- | --- |
 | Nothing lost | No field and no delivery would be lost. |
 | Loses data | The change drops a field, loses deliveries, or parks more messages. |
-| Not fully rehearsed | There was no traffic to replay, the route was sampled, or it cannot be compared. |
+| Not fully rehearsed | There was no traffic to replay on a route that already ran, the route was sampled, or it cannot be compared. |
 
 Nothing lost does not mean nothing changes. Values that change and fields that are added are still listed under each route, so read the list. Differences are named by destination and field, never by value.
 
-Only HL7 v2 destinations are compared field by field.
+> A route that is new, or newly enabled, also reads **Nothing lost**, because nothing recorded runs through it yet. Test it with [Send test](/docs/testing-with-synthetic-data) or a [shadow run](/docs/shadow-and-cutover).
+
+Only HL7 v2 destinations are compared field by field. One plan runs at a time, for up to 30 minutes. A plan covers routes and maps, not targets or credentials.
 
 ## Apply it
 
@@ -44,7 +46,7 @@ ivren plan -state $state -actor NAME -hours 72 -o plan.json proposed.json
 | 1 | A field or a delivery would be lost |
 | 2 | The plan could not run |
 | 3 | A changed route could not be fully rehearsed |
-| 4 | The proposal was refused |
+| 4 | The proposal was refused, or the engine is not running |
 
 ## Changes nobody planned
 
@@ -59,3 +61,14 @@ ivren change propose -routes routes.json -author ANN -o change.json
 ivren change review -change change.json -actor BEN
 ivren change approve -change change.json -approver CAT
 ```
+
+Review comes before approval. The author may review but not approve. `-valid-for` changes how long the approval lasts, up to 14 days.
+
+Check the record, then start the engine on exactly those routes:
+
+```shell
+ivren change show -change change.json
+ivren engine run routes.json -approval change.json -state $state -actor DEE
+```
+
+Add the options the engine usually runs with. If the routes no longer match what was approved, or the approval has run out, it does not start. A start under an approval becomes this engine's baseline for [Drift](/docs/history-and-drift).

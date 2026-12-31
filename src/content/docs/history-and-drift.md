@@ -24,11 +24,20 @@ Drift is a difference between what runs and what a person approved, such as an a
 | Unreachable | It could not be read. |
 | Not checked | No check has run yet. |
 
-This engine is measured against its last start under an approved change, such as a shadow cutover. Until there is one it shows **No baseline**, and a difference is not caught.
+This engine is measured against its last start under an approved change, such as a shadow cutover or an approved [change record](/docs/planning-a-change#review-as-a-file). Until there is one it shows **No baseline**, and a difference is not caught.
 
 ## Watch another engine
 
-Press **Connect a server**, choose its kind and give what the console asks for: an address and a login that can read configuration, or the engine's site folder. Then approve a baseline: what it runs now or, for some engines, the imported estate. Ivren checks it every 15 minutes by default and never changes it.
+Press **Connect a server** and choose its kind: Mirth, Iguana 6, IguanaX, Rhapsody or Cloverleaf. Give an address and a login that can read configuration or, for Cloverleaf, the site folder.
+
+Then approve a baseline:
+
+- **Approve what it runs** takes its configuration as it is now.
+- **Approve import**, for Mirth and Iguana 6, compares it with the estate you imported.
+
+Ivren checks every 15 minutes. You can choose 5, 15, 30 or 60 minutes, or 4 hours, or press **Check now**. It never changes the other engine. For some kinds the reader has been tested only against stand-ins, so check the first results by hand.
+
+For Mirth and Iguana, a second login, the **Message reader**, lets a [shadow run](/docs/shadow-and-cutover) read what the old engine sent.
 
 Scripts and external files are not compared. An edited script shows up in a [shadow run](/docs/shadow-and-cutover) instead, as a difference in the messages.
 

@@ -17,16 +17,31 @@ Each installation has an `environment.json` in the engine's state folder. Both u
     "lab_target": "lab-prod"
   },
   "senders": {
-    "adt_senders": ["10.1.2.15"]
+    "adt_to_lab_senders": ["10.1.2.15"]
   }
 }
 ```
 
-An installation whose file cannot be read counts as production.
+An installation whose file cannot be read counts as production. One with no file at all does not, so any engineer can apply changes there, and it cannot take bundles. Write the file on both.
+
+Names are lowercase letters, digits and `_`, starting with a letter. When a route is exported, its list of senders is named after the route, so `adt-to-lab` needs a list called `adt_to_lab_senders` in production's `senders`.
 
 ## Trust the test installation
 
-On test, run `ivren routes environment -state $state`. It prints the installation's ID and bundle key. Add them to `trust` in production's file. A bundle from an installation that is not trusted is refused.
+On test, run `ivren routes environment -state $state`. It prints the installation's ID and bundle key. Add them to production's file:
+
+```json
+"trust": [
+  {
+    "name": "north-general-test",
+    "install": "<installation ID>",
+    "key": "<bundle key>"
+  }
+],
+"second_person": true
+```
+
+`second_person` is on for production unless you turn it off. A bundle from an installation that is not trusted is refused.
 
 ## Export and import
 
@@ -35,7 +50,7 @@ On test, run `ivren routes environment -state $state`. It prints the installatio
 3. Read what would change. Production's own values are already filled in.
 4. Press **Plan**, to rehearse the bundle on production's recorded traffic.
 5. A second person, an owner or administrator who neither exported nor imported it, approves.
-6. An owner or administrator presses **Apply**.
+6. An owner or administrator presses **Apply**. Approve and Apply each ask for a fresh authenticator code.
 
 > Messages still queued on a route that changes move to [Dead letters](/docs/queues-and-dead-letters) when the engine starts again, on Apply and on Roll back. Let the queues empty first, or replay them afterwards.
 
@@ -50,7 +65,13 @@ ivren routes import-bundle -state $state -actor NAME adt.bundle
 
 ## If it is refused
 
-Every reason is listed and nothing is staged. The usual ones are a parameter or sender list production does not declare, a target it does not have, or a file changed after export.
+Every reason is listed and nothing is staged. The usual ones are a parameter or sender list production does not declare, a target it does not have, or a file changed after export. Export itself is refused when a route holds an outside address, target or credential that no parameter covers, and each one is listed.
+
+If production's routes change after an import, import the bundle again. A bundle can be up to 8 MB. To see what is staged:
+
+```shell
+ivren routes bundles -state $state
+```
 
 ## Roll back
 
