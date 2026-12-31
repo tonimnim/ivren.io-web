@@ -49,7 +49,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-[60px] w-full max-w-[1360px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-16">
         <Logo />
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {headerNav.map((item) => {
             const active = pathname?.startsWith(item.href);
             return (
@@ -66,10 +66,10 @@ export function SiteHeader() {
             );
           })}
           <Link
-            href="/get-started"
+            href="/download"
             className="inline-flex h-9 items-center rounded-[9px] bg-accent px-3.5 text-[13.5px] font-semibold text-white transition-colors duration-150 hover:bg-accent-strong"
           >
-            Get started
+            Get Ivren
           </Link>
         </nav>
 
@@ -78,7 +78,7 @@ export function SiteHeader() {
           onClick={() => setMenuOpen((v) => !v)}
           aria-expanded={menuOpen}
           aria-label="Toggle menu"
-          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-[10px] text-ink transition-colors duration-150 hover:bg-surface-2 md:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-[10px] text-ink transition-colors duration-150 hover:bg-surface-2 lg:hidden"
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
             <path
@@ -92,7 +92,7 @@ export function SiteHeader() {
       </div>
 
       {menuOpen && (
-        <div className="h-[calc(100dvh-61px)] overflow-y-auto bg-canvas px-5 pt-4 pb-8 md:hidden">
+        <div className="h-[calc(100dvh-61px)] overflow-y-auto bg-canvas px-5 pt-4 pb-8 lg:hidden">
           <nav className="flex flex-col">
             {headerNav.map((item) => (
               <Link
@@ -105,10 +105,10 @@ export function SiteHeader() {
             ))}
           </nav>
           <Link
-            href="/get-started"
+            href="/download"
             className="mt-6 flex h-12 items-center justify-center rounded-[10px] bg-accent px-4 text-[15px] font-semibold text-white"
           >
-            Get started
+            Get Ivren
           </Link>
         </div>
       )}

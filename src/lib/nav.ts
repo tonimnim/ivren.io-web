@@ -31,6 +31,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { label: "Pricing", href: "/pricing" },
       { label: "Security", href: "/security" },
       { label: "Changelog", href: "/changelog" },
+      { label: "Sign in", href: "/login" },
     ],
   },
   {

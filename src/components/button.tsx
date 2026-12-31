@@ -16,14 +16,25 @@ export function Button({
   variant = "primary",
   className = "",
   external = false,
+  plain = false,
 }: {
   href: string;
   children: ReactNode;
   variant?: Variant;
   className?: string;
   external?: boolean;
+  /** A file or mailto: a plain anchor in this tab, not client navigation. */
+  plain?: boolean;
 }) {
   const classes = `inline-flex items-center justify-center gap-2 h-12 rounded-[10px] px-5 text-[15px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors duration-150 ease-out ${VARIANT_CLASSES[variant]} ${className}`;
+
+  if (plain) {
+    return (
+      <a href={href} className={classes}>
+        {children}
+      </a>
+    );
+  }
 
   if (external) {
     return (

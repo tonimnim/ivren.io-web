@@ -83,9 +83,8 @@ export default async function DownloadsPage() {
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         {!published && (
           <Notice title="Installers are sent on request">
-            Signed builds aren&apos;t published for download yet. Ask and
-            we&apos;ll send the installer for this version with its SHA-256
-            checksum.{" "}
+            Ask and we&apos;ll send the installer for this version with its
+            SHA-256 checksum.{" "}
             <a
               href={installerRequestHref}
               className="text-accent hover:text-accent-strong"

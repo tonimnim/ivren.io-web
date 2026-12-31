@@ -8,16 +8,19 @@ import { pageMetadata } from "@/lib/seo";
 import {
   artifactHref,
   artifacts,
-  comingSoon,
   installerRequestHref,
+  linuxDeb,
   linuxRequestHref,
+  linuxRpm,
+  windowsInstaller,
+  windowsMsi,
 } from "@/lib/releases";
 
 export const metadata: Metadata = pageMetadata({
   title: "Download",
   path: "/download",
   description:
-    "Get Ivren for Windows, as an installer or an MSI, and for Linux servers, as a .deb or .rpm. macOS, the Linux desktop app and a container are coming soon. It needs no cloud service and runs fully offline.",
+    "Get Ivren for Windows, as an installer or an MSI, and for Linux servers, as a .deb or .rpm. It needs no cloud service and runs fully offline.",
 });
 
 const code = (s: string) => (
@@ -31,8 +34,8 @@ const STEPS = [
     title: "Download",
     body: (
       <>
-        {code(artifacts[0].file)} for a single machine, or the{" "}
-        {code(artifacts[1].file)} to deploy to many. A Linux server takes the{" "}
+        {code(windowsInstaller.file)} for a single machine, or the{" "}
+        {code(windowsMsi.file)} to deploy to many. A Linux server takes the{" "}
         {code(".deb")} or {code(".rpm")}.
       </>
     ),
@@ -60,9 +63,46 @@ const REQUIREMENTS = [
   "On Linux, an x64 server with systemd 250 or later: RHEL, Rocky or AlmaLinux 9, Debian 12, Ubuntu 24.04, or newer. Tested on Rocky Linux 9 and 10 and Debian 13",
 ];
 
+function Platform({
+  id,
+  name,
+  detail,
+  guide,
+  children,
+}: {
+  id: string;
+  name: string;
+  detail: string;
+  guide: { href: string; label: string };
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      id={id}
+      className="flex scroll-mt-24 flex-col rounded-2xl border border-white/10 bg-paper p-6 sm:p-8"
+    >
+      <h2 className="display-sm">{name}</h2>
+      <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">
+        {detail}
+      </p>
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {children}
+      </div>
+      <Link
+        href={guide.href}
+        className="mt-5 text-sm text-accent hover:text-accent-strong"
+      >
+        {guide.label}
+      </Link>
+    </div>
+  );
+}
+
 export default function DownloadPage() {
-  const primary = artifactHref(artifacts[0].file);
-  const linux = artifactHref(artifacts[2].file);
+  const windows = artifactHref(windowsInstaller.file);
+  const msi = artifactHref(windowsMsi.file);
+  const deb = artifactHref(linuxDeb.file);
+  const rpm = artifactHref(linuxRpm.file);
 
   return (
     <>
@@ -75,31 +115,49 @@ export default function DownloadPage() {
           </>
         }
       >
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button
-            href={primary ?? installerRequestHref}
-            external={!primary}
-            className="w-full sm:w-auto"
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          <Platform
+            id="windows"
+            name="Windows"
+            detail="Windows 10 and 11, x64. The console and the engine in one app."
+            guide={{ href: "/docs/quick-start", label: "Quick start" }}
           >
-            {primary
-              ? `Download ${company.version} for Windows`
-              : `Ask for the Windows installer`}
-          </Button>
-          <Button
-            href={linux ? "#releases" : linuxRequestHref}
-            external={!linux}
-            variant="secondary"
-            className="w-full sm:w-auto"
+            {windows && msi ? (
+              <>
+                <Button href={windows} plain>
+                  Download for Windows
+                </Button>
+                <Button href={msi} plain variant="secondary">
+                  Download the .msi
+                </Button>
+              </>
+            ) : (
+              <Button href={installerRequestHref} plain>
+                Email us for the installer
+              </Button>
+            )}
+          </Platform>
+          <Platform
+            id="linux"
+            name="Linux server"
+            detail="RHEL, Rocky, AlmaLinux, Debian and Ubuntu, x64. The engine runs under systemd."
+            guide={{ href: "/docs/linux-server", label: "Install guide" }}
           >
-            {linux ? "Linux server packages" : "Ask for the Linux package"}
-          </Button>
-          <Button
-            href="/docs/quick-start"
-            variant="secondary"
-            className="w-full sm:w-auto"
-          >
-            Quick start
-          </Button>
+            {deb && rpm ? (
+              <>
+                <Button href={deb} plain>
+                  Download the .deb
+                </Button>
+                <Button href={rpm} plain variant="secondary">
+                  Download the .rpm
+                </Button>
+              </>
+            ) : (
+              <Button href={linuxRequestHref} plain>
+                Email us for the package
+              </Button>
+            )}
+          </Platform>
         </div>
       </PageHero>
 
@@ -164,25 +222,6 @@ export default function DownloadPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-4 text-sm text-ink-secondary">
-          Setting up a Linux server:{" "}
-          <Link
-            href="/docs/linux-server"
-            className="text-accent hover:text-accent-strong"
-          >
-            install guide
-          </Link>
-          .
-        </p>
-        <h3 className="mt-10 text-lg font-medium text-ink">Coming soon</h3>
-        <ul className="mt-3 divide-y divide-hairline-soft text-sm">
-          {comingSoon.map((p) => (
-            <li key={p.label} className="flex gap-4 py-3">
-              <span className="w-32 shrink-0 text-ink">{p.label}</span>
-              <span className="text-ink-secondary">{p.detail}</span>
-            </li>
-          ))}
-        </ul>
         <p className="mt-4 text-sm text-ink-label">
           Every release comes with a SHA-256 checksum and a signed manifest
           (Ed25519). Check them before you install.

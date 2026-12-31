@@ -19,8 +19,8 @@ It also imports the configuration of an incumbent engine, drafts an Ivren route 
 Ivren is a desktop app for Windows — the console and the engine in one — and a server package for Linux. Windows 10/11 x64 installers ${
   company.downloadUrl
     ? "are published"
-    : "are sent on request, with no public download yet"
-}; the Linux server engine is an ivren-engine .deb or .rpm that runs under systemd (x64, systemd 250 or later; tested on Rocky Linux 9 and 10 and Debian 13), offered the same way. The macOS app (.dmg), the Linux desktop app and a container with a Helm chart are coming soon. On Windows Server the engine runs as its own Windows service (built). It requires no cloud service and no internet connection to run; an ivren.io organisation issues the licence key. Air-gapped machines never contact ivren.io; Ivren connects only to activate online, to check its licence about once a week, and when you use an AI feature, and it never sends messages or patient data. It serves a local web console bound to 127.0.0.1 only. Version ${company.version}.
+    : "are sent on request"
+}; the Linux server engine is an ivren-engine .deb or .rpm that runs under systemd (x64, systemd 250 or later; tested on Rocky Linux 9 and 10 and Debian 13), offered the same way. On Windows Server the engine runs as its own Windows service (built). It requires no cloud service and no internet connection to run; an ivren.io organisation issues the licence key. Air-gapped machines never contact ivren.io; Ivren connects only to activate online, to check its licence about once a week, and when you use an AI feature, and it never sends messages or patient data. It serves a local web console bound to 127.0.0.1 only. Version ${company.version}.
 
 Ivren is not an EHR, not a clinical application, and not a medical device. Clinicians do not use it. Its users are hospital IT and integration teams, and revenue-cycle, compliance, and health-information-management staff.
 

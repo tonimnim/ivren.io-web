@@ -16,7 +16,7 @@ You need systemd 250 or later, on 64-bit Intel or AMD.
 
 ## Install the package
 
-[Ask for the package](/download), then on Debian or Ubuntu:
+[Get the package](/download#linux), then on Debian or Ubuntu:
 
 ```shell
 sudo apt install ./ivren-engine_VERSION_amd64.deb

@@ -6,8 +6,7 @@ import { company } from "@/lib/company";
  * deployment. On a Linux server, the ivren-engine package, named as
  * deploy/linux/build.py names it.
  *
- * Only builds that have been installed and run are artifacts. The rest are
- * listed as coming soon, never as available.
+ * Only builds that have been installed and run are artifacts.
  */
 export type Artifact = {
   file: string;
@@ -38,15 +37,7 @@ export const artifacts: Artifact[] = [
   },
 ];
 
-/** Builds that have not been run yet. */
-export const comingSoon: { label: string; detail: string }[] = [
-  { label: "macOS", detail: "The desktop app as a .dmg" },
-  { label: "Linux desktop", detail: "The desktop app as .deb, .rpm and AppImage" },
-  {
-    label: "Container",
-    detail: "The engine as an image, with a Helm chart for Kubernetes",
-  },
-];
+export const [windowsInstaller, windowsMsi, linuxDeb, linuxRpm] = artifacts;
 
 /** A published artifact's URL, or null while no public build exists. */
 export function artifactHref(file: string): string | null {
