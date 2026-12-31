@@ -75,7 +75,7 @@ export default function ConsolePage() {
       <p>
         Ivren serves a local web console from the binary itself, bound to{" "}
         <code>127.0.0.1</code> only. It never binds a public interface.
-        It reaches the network only for what you set up: online activation,
+        It reaches the network for what you set up: online activation,
         Orion, sign-in through your own identity provider, the targets your
         routes use, and the alert destinations, SIEM and OpenTelemetry
         collector you name.

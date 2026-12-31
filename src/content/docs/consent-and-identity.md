@@ -9,8 +9,10 @@ The **Consent** screen holds patients' directives: permits and denials, which ki
 **Import directives.** FHIR R5 consents, and consent artefacts from India's ABDM once their signature verifies:
 
 ```shell
-ivren consent registry import -fhir consent.json -fhir-release 5.0.0
+ivren consent registry import -state $state -fhir consent.json -fhir-release 5.0.0 -actor NAME
 ```
+
+`$state` is the engine's folder. See [Commands and the state folder](/docs/engine#commands-and-the-state-folder).
 
 Where a consent has parts Ivren cannot map, the whole file is refused and nothing is recorded.
 

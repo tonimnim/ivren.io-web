@@ -85,6 +85,8 @@ The **Map** screen shows each map in use, its tables and every row, with who add
 
 **Codes no table holds** lists the codes that were missed, and how often. Add a row, save, and restart the engine to run it.
 
+> Messages still queued under the old map move to [Dead letters](/docs/queues-and-dead-letters) at that restart. Let the queue empty first, or replay them afterwards.
+
 Tables also move as CSV with the header `from,to`:
 
 ```shell

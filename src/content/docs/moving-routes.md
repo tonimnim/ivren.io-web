@@ -37,6 +37,8 @@ On test, run `ivren routes environment -state $state`. It prints the installatio
 5. A second person, an owner or administrator who neither exported nor imported it, approves.
 6. An owner or administrator presses **Apply**.
 
+> Messages still queued on a route that changes move to [Dead letters](/docs/queues-and-dead-letters) when the engine starts again, on Apply and on Roll back. Let the queues empty first, or replay them afterwards.
+
 Or from a prompt:
 
 ```shell
