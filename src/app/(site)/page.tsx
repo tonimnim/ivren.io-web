@@ -2,6 +2,13 @@ import Image from "next/image";
 import { Section, Container } from "@/components/container";
 import { Button } from "@/components/button";
 import { MessageDemo } from "@/components/hero/message-hero";
+import { OrionDemo } from "@/components/orion/orion-demo";
+import {
+  OrionFrame,
+  OrionQuestion,
+  RestsOn,
+} from "@/components/orion/orion-panel";
+import { GetIvren } from "@/components/get-ivren";
 import { TerminalPanel } from "@/components/terminal-panel";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 import consoleAudit from "../../../public/product/console-audit.webp";
@@ -34,6 +41,13 @@ const FORMATS = [
   { name: "JSON", note: "from REST APIs", tilt: "-rotate-3 lg:translate-y-3" },
 ];
 
+const ORION_RULES = [
+  "Shows its sources.",
+  "Changes nothing by itself.",
+  "Never sends message content.",
+  "Says when it doesn't know.",
+];
+
 const MOVES = [
   {
     title: "Import it.",
@@ -59,30 +73,19 @@ export default function Home() {
               See what breaks before you ship it.
             </h1>
             <p className="lead mt-8 max-w-[31rem]">
-              Ivren is <strong>the interface engine for hospitals.</strong> It
-              carries HL7, FHIR, DICOM and X12 between your systems,{" "}
-              <strong>keeps a record of what it carried,</strong> and lets you{" "}
-              <strong>test a change on recorded traffic</strong> before it goes
-              live.
+              Ivren is <strong>the interface engine for hospitals,</strong> with{" "}
+              <strong>an AI assistant that knows your feeds.</strong>
             </p>
             <div className="mt-9 grid max-w-[31rem] gap-3 sm:grid-cols-2">
-              <Button href="/download" className="sm:col-span-2">
-                Get Ivren
-              </Button>
-              <Button href="/docs/quick-start" variant="secondary">
-                Quick start
-              </Button>
-              <Button href="/pricing" variant="secondary">
-                See pricing
-              </Button>
+              <GetIvren />
             </div>
             <p className="mt-4 text-sm text-ink-label">
               Free to map every interface you have. No account.
             </p>
           </div>
 
-          <figure className="lg:-mr-[16vw] xl:-mr-[12vw]">
-            <div className="origin-left overflow-hidden rounded-xl border border-white/[0.14] lg:rotate-[3deg] lg:rounded-2xl">
+          <figure className="relative lg:-mr-[16vw] lg:pb-24 xl:-mr-[12vw]">
+            <div className="origin-left max-h-[19rem] overflow-hidden rounded-xl border border-white/[0.14] sm:max-h-[27rem] lg:max-h-none lg:rotate-[3deg] lg:rounded-2xl">
               <Image
                 src={consoleAudit}
                 alt="The Audit screen of the Ivren console: chain intact, 46 entries, checked just now."
@@ -91,9 +94,47 @@ export default function Home() {
                 className="-ml-[31%] h-auto w-[170%] max-w-none lg:ml-0 lg:w-full"
               />
             </div>
+            <OrionFrame className="relative mx-3 -mt-24 sm:mr-auto sm:max-w-[25rem] lg:absolute lg:bottom-0 lg:left-0 lg:mx-0 lg:mt-0 lg:w-[23rem] xl:-ml-10 xl:w-[25rem]">
+              <div className="space-y-4 p-5">
+                <OrionQuestion>Which feed needs me first?</OrionQuestion>
+                <p className="text-[15px] leading-relaxed text-ink-secondary">
+                  <strong className="font-semibold text-ink">
+                    Orders to the reference lab.
+                  </strong>{" "}
+                  The lab has rejected 212 messages since 09:14. They are set
+                  aside, not lost. The other 13 routes are delivering.
+                </p>
+                <RestsOn count={3} />
+              </div>
+            </OrionFrame>
           </figure>
         </Container>
       </section>
+
+      <Section id="orion" className="scroll-mt-10 lg:!py-32">
+        <h2 className="display-xl !text-[clamp(3.25rem,8.6vw,8rem)]">
+          Ask why the
+          <span className="step-in">lab feed stopped.</span>
+        </h2>
+        <p className="lead mt-10 max-w-[46ch] lg:mt-14">
+          Orion is the AI assistant that <strong>knows your interfaces,</strong>{" "}
+          shows its sources, and <strong>leaves every decision to you.</strong>{" "}
+          It comes with every paid plan.
+        </p>
+        <div className="mt-10 lg:mt-16">
+          <OrionDemo />
+        </div>
+        <div className="mt-12 flex flex-col gap-8 lg:mt-16 lg:flex-row lg:items-end lg:justify-between">
+          <ul className="grid gap-x-12 gap-y-2 text-lg font-medium tracking-[-0.02em] text-ink sm:grid-cols-2">
+            {ORION_RULES.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+          <Button href="/docs/orion" variant="secondary">
+            See what Orion can do
+          </Button>
+        </div>
+      </Section>
 
       <Section className="!pt-10 lg:!pb-32">
         <h2 className="display-xl">
@@ -203,7 +244,7 @@ export default function Home() {
             air-gapped machine never contacts us at all.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Button href="/download">Get Ivren</Button>
+            <GetIvren />
             <Button href="/security" variant="secondary">
               Read the security page
             </Button>
