@@ -68,6 +68,6 @@ ivren engine deadletter replay 1042 -state $state -route adt-to-lab -actor NAME
 
 A replay takes the message as it arrived, runs it through the route as it is now, and sends it to the destination that did not take it. So if a map wrote a bad value, fix the map, then replay. The record stays, so replaying twice delivers twice.
 
-## Links that are down for days
+## Links that fail partway
 
 Every destination waits up to 10 days and 7.5 hours while it cannot be reached. Some links connect and then fail partway. For those, add `"store_and_forward": true` to the destination: a message is then parked after 1,000 attempts instead of 12, with up to 15 minutes between them.
