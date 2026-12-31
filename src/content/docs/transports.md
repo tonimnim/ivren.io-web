@@ -30,7 +30,7 @@ A transport is how a route receives or sends messages. A route names one for its
 | `sink` | no | yes | Accepting a copy and sending it nowhere |
 | `program` | no | yes | A sandboxed WebAssembly module |
 
-[Databases and brokers](/docs/databases-and-brokers) and [Laboratory instruments](/docs/laboratory-instruments) have their own pages.
+[Databases and brokers](/docs/databases-and-brokers) and [Laboratory instruments](/docs/laboratory-instruments) have their own pages. [Transport settings](/docs/transport-settings) has an example of each one.
 
 ## What leaves the machine
 
@@ -40,18 +40,42 @@ Delivery goes over TLS or SSH, with four exceptions: `ftp`, and `mllp`, `tcp` an
 
 ## Files
 
-A file source watches a folder, which must already exist. A file destination writes under a temporary name and renames the file when it is complete, so a program watching the folder never reads half a message.
+A file source reads the `inbox` folder inside the folder you name. A file dropped beside `inbox` is never read.
+
+| Folder | What is in it |
+| --- | --- |
+| `inbox` | Files waiting to be read, once a second, in name order |
+| `done` | Files the route took. Ivren never deletes them |
+| `parked` | Files that failed five times, each with a `.reason` file |
+
+Write each file under a name ending in `.tmp`, then rename it when it is complete, so Ivren never reads half a message. A file can be up to 8 MB.
+
+A file destination does the same for whoever reads its folder. It makes the folder if it is missing, and names each file after the time it was written. The folder must be on this computer, not a network share.
 
 ## HTTP and HTTPS
 
-A source takes one message per `POST`. An HL7 v2 route accepts `application/hl7-v2`, `x-application/hl7-v2+er7` and `text/plain`, and answers with the same acknowledgement an MLLP source sends.
+A source takes one message per `POST`.
+
+**HL7 v2 routes** accept `application/hl7-v2`, `x-application/hl7-v2+er7` and `text/plain`, and answer with the same acknowledgement an MLLP source sends.
 
 | Status | Meaning |
 | --- | --- |
 | 200 | Stored (`AA`), or refused by the route (`AR`) |
 | 400 | The body is not one HL7 v2 message |
-| 415 | The character set is not US-ASCII, UTF-8 or ISO 8859 |
+| 415 | A content type or character set it does not take. Characters can be US-ASCII, UTF-8 or ISO 8859 |
 | 429 or 503 | The store cannot take it now (`AE`); send it again |
+
+**FHIR and JSON routes** accept `application/fhir+json` or `application/json`. A FHIR route also takes FHIR XML.
+
+| Status | Meaning |
+| --- | --- |
+| 202 | Stored |
+| 422 | Refused by the route |
+| 429 or 503 | The store cannot take it now; send it again |
+
+Both answer 404 for a wrong path, 405 for anything but `POST`, and 413 for a message that is too large.
+
+A destination counts any 2xx answer as delivered. It does not follow redirects, and waits up to 60 seconds. Other answers are in [Queues and dead letters](/docs/queues-and-dead-letters).
 
 ## SFTP, FTPS and FTP
 
@@ -65,11 +89,7 @@ A destination can send, and a source can require, a timestamp, a username token,
 
 ## Programs
 
-When a map cannot express the work, a route can hand a copy to a WebAssembly module, pinned by its digest and reviewed like any route change. It has no files, network or clock, and runs within a memory cap and a time budget.
-
-```shell
-ivren program inspect module.wasm
-```
+When a map cannot express the work, a route can hand a copy to a WebAssembly module. See [Programs](/docs/programs).
 
 ## Tested against
 

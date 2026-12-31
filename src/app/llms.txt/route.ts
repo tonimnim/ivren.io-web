@@ -86,6 +86,8 @@ Location: ${company.location}
 - https://ivren.io/docs/maps — maps and code tables
 - https://ivren.io/docs/shadow-and-cutover — shadow runs and cutover
 - https://ivren.io/docs/queues-and-dead-letters — retries and parked messages
+- https://ivren.io/docs/transport-settings — a working example of each transport's settings
+- https://ivren.io/docs/fhir-facade — the FHIR facade, and passing data to an app
 - https://ivren.io/docs/limits — limits and defaults
 - https://ivren.io/docs/cli-reference — the CLI commands and exit codes
 - https://ivren.io/docs/importing-your-estate — how to import engine exports

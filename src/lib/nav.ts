@@ -125,6 +125,11 @@ export const docsGroups: { title: string; pages: DocsPage[] }[] = [
         description: "Every way a route can receive and send.",
       },
       {
+        title: "Transport settings",
+        href: "/docs/transport-settings",
+        description: "A working example of each transport's settings.",
+      },
+      {
         title: "Message formats",
         href: "/docs/message-formats",
         description: "HL7, FHIR, X12, CDA and the rest, and what a route can do with each.",
@@ -152,7 +157,12 @@ export const docsGroups: { title: string; pages: DocsPage[] }[] = [
       {
         title: "FHIR",
         href: "/docs/fhir",
-        description: "Sending to a FHIR server, looking things up, and serving FHIR.",
+        description: "Sending to a FHIR server, looking things up, and receiving FHIR.",
+      },
+      {
+        title: "The FHIR facade",
+        href: "/docs/fhir-facade",
+        description: "A small FHIR API to build an app against, and how to reach it.",
       },
     ],
   },
@@ -167,12 +177,17 @@ export const docsGroups: { title: string; pages: DocsPage[] }[] = [
       {
         title: "Route file",
         href: "/docs/route-file",
-        description: "Every field of the route document, with an example.",
+        description: "The fields of the route document, with an example.",
       },
       {
         title: "Maps and code tables",
         href: "/docs/maps",
         description: "Turning a message into another type, release or FHIR resource.",
+      },
+      {
+        title: "Programs",
+        href: "/docs/programs",
+        description: "A WebAssembly module, for what a map cannot do.",
       },
       {
         title: "Data contracts",
@@ -290,6 +305,11 @@ export const docsGroups: { title: string; pages: DocsPage[] }[] = [
         description: "Checking claims, following their answers, finding missing charges.",
       },
       {
+        title: "Real-time claims",
+        href: "/docs/real-time-claims",
+        description: "Eligibility, claim status and prior authorization.",
+      },
+      {
         title: "Documents",
         href: "/docs/documents",
         description: "Showing that a discharge summary arrived.",
@@ -322,7 +342,12 @@ export const docsGroups: { title: string; pages: DocsPage[] }[] = [
       {
         title: "Understanding your estate",
         href: "/docs/estate-tools",
-        description: "Specifications, several hospitals, code releases and captures.",
+        description: "Specifications, several hospitals and code releases.",
+      },
+      {
+        title: "Network captures",
+        href: "/docs/network-captures",
+        description: "What the network really carried, beside what is configured.",
       },
     ],
   },
@@ -338,6 +363,11 @@ export const docsGroups: { title: string; pages: DocsPage[] }[] = [
         title: "Audit and receipts",
         href: "/docs/audit-and-receipts",
         description: "Who did what, what was delivered, and how to verify both.",
+      },
+      {
+        title: "Safety files",
+        href: "/docs/safety-files",
+        description: "Hazard logs and safety checklists, drafted from your records.",
       },
       {
         title: "Retention",

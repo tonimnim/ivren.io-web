@@ -1,6 +1,6 @@
 # Databases and brokers
 
-Every server here is an [approved target](/docs/approved-targets) reached over TLS with its certificate pinned, and signs in with a [credential](/docs/credentials). A consumed message is acknowledged only after Ivren has stored it. A sent one counts as delivered only when the server confirms it.
+Every server here is an [approved target](/docs/approved-targets) reached over TLS with its certificate pinned, and signs in with a [credential](/docs/credentials). [Transport settings](/docs/transport-settings) has an example of each. A consumed message is acknowledged only after Ivren has stored it. A sent one counts as delivered only when the server confirms it.
 
 ## Databases
 
@@ -30,6 +30,8 @@ The `amqp` transport publishes persistent messages and counts only the broker's 
 
 JMS is a programming interface, not a wire protocol. Ivren reaches a JMS broker through `amqp1`, the AMQP 1.0 protocol it speaks. A JMS client reads the message as text or bytes, as the route says.
 
+A broker that signs clients in by certificate takes `"sasl": "external"` in place of a login. The same works for RabbitMQ.
+
 ## STOMP brokers
 
 The `queue` transport speaks STOMP 1.2, with heartbeats and optional transactions.
@@ -44,8 +46,10 @@ A broker source must say what becomes of a message the route will not take. A so
 
 | Transport | Choices |
 | --- | --- |
-| `queue`, `amqp`, `amqp1` | An error destination, or `"refused": "broker"`, which leaves it to the broker's own dead-letter policy |
+| `queue` | An `error_destination`, or `"refused": "broker"` |
+| `amqp` | An `error_exchange` or `error_routing_key`, or `"refused": "broker"` |
+| `amqp1` | An `error_address`, or `"refused": "broker"` |
 | `kafka` | An `error_topic`, or `"refused": "skip"`, which moves past the record |
 | `ibmmq` | An `error_queue`, always |
 
-Name an error destination where refused messages must be kept. Some brokers drop them, and a skipped Kafka record is not read again.
+`"refused": "broker"` leaves the message to the broker's own dead-letter policy. Name an error destination where refused messages must be kept. Some brokers drop them, and a skipped Kafka record is not read again.

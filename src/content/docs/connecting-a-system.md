@@ -39,9 +39,16 @@ A source listens only on the address it names. To take messages from another mac
 
 - `plaintext` is required because MLLP arrives unencrypted. Without the word, the route is refused.
 - `peers` names who may connect, as IP addresses or ranges such as `10.1.2.0/24`. A connection from anywhere else is closed before a byte is read. A route that listens off this computer and names nobody does not start.
+- To change the list without opening the file, press **Senders** on Routes. It takes up to 64 entries. The engine reads it at its next start.
 - To let every sender in on purpose, write `"peers": ["any"]`. It is recorded at every start, and the console keeps warning about it.
 
 If the sender can post HL7 over HTTPS, use an `https` source instead. It takes the same messages inside TLS.
+
+From a prompt, this replaces the whole list:
+
+```shell
+ivren routes allow-senders -state $state adt-to-lab 10.1.2.15 10.1.3.0/24
+```
 
 The network and the machine's firewall must also let the sender through to that port.
 
@@ -68,7 +75,16 @@ A plaintext destination is an IP address, not a name. Every message then crosses
 
 ## Receivers that make the connection themselves
 
-Some systems always open the connection, even when they are the one receiving. In **Edit routes**, open **Receivers**, choose the destination and turn on **Receiver connects to Ivren**. Give the address Ivren listens on and the receiver's IP address. A receiver on another machine also needs an approved target that allows **HL7 over MLLP, receiver connects**. One receiver can be connected at a time. While nobody is connected the messages wait, and no delivery attempt is used.
+Some systems always open the connection, even when they are the one receiving. In **Edit routes**, open **Receivers**, choose the destination and turn on **Receiver connects to Ivren**. Give the address Ivren listens on and the receiver's IP address. A receiver on another machine also needs an approved target that allows **HL7 over MLLP, receiver connects**. The same as it looks in the route file:
+
+```json
+"address": "0.0.0.0:2776",
+"target": "ward-system",
+"plaintext": true,
+"listen": { "peers": ["10.1.2.3"] }
+```
+
+On that target, the address is the receiver's IP address with the port Ivren listens on. One receiver can be connected at a time. After 10 minutes with nobody connected, an alert is raised. While nobody is connected the messages wait, and no delivery attempt is used.
 
 This has been tested against a stand-in receiver, not a vendor's system.
 
@@ -78,4 +94,4 @@ Some systems count any reply as delivered and never send the message again. For 
 
 ## Connecting to a FHIR server
 
-Add a credential and an approved target for the server, and a second target if its token endpoint is on another host. Then send with an HTTPS destination and a map. See [FHIR](/docs/fhir).
+Add a credential and an approved target for the server, and a second target that allows **Token request** if its [token server](/docs/approved-targets#token-servers) is on another host. Then send with an HTTPS destination and a map. See [FHIR](/docs/fhir).

@@ -10,7 +10,14 @@ The analyzer connects to an `astm` source. Ivren answers each frame, and acknowl
 
 ## Turn results into HL7
 
-A destination that declares `hl7` receives each result message as an HL7 v2.5.1 `ORU^R01`, and can send it over MLLP like any other. The ASTM route must list `result` as its only type, and the destination names the sending and receiving applications. A result with no order above it, or with a status Ivren does not know, is parked with the reason.
+A destination that declares `hl7` receives each result message as an HL7 v2.5.1 `ORU^R01`, and can send it over MLLP like any other. The ASTM route must list `result` as its only type, and the destination names the sending and receiving applications. ```json
+"hl7": {
+  "sending_application": "ANALYZER",
+  "receiving_application": "LIS"
+}
+```
+
+A result with no order above it, or with a status Ivren does not know, is parked with the reason.
 
 ## Send orders
 
@@ -19,6 +26,21 @@ On an HL7 route that carries `ORM^O01` or `OML^O21`, a destination that declares
 ## One line for both directions
 
 Many analyzers use one connection for results and orders. The results route owns the line, and the orders route's destination names it.
+
+```json
+{
+  "key": "to-analyzer",
+  "name": "Orders to the analyzer",
+  "enabled": true,
+  "transport": "astm",
+  "address": "",
+  "link": "analyzer-results",
+  "store_and_forward": true,
+  "astm": { "sender": "LIS" }
+}
+```
+
+`link` is the key of the results route. On that route's source, `"link": "listen"` means the analyzer connects to Ivren, `"connect"` means Ivren connects to it, and `"line"` is a serial cable. A source that listens on the network also needs `"plaintext": true` and `peers`.
 
 - Orders wait in the queue while the line is down, and go out within about a minute of it coming back.
 - When both sides start together, the analyzer goes first.

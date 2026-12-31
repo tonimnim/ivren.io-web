@@ -2,7 +2,7 @@
 
 MLLP is how most HL7 v2 travels inside a hospital. The sender opens a connection, wraps each message in a start byte and two end bytes, and waits for an acknowledgement before sending the next.
 
-MLLP has no sign-in of its own. Who may send is decided by network address, and encryption comes from TLS around it.
+MLLP has no sign-in of its own. Who may send is decided by network address, and encryption comes from TLS around it. Ivren sends MLLP inside TLS. It receives MLLP in the clear only, so a sender that needs encryption uses an [HTTPS source](/docs/connecting-a-system).
 
 ## The codes
 
@@ -27,7 +27,10 @@ The reply carries the code and the control ID, and nothing else from the message
 | `AA` | Marks it delivered. |
 | `AE` | Tries again, waiting longer each time. |
 | `AR` | Parks the message as a dead letter at once. |
+| `CA`, `CE`, `CR` | Tries again. Ivren does not take these as an answer. |
 | None in time | Tries again. |
+
+A receiver set to enhanced acknowledgements must be changed to answer `AA`, `AE` or `AR`.
 
 See [Queues and dead letters](/docs/queues-and-dead-letters) for the retry schedule.
 
