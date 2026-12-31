@@ -15,7 +15,33 @@ Add an `ai` block to an HTTPS destination that has an approved target:
 - how many seconds to wait for an answer, up to 90,
 - the response time you expect, and how many missing answers raise an alert.
 
-If that header does not name the approved version, the answer is withheld and the message is parked. If you set no header, versions are not compared. A vendor that answers later can be polled, or can call back, for up to a day.
+```json
+"ai": {
+  "service": "Vendor name",
+  "model": "sepsis-risk",
+  "version": "2.3.1",
+  "version_header": "X-Model-Version",
+  "feed": "deidentified",
+  "returns": "sepsis-answers",
+  "answer_seconds": 30,
+  "latency_ms": 5000,
+  "no_answers": 3
+}
+```
+
+The return route must list its types, and carries HL7 v2, FHIR or CDA. Its source has the transport `route` and this route's key as its address, or HTTPS when the vendor calls back. The destination cannot also have a map, a lookup or a program.
+
+If that header does not name the approved version, the answer is withheld and the message is parked. If you set no header, versions are not compared. A vendor that answers later can be polled, or can call back, for up to a day:
+
+```json
+"deferred": { "mode": "poll", "within_minutes": 60, "poll_seconds": 15 }
+```
+
+```json
+"deferred": { "mode": "callback", "within_minutes": 60, "callback_url": "https://ivren.example.org/answers" }
+```
+
+Polling needs a target that allows **AI result poll**. If a try fails, the request may be sent twice. Each carries an `Idempotency-Key`, so the vendor can tell. A slow vendor holds up that destination's next messages, not the route's other destinations.
 
 ## What is sent
 
@@ -31,4 +57,4 @@ This follows HIPAA's Safe Harbor method. Expert determination is out of scope.
 
 ## Imaging
 
-The imaging gateway can send de-identified copies of studies to a vendor and file the results in your archive. The pixels are not changed. An image marked as having text burned into it is never sent, and neither is an unmarked ultrasound or secondary capture. An image wrongly marked as clean would be sent, so check what your modalities write.
+The imaging gateway can send de-identified copies of studies to a vendor and file the results in your archive. The pixels are not changed. An image marked as having text burned into it is never sent, and neither is an unmarked image from ultrasound, endoscopy, microscopy, visible-light or secondary capture equipment. An image wrongly marked as clean would be sent, so check what your modalities write.

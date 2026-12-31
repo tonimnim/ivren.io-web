@@ -15,7 +15,21 @@ The rules in the California, Minnesota, New York and Texas drafts were checked a
 ivren mandated pack list -json
 ```
 
-3. Sign the pack with your own key:
+| State | Pack |
+| --- | --- |
+| California | `us-ca-cair2` |
+| Florida | `us-fl-flshots` |
+| Michigan | `us-mi-mcir` |
+| Minnesota | `us-mn-miic` |
+| New York | `us-ny-nysiis` |
+| Texas | `us-tx-immtrac2` |
+| Wisconsin | `us-wi-wir` |
+
+3. Make a key, once, and sign the pack with it:
+
+```shell
+openssl genpkey -algorithm ed25519 -out key.pem
+```
 
 ```shell
 ivren mandated pack sign -pack NAME -key key.pem -endpoint URL -o ./packs
@@ -27,8 +41,10 @@ ivren mandated pack sign -pack NAME -key key.pem -endpoint URL -o ./packs
 ivren mandated pin -pack FILE -signer-key FILE -facility ID
 ```
 
-5. Add the login on the Credentials card as a **State registry login**.
-6. Test in the registry's test environment first.
+5. Save three files in a `mandated` folder beside the route document: the pack under its own name, the profile `pin` wrote, and your public key.
+6. Add the login on the Credentials card as a **State registry login**, and a client certificate if the state asks for one.
+7. Add the endpoint as an [approved target](/docs/approved-targets) that allows **Public health submission**.
+8. Test in the registry's test environment first.
 
 ## A message that fails the rules
 
@@ -39,8 +55,10 @@ It is held and never sent. The hold records which rule failed and where, and the
 **Submissions** shows, for each registry, how many messages were submitted, accepted, rejected, failed or left unanswered, and whether each has a receipt.
 
 ```shell
-ivren mandated monthly -state $state -month 2027-01
+ivren mandated monthly -state $state -month 2027-01 -actor NAME
 ```
+
+It exits with 1 if any submission has no receipt.
 
 `$state` is the engine's folder. See [Commands and the state folder](/docs/engine#commands-and-the-state-folder).
 

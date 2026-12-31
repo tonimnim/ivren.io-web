@@ -2,7 +2,11 @@
 
 ## Check claims before they go
 
-A claims route examines each X12 837 or NCPDP claim before relaying it. The ones that would be rejected are held for review on the **Claims** screen. What passes goes out byte for byte: a claims route cannot filter, transform or map.
+A claims route examines each X12 837 or NCPDP claim before relaying it. It checks how the claim is built: its envelope and control totals, its version and type, and the parts every claim must have. A claim that fails is held on the **Claims** screen under **Refused**, and in Dead letters. A payer can still reject a claim that passes.
+
+A claim it cannot decide on is sent, and flagged. Every claim goes out byte for byte: a claims route cannot filter, transform or map.
+
+On **Refused**, open a claim to read what was found. **Close** records what became of it: resubmitted, voided or duplicate.
 
 ## Follow each claim to its answers
 
@@ -17,13 +21,38 @@ The claim loop matches every 837 to what comes back:
 
 Where an answer is missing past its window, or refuses the claim, the **Loop** tab lists it as a gap. Matching is exact. If an answer could belong to more than one claim, Ivren marks each one and guesses nothing.
 
+Turn it on in the route that sends the claims:
+
+```json
+"claims_preflight": "x12",
+"claim_loop": {
+  "destination": "clearinghouse",
+  "returns": ["claim-answers"],
+  "acknowledgement": "999",
+  "acknowledgement_hours": 24,
+  "claim_acknowledgement": "every_claim",
+  "claim_acknowledgement_hours": 72,
+  "remittance_days": 45
+}
+```
+
+| Field | What it says |
+| --- | --- |
+| `destination` | The destination the claims go to |
+| `returns` | The routes the answers arrive on, up to eight. Each carries only 999, 277, 835 or TA1 |
+| `acknowledgement` | `999` or `none`, expected within up to 168 hours |
+| `claim_acknowledgement` | `every_claim`, `rejections_only` or `none`, within up to 720 hours |
+| `remittance_days` | How long to wait for payment, up to 365 |
+
+**By payer** groups the gaps, and **Unmatched returns** lists answers that belong to no claim Ivren sent.
+
 To find a claim, type its patient control number. The search is recorded and the number is not kept.
 
 **Closing** a gap records what became of the claim: resubmitted, voided or settled elsewhere. It sends nothing.
 
-## Real-time eligibility and status
+## Eligibility, claim status and prior authorization
 
-A route can answer 270, 276 and 278 requests on the connection they arrive on, over CAQH CORE's SOAP envelope, by relaying them to the payer. A reply that does not match the request is not passed on. Prior authorization can also go to a payer's Da Vinci PAS API, for an EHR that builds the request itself.
+See [Real-time claims](/docs/real-time-claims).
 
 ## Find missing charges
 
@@ -38,21 +67,45 @@ Charge reconciliation counts the charge messages (`DFT^P03` and `DFT^P11`) that 
       "billing": "billing/system",
       "window": "24h",
       "settlement": "12h",
-      "zone": "America/Chicago"
+      "zone": "UTC"
     }
   ]
 }
 ```
 
-`source` and `billing` are each a route and a destination. `settlement` is how long to wait before judging a day, so that a nightly batch still on its way is not counted as missing.
+| Field | What it is |
+| --- | --- |
+| `source`, `billing` | A route and a destination, on each side |
+| `window` | The period counted: whole hours that divide a day. 24 hours unless you say |
+| `settlement` | How long to wait before judging a period, so that a late batch is not counted as missing: 1 hour to 7 days |
+| `zone` | The time zone days are counted in |
+
+> On Windows, use `UTC` as the zone. Names such as `America/Chicago` work on Linux only, and on Windows the engine refuses the file and does not start.
+
+The source side counts every charge received, even one that was later parked. The billing side counts only what was delivered.
+
+To put a figure on missing charges, add your own average beside `paths`:
+
+```json
+"average_charge_cents": 42000,
+"currency": "USD"
+```
 
 The console passes this file to the engine when it starts it. If you start the engine by hand, add `-charge-paths`.
+
+To count from a stopped engine's archive, or a copy of one, use `ivren reconcile -paths charge-paths.json -archive DIR -key-file FILE`.
 
 The engine checks every hour and raises an alert for missing charges. A day it had no evidence for is reported as **blind**, never as clean.
 
 ## The monthly statement
 
 **Value** makes one page a month: claims caught, charge gaps found and recovered, quiet feeds noticed and changes approved. Every number is a count of recorded events with its evidence beside it. A figure with no source says **No data**, not zero. Money appears only when you supply your own average charge.
+
+Pick one of the last 13 months. **Download page** saves it, and **Evidence** saves the numbers behind it. Or:
+
+```shell
+ivren report value -state $state -month 2026-12 -o value.html -customer "North General" -actor NAME
+```
 
 ## What Ivren does not do
 

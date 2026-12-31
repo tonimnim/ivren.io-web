@@ -16,17 +16,50 @@ It does not give clinical advice.
 
 Orion reads. It never changes anything by itself.
 
-It can suggest starting or stopping the engine, as a card you approve. It can suggest a route change, which opens in the route editor for you to plan. It sees only what your own role can open.
+It sees only what your own role can open. It can suggest three things, each as a card you act on or dismiss:
+
+| Suggestion | What you do | Who can |
+| --- | --- | --- |
+| Start or stop the engine | **Approve** | Owner, administrator, engineer, operator |
+| A route change | **Open in the route editor**, then plan and apply it | Owner, administrator, engineer |
+| A whole new interface | **Open in New interface**, then check, plan and apply it | Owner, administrator, engineer |
+
+## What it can look at
+
+- The engine, queues, routes, alerts, dead letters, and one message's journey.
+- Traffic by the hour for up to 31 days, drift and shadow runs.
+- Interfaces, and what a change to one would affect.
+- Most console screens, as your role sees them.
+- Ivren's help, and notes on how 28 common systems connect, such as Epic, Oracle Health, MEDITECH, OpenMRS and DHIS2.
+
+It cannot open the Messages, Patient identity, HIE documents, Claims, Consent, Receipts, Access or Console screens.
 
 ## What leaves the machine
 
-Your question, the conversation so far, what you asked Orion to remember, and the metadata it looked up, such as route names and counts. Message content never does. Every question is checked on your computer first, and a pasted HL7 message is refused. The shield button shows what will be sent.
+Your question, the conversation so far, what you asked Orion to remember, and what it looked up: names, counts, settings and, for people who manage routes, the routes themselves with their addresses. Message content never does, and neither do passwords or keys.
 
-An engineer or registrar can ask about one message by its route and control ID. Orion then describes its structure: which fields are filled and their shape. The only values it is given are ones that describe the message, such as its type, version, sending system, test codes and result status.
+Every question is checked on your computer first, and a pasted HL7 message is refused.
+
+> The check cannot recognise a name typed in a sentence. Do not type a patient's name or number.
+
+Orion can read public pages from standards bodies and agencies, such as HL7, IHE and the CDC. Only the page's address is sent.
+
+Owners, administrators, engineers and registrars can ask about one message by its route and control ID, after a fresh authenticator code. Orion then describes its structure: which fields are filled and their shape. The only values it is given are ones that describe the message, such as its type, version, sending system, test codes and result status.
 
 ## What it needs
 
 A paid licence, activated online. Ivren provides the model, so there is no key to bring. An air-gapped machine runs without Orion.
+
+Every role but `revenue` can use it. There is no switch to turn it off for everyone. On a machine that was activated offline, or that has no paid licence, it does not answer.
+
+| Limit | |
+| --- | --- |
+| A question | 2,000 characters |
+| A conversation | 100 questions |
+| Conversations kept | 500 for each person |
+| Things it remembers | 100, forgotten after 90 days unused |
+
+Each plan has a monthly allowance. **Settings**, **Orion**, shows how much is used. It renews on the first of the month.
 
 ## Conversations and memory
 
@@ -41,5 +74,28 @@ ivren orion grant add -name helpdesk -role operator -actor NAME -engine-state $s
 ```
 
 `$state` is the engine's folder. See [Commands and the state folder](/docs/engine#commands-and-the-state-folder).
+
+Then add it to the tool's configuration:
+
+```json
+"ivren-orion": {
+  "command": "ivren",
+  "args": ["orion", "mcp", "-engine-state", "DIR", "-estate", "estate.json"],
+  "env": { "IVREN_ORION_GRANT": "<token>" }
+}
+```
+
+Or serve it on this computer, for a tool that connects by address:
+
+```shell
+ivren orion mcp -http 127.0.0.1:8765 -engine-state $state
+```
+
+The tool connects to `http://127.0.0.1:8765/mcp` and sends the token as `Authorization: Bearer <token>`. It answers only on this computer, for the Windows account that issued the grant. `-estate` adds questions about an imported estate. `-proposals` on the grant lets the tool suggest starting or stopping the engine. A person still approves it.
+
+```shell
+ivren orion grant list -engine-state $state
+ivren orion grant revoke -name helpdesk -actor NAME -engine-state $state
+```
 
 The token is shown once. Every session and lookup is recorded, and revoking the grant stops it.

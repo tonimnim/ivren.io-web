@@ -38,4 +38,16 @@ A destination on an HL7 v2 route can declare `cda` and receive a C-CDA 2.1 docum
 | `ORU^R01` | A continuity of care document with the results |
 | `ADT^A01`, `A03`, `A04`, `A08` | A continuity of care document with the visit, diagnoses and allergies |
 
+```json
+"cda": {
+  "document_root": "1.2.3.4.1",
+  "patient_root": "1.2.3.4.2",
+  "custodian_root": "1.2.3.4.3",
+  "custodian_name": "North General",
+  "language": "en-US"
+}
+```
+
+The three roots are your organisation's own OIDs. The route must list its message types, and the destination cannot be MLLP. For `MDM`, the triggers are `T02`, `T04`, `T06`, `T08` and `T10`.
+
 What the message does not say is marked unknown, never guessed.
