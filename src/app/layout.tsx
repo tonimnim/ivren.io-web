@@ -86,7 +86,7 @@ export const viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
+    <html data-scroll-behavior="smooth"
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full`}
       style={{ colorScheme: "dark" }}
