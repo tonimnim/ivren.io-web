@@ -87,7 +87,8 @@ sudo chmod 0640 /etc/ivren/routes.json
 ```
 
 2. In `/etc/ivren/engine.env`, set `IVREN_ACTOR` to the name the engine's own acts are recorded under. Options for the engine go in `IVREN_ENGINE_FLAGS`, such as `-target /etc/ivren/targets.json`.
-3. Start it, now and at every boot:
+3. If you added credentials, targets or approvals in the console, name their files too. See [Files the console saves](#files-the-console-saves).
+4. Start it, now and at every boot:
 
 ```shell
 sudo systemctl enable --now ivren
@@ -103,6 +104,28 @@ sudo firewall-cmd --add-port=2575/tcp --permanent
 sudo firewall-cmd --reload
 ```
 
+systemd restarts the engine 30 seconds after a failure. It does not restart one that refused to start, because a person has to fix the cause first.
+
+## Files the console saves
+
+The service runs `/etc/ivren/routes.json`. The console keeps its own copy of the routes, and everything else you set there, in the engine's folder, `/var/lib/ivren/.ivren/engine`. So routes applied in the console do not reach the service: copy them to `/etc/ivren/routes.json`, then restart it.
+
+The service uses the other files only when `IVREN_ENGINE_FLAGS` names them:
+
+| Set in the console | Option | File |
+| --- | --- | --- |
+| Approved targets | `-target` | `targets.json` |
+| Production approvals | `-production-approvals` | `production-approvals.json` |
+| Credentials | `-installation-credentials` | `credentials.store` |
+| SFTP host keys | `-host-keys` | `host-keys.json` |
+| Mail roots | `-mail-roots` | `mail-roots.pem` |
+| Target roots | `-target-roots` | `target-roots.pem` |
+| SOAP roots | `-soap-roots` | `soap-roots.pem` |
+| An approved cutover | `-approval` | `approval.json` |
+| Charge paths | `-charge-paths` | `charge-paths.json` |
+
+Give the full path, such as `-target /var/lib/ivren/.ivren/engine/targets.json`. Name only files that exist.
+
 ## Commands on this server
 
 Engine commands elsewhere in these docs use `-state $state`. With `ivrenctl` leave it out, because it already works in the engine's folder.
@@ -110,6 +133,34 @@ Engine commands elsewhere in these docs use `-state $state`. With `ivrenctl` lea
 ## Update
 
 Install the newer package over the old one. A running engine restarts on it and keeps its queue. If the new version does not answer within two minutes, the package goes back to the previous one and says `ROLLED BACK`.
+
+## Protect the root key
+
+```shell
+sudo ivrenctl account custody
+```
+
+This says what guards the root key. After the server moves to systemd 256 or later, stop the engine and the console and seal it again under the stronger protection:
+
+```shell
+sudo ivrenctl account reseal -protector systemd-user -actor NAME
+```
+
+## Locked out
+
+Stop the console, type a new password after `read -rs PASSWORD`, then:
+
+```shell
+printf '%s' "$PASSWORD" | sudo ivrenctl account reset -principal NAME -password-stdin
+```
+
+It shows a new secret for your authenticator app. Finish with a code from it:
+
+```shell
+printf '%s' 123456 | sudo ivrenctl account finish -principal NAME -totp-stdin
+```
+
+Both steps are recorded in the audit trail.
 
 ## Remove
 

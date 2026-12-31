@@ -25,9 +25,9 @@ ivren engine run routes.json -state S:/ivren -actor NAME -pair node-a
 ivren engine run routes.json -state S:/ivren -actor NAME -pair node-b
 ```
 
-Commands typed by hand need the options the console adds for you: `-target` if a route uses approved targets, and `-credentials` with `-credential-key` if one signs in.
+Commands typed by hand need the options the console adds for you. They are listed in [Install on a Linux server](/docs/linux-server#files-the-console-saves).
 
-On Windows, install each as a service with `-pair`, so that a node that steps down comes back as the standby.
+A node that steps down exits with code 75. Start it again and it comes back as the standby. One Windows machine can hold one engine service, so on Windows run at least one of the two from a prompt or your own supervisor.
 
 ## Shared storage
 
@@ -43,4 +43,10 @@ No acknowledged message is lost. Delivery is at least once, so a message in prog
 
 ## Watch it
 
-`ivren engine status` shows which node is active and the last takeover. Alerts are raised for a takeover, a missing standby and a node that stepped down.
+`ivren engine status` shows which node is active and the last takeover. To move a floating IP, ask each node:
+
+```shell
+ivren engine status -state S:/ivren -active node-a
+```
+
+It exits with 0 only while that node holds the lease, and 1 otherwise. Alerts are raised for a takeover, a missing standby and a node that stepped down.

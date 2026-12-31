@@ -6,10 +6,14 @@ A downtime window holds chosen destinations while their system is under maintena
 
 1. On **Downtime**, press **Plan downtime**.
 2. Name it and set the start and end. It can last up to seven days.
-3. Tick the destinations to hold.
-4. Set the drain pace in messages a minute. The default is 60.
+3. Tick the destinations to hold, up to 64.
+4. Set the drain pace in messages a minute. The default is 60, and the most is 6,000.
 
 You can also start from the menu beside a destination on Routes, or beside a route on Queues. Planning a window does not change any route.
+
+Turn on **Sources that go quiet too** when the same work stops a feed that sends to you, so its silence raises no alert.
+
+A window cannot start in the past, or overlap another on the same destination.
 
 ## During the window
 

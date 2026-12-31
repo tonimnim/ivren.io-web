@@ -29,6 +29,7 @@ Ivren refuses a message when:
 - the sender's address is not one the route names,
 - the message is over 8 MB,
 - it cannot be read as a message, or it is a type the route does not take,
+- the sender already has 32 connections open,
 - or the route is stopped.
 
 ## If messages wait

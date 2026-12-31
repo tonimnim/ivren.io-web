@@ -22,7 +22,23 @@ On the Engine screen, open the **OpenTelemetry** card and give your collector's 
 - **Metrics:** the same counts for each route, and a gauge that reads 1 while the engine runs.
 - **Logs:** alerts raised and cleared, and the engine starting and stopping.
 
-If the collector needs an API key, give the header's name and value. The value is kept with the other credentials.
+Give the base address only. Ivren adds `/v1/traces`, `/v1/metrics` and `/v1/logs`. Metrics go every 30 seconds unless you choose 5 seconds to an hour. You can add up to 16 attributes, and a certificate for a collector that uses its own.
+
+If the collector needs an API key, give the header's name and value. It is sent only over HTTPS, unless the collector is on this machine. The value is kept with the other credentials.
+
+## A health check
+
+```shell
+ivren engine status -state $state
+```
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | Running, and nothing needs attention |
+| 1 | A route is stopped or blocked, there are dead letters, or the engine is stopping |
+| 4 | No engine is running |
+
+`$state` is the engine's folder. See [Commands and the state folder](/docs/engine#commands-and-the-state-folder).
 
 ## Size the storage
 
@@ -31,3 +47,29 @@ If the collector needs an API key, give the header's name and value. The value i
 ```shell
 ivren capacity plan -input workload.json -retention policy.json
 ```
+
+A workload file, with your own numbers:
+
+```json
+{
+  "MessagesPerDay": 50000,
+  "AverageClinicalBytes": 2000,
+  "MaximumClinicalBytes": 200000,
+  "TransformedSizeBasisPoints": 10000,
+  "Fanout": 2,
+  "OutageToleranceMinutes": 1440,
+  "DeadLetterRatePPM": 100,
+  "DeadLetterRetentionDays": 30,
+  "RouteCount": 20,
+  "OperationalSnapshotEverySeconds": 60,
+  "OperationalSnapshotStoredBytes": 1000,
+  "OperationalRetentionDays": 365,
+  "AuditEntriesPerMessage": 2,
+  "AuditEntryStoredBytes": 600,
+  "AuditRetentionDays": 2192,
+  "RawArchiveRetentionDays": 0,
+  "HeadroomBasisPoints": 2500
+}
+```
+
+10,000 basis points is 100%. `Fanout` is how many destinations a message goes to on average. The dead-letter, operational and audit days must match the [policy](/docs/retention). In the answer, read `recommended_local_data_disk_bytes`.

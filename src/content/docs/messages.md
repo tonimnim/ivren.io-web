@@ -6,7 +6,7 @@ The **Messages** screen lists what the engine archived, newest first. The list s
 
 Type a control ID and press **Find**: `MSH-10` for HL7 v2, a Bundle's identifier for FHIR, or `ISA13` for X12. Narrow the list by outcome and time.
 
-To find a patient's messages, choose **Patient ID**, pick a route and type the identifier. The search is recorded, but the identifier is not stored.
+To find a patient's messages, choose **Patient ID**, pick a route and type the identifier, alone or as `AUTHORITY|ID`. This works on HL7 v2 routes. The search is recorded, but the identifier is not stored.
 
 ## Outcomes
 
@@ -49,9 +49,9 @@ If an earlier try may already have arrived, the screen says **Outcome uncertain*
 
 An export is up to 200 messages and 16 MB, from one route.
 
-1. Press **Export**, choose the route and give a patient ID, a time window or both, and a reason.
+1. Press **Export**, choose the route and give a patient ID, a time window or both, and a reason of at least eight characters. It asks for a fresh authenticator code.
 2. A second person approves it.
-3. Press **Write file** within 30 minutes. Copy the key, which is shown once.
+3. Press **Write file** within 30 minutes. One approval makes one file. Copy the key, which is shown once.
 4. Send the file and the key to the recipient separately.
 
 The recipient opens it with no licence:
@@ -62,13 +62,13 @@ ivren export open -key-file key.txt export.ivrenx
 
 ## Who can do what
 
-| Role | List | Open masked | Resend |
-| --- | --- | --- | --- |
-| Owner, administrator, engineer | yes | yes | yes |
-| Operator | yes | no | yes |
-| Registrar | yes | yes | no |
-| Auditor | yes | no | no |
+| Role | List | Find a patient | Open masked | Resend | Export |
+| --- | --- | --- | --- | --- | --- |
+| Owner, administrator, engineer | yes | yes | yes | yes | yes |
+| Operator | yes | no | no | yes | no |
+| Registrar | yes | yes | yes | no | no |
+| Auditor | yes | yes | no | no | no |
 
 ## How long messages are kept
 
-The screen shows how many days the archive holds messages. An older one reads **No longer held**. If the archive stopped recording or lost some, the screen says so, and a missing row is never passed off as a message that did not come.
+90 days or 4 GB, whichever comes first. The oldest go first. This cannot be changed, and a [retention policy](/docs/retention) does not extend it. To keep messages longer, export them with [`ivren continuity`](/docs/backup-and-restore#take-the-archive-with-you) before they go. An older one reads **No longer held**. If the archive stopped recording or lost some, the screen says so, and a missing row is never passed off as a message that did not come.

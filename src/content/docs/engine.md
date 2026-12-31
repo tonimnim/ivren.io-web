@@ -81,3 +81,17 @@ ivren engine status -state $state
 On a Linux server, run `sudo ivrenctl` in place of `ivren` and leave `-state` out. See [Install on a Linux server](/docs/linux-server).
 
 For a Windows service, use `"$env:ProgramData\Ivren\engine"` instead. Only administrators and the Windows account that set the service up can open that folder. `ivren service engine status` says how the service itself is doing.
+
+## The service from a prompt
+
+From an administrator prompt, with the console closed:
+
+```powershell
+ivren service engine install -state $state -actor NAME
+ivren service engine remove -actor NAME
+ivren service engine disk
+```
+
+`disk` checks BitLocker again. A check older than 30 days counts as not done. The service writes its log to `engine.log` in its folder.
+
+`ivren engine stop` with no route name stops the whole engine.

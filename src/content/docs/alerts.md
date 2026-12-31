@@ -11,7 +11,7 @@ While the engine runs it checks every route about every 30 seconds. It raises an
 | Queue depth | Over 1,000 for 5 minutes |
 | Failed attempts | More than 5 a minute over 5 minutes |
 | Dead letters | Any in the last 15 minutes |
-| Route held | Paused or stopped for 2 minutes |
+| Route held | Meant to be running, but held for repair for 2 minutes. Pausing or stopping it yourself raises nothing |
 | Route silent | No message for six times the usual gap, from 5 minutes up to an hour |
 | Volume storm | Twenty times the usual rate over 5 minutes, and at least 200 messages |
 | Destination unreachable | 5 minutes |
@@ -28,6 +28,11 @@ Ivren learns how often each route receives at each hour, on weekdays and weekend
 
 **Rules** on the Alerts screen opens one set for every route, and a set for any route that needs its own. Each rule can be switched off or given its own numbers.
 
+- **Own rules** gives one route its own set.
+- **Shipped rules** puts the defaults back.
+- **Expected every** is a feed's usual gap in minutes. 0 leaves Ivren to work it out.
+- The **Charges** tab says how many missing charges to tolerate, as a number or a percentage.
+
 ## Send alerts somewhere
 
 **Destinations** takes up to eight: email, a webhook, Slack or PagerDuty. Each hears when an alert is raised and when it clears.
@@ -35,6 +40,14 @@ Ivren learns how often each route receives at each hour, on weekdays and weekend
 - Slack and PagerDuty need no approved target.
 - A mail server or webhook on another machine needs an approved target that lists `alert.send`.
 - Each destination has its own queue, so one that is down never holds up the engine.
+
+The engine must be running to change them. If a send fails, it is tried again for about half an hour.
+
+| Kind | Needs |
+| --- | --- |
+| Email | Mail server and port, From, up to 16 recipients, and a username if the server asks |
+| Webhook, Slack | A URL |
+| PagerDuty | A URL and a routing key |
 
 **Send test alert** checks them. To PagerDuty that opens a real incident and pages whoever is on call, so the console asks first.
 
@@ -51,4 +64,4 @@ ivren engine alert acknowledge ID -state $state -actor NAME
 
 ## If nobody does
 
-An open alert is sent again every 30 minutes by default. You can also choose destinations for escalation, which hear it after a set number of minutes with nobody acknowledging. Both are under **Until acknowledged**.
+An open alert is sent again every 30 minutes by default. You can also choose destinations for escalation, which hear it after 60 minutes with nobody acknowledging. Either time can be 5 minutes to a day, and at least one destination must stay outside escalation. Both are under **Until acknowledged**.

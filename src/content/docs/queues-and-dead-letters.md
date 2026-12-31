@@ -36,6 +36,16 @@ ivren engine queue retry -state $state -route adt-to-lab -actor NAME
 | Parked | Set aside since the engine started. |
 | Dead letters | All that are parked now, across restarts. |
 
+Each queue also has a badge:
+
+| Badge | Meaning |
+| --- | --- |
+| Held | Paused, stopped or in planned downtime |
+| Sign-in refused | The destination turned the login away |
+| Unreachable | No connection to the destination |
+| Waiting for receiver | A receiver that connects to Ivren has not |
+| Draining | Released after downtime, at the pace you set |
+
 A low delivered count after a restart is a restart, not a loss: the counters start again with the engine.
 
 ## Delivered twice
@@ -67,6 +77,8 @@ ivren engine deadletter replay 1042 -state $state -route adt-to-lab -actor NAME
 ```
 
 A replay takes the message as it arrived, runs it through the route as it is now, and sends it to the destination that did not take it. So if a map wrote a bad value, fix the map, then replay. The record stays, so replaying twice delivers twice.
+
+The list shows 100 at a time. Add `-limit` for up to 1,000, or `-route` for one route. It works with the engine stopped. Ivren never deletes a dead letter by itself.
 
 ## Links that fail partway
 
