@@ -46,7 +46,7 @@ const STEPS = [
 
 const FACTS = [
   "Everything but Orion works with no connection. The console opens at 127.0.0.1 and is never served to the network.",
-  "Ivren connects to ivren.io only when you activate online or use an AI feature. It never sends us messages or patient data.",
+  "Ivren connects to ivren.io only to activate online, to check its licence about once a week, and when you use an AI feature. It never sends us messages or patient data.",
   "An air-gapped machine never contacts us.",
 ];
 

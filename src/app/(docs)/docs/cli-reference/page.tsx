@@ -173,7 +173,8 @@ export default function CliReferencePage() {
           <code>engine</code> delivers off the machine only to approved
           targets, at their pinned addresses, over TLS or SSH, or in the clear
           by plain FTP, MLLP, TCP or ASTM to a target declared plaintext; a production
-          target needs a second person&rsquo;s approval.
+          target needs a second person&rsquo;s approval. A running engine also checks its
+          licence with ivren.io about once a week.
         </li>
         <li>
           <code>replay</code> sends only to approved, pinned, non-production

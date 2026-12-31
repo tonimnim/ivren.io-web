@@ -6,7 +6,7 @@ export const metadata: Metadata = docsMetadata("/docs/faq");
 const FAQS = [
   {
     q: "Is my data uploaded anywhere?",
-    a: "No. Ivren reads your files in one process, on your machine, and it works with no internet connection at all. There is no telemetry. Air-gapped machines never contact us; Ivren connects to ivren.io only when you activate online or use an AI feature, and it never sends messages or patient data.",
+    a: "No. Ivren reads your files in one process, on your machine, and it works with no internet connection at all. There is no telemetry. Air-gapped machines never contact us; Ivren connects to ivren.io only to activate online, to check its licence about once a week, and when you use an AI feature, and it never sends messages or patient data.",
   },
   {
     q: "Do I need to replace my engine to use this?",

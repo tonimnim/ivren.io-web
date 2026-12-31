@@ -48,8 +48,7 @@ export function DocsDiagram() {
         </div>
       </div>
       <figcaption className="mt-4 text-[13px] leading-relaxed text-ink-label">
-        Ivren connects to ivren.io only when you activate online or use Orion,
-        its assistant. It never sends us messages or patient data.
+        Ivren connects to ivren.io only to activate online, to check its licence about once a week, and when you use Orion. It never sends us messages or patient data.
       </figcaption>
     </figure>
   );

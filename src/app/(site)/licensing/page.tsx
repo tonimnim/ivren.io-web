@@ -36,7 +36,7 @@ const FAQS = [
     a: (
       <>
         Air-gapped machines never contact us. Ivren connects to ivren.io
-        only when you activate online or use an AI feature, and it never
+        only to activate online, to check its licence about once a week, and when you use an AI feature, and it never
         sends messages or patient data. See{" "}
         <a href="/security" className="text-accent hover:text-accent-strong">
           Security
@@ -92,7 +92,7 @@ export default function LicensingPage() {
             </li>
             <li>
               Air-gapped machines never contact us. Ivren connects to
-              ivren.io only when you activate online or use an AI feature,
+              ivren.io only to activate online, to check its licence about once a week, and when you use an AI feature,
               and it never sends messages or patient data. A lapse never
               stops patient traffic: deployed routes keep running, and
               changes refuse until a new licence is installed. An expired or

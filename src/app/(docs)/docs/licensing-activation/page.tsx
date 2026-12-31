@@ -38,8 +38,15 @@ export default function LicensingActivationPage() {
       <h2 id="connections">When Ivren connects</h2>
       <p>
         Air-gapped machines never contact us. Ivren connects to ivren.io
-        only when you activate online or use an AI feature, and it never
+        only to activate online, to check its licence about once a week, and when you use an AI feature, and it never
         sends messages or patient data.
+      </p>
+      <p>
+        The weekly check is made by a running engine, however the machine was
+        activated. It sends the licence&rsquo;s ID, the machine&rsquo;s hashed
+        fingerprint and the engine&rsquo;s version. If there is no answer,
+        nothing changes and it tries again within the hour. If the licence has
+        been revoked, deployed routes keep running and changes are refused.
       </p>
       <p>
         A lapse never stops patient traffic. Routes already deployed keep

@@ -50,8 +50,7 @@ export default function SecurityPage() {
             there is no telemetry.
           </p>
           <p>
-            It connects to ivren.io only when you activate online or use an AI
-            feature, and it never sends us messages or patient data. An
+            It connects to ivren.io only to activate online, to check its licence about once a week, and when you use an AI feature, and it never sends us messages or patient data. An
             air-gapped machine never contacts us.
           </p>
           <p>
