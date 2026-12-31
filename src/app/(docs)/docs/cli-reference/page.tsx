@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { docsMetadata } from "@/lib/docs-metadata";
 
 export const metadata: Metadata = docsMetadata("/docs/cli-reference");
@@ -125,6 +126,14 @@ export default function CliReferencePage() {
         the full list. Run <code>ivren help &lt;command&gt;</code> for its flags, and{" "}
         <code>ivren help network</code> for exactly what leaves the machine.
       </p>
+      <p>
+        Commands that work with the engine need its folder, given as{" "}
+        <code>-state</code>. See{" "}
+        <Link href="/docs/engine#commands-and-the-state-folder">
+          Commands and the state folder
+        </Link>
+        .
+      </p>
 
       {GROUPS.map((group) => (
         <section key={group.title}>
@@ -155,13 +164,15 @@ export default function CliReferencePage() {
         <code>shadow</code>, <code>reconcile</code>, <code>receipts</code>,{" "}
         <code>activate</code> and <code>versions</code> make no network call
         of any kind. Licensing is offline: <code>activate</code> prints a
-        request you carry to ivren.io and opens no connection.
+        request you carry to ivren.io and opens no connection. The one
+        exception is <code>import -openmrs</code>, which reads the server you
+        name.
       </p>
       <ul>
         <li>
           <code>engine</code> delivers off the machine only to approved
           targets, at their pinned addresses, over TLS or SSH, or in the clear
-          by plain FTP, TCP or ASTM to a target declared plaintext; a production
+          by plain FTP, MLLP, TCP or ASTM to a target declared plaintext; a production
           target needs a second person&rsquo;s approval.
         </li>
         <li>

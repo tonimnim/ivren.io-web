@@ -16,13 +16,22 @@ const CONTENT_UPDATED: Record<string, string> = {
   "/pricing": "2026-08-12",
   "/security": "2026-08-12",
   "/glossary": "2026-08-12",
-  "/docs": "2026-08-12",
+  "/docs": "2026-12-31",
   "/company": "2026-08-12",
   "/licensing": "2026-08-12",
   "/changelog": "2026-08-12",
 };
 
 const FALLBACK = "2026-08-12";
+
+/** The docs pages written before the rest, which arrived together. */
+const DOCS_ADDED = "2026-12-31";
+const OLDER_DOCS = new Set([
+  "/docs/importing-your-estate",
+  "/docs/faq",
+  "/docs/licensing-activation",
+  "/docs/security-architecture",
+]);
 
 const ROUTES = [
   "",
@@ -48,6 +57,10 @@ const ROUTES = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return ROUTES.map((route) => ({
     url: `${SITE_URL}${route || "/"}`,
-    lastModified: CONTENT_UPDATED[route] ?? FALLBACK,
+    lastModified:
+      CONTENT_UPDATED[route] ??
+      (route.startsWith("/docs/") && !OLDER_DOCS.has(route)
+        ? DOCS_ADDED
+        : FALLBACK),
   }));
 }

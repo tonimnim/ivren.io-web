@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { docsMetadata } from "@/lib/docs-metadata";
 import { artifacts } from "@/lib/releases";
 
@@ -57,16 +58,16 @@ export default function QuickStartPage() {
         </li>
         <li>
           Or drop your own configuration exports. See{" "}
-          <a href="/docs/importing-your-estate">Importing your estate</a>{" "}
+          <Link href="/docs/importing-your-estate">Importing your estate</Link>{" "}
           for the export steps.
         </li>
       </ul>
 
       <h2 id="next">Next</h2>
       <p>
-        Read <a href="/docs/console">The console</a> for a tour of the
-        screens, or jump straight to the{" "}
-        <a href="/docs/cli-reference">CLI reference</a>.
+        Carry a test message end to end with{" "}
+        <Link href="/docs/your-first-route">Your first route</Link>, or read{" "}
+        <Link href="/docs/console">The console</Link> for a tour of the screens.
       </p>
     </div>
   );

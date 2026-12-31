@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Docs",
   path: "/docs",
   description:
-    "Ivren documentation: quick start, importing your interface estate, the console, the CLI reference and its exit-code vocabulary, licensing and activation, security architecture, and FAQ.",
+    "Ivren documentation: connecting systems, building routes and maps, testing a change before it goes live, running the engine, claims, documents and registries, security, and the CLI.",
 });
 
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -30,6 +30,10 @@ export default function DocsIndexPage() {
         <li>
           Open <Link href="/docs/console">the console</Link> to see every
           interface, what it carries and where it goes.
+        </li>
+        <li>
+          Build <Link href="/docs/your-first-route">your first route</Link>{" "}
+          and send a test message through it.
         </li>
       </ol>
       <p>

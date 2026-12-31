@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { docsMetadata } from "@/lib/docs-metadata";
 
 export const metadata: Metadata = docsMetadata("/docs/importing-your-estate");
@@ -64,6 +65,16 @@ export default function ImportingPage() {
         field changes. Credentials found inside exports are stripped at
         import and reported so they can be rotated — they never render in
         the UI.
+      </p>
+
+      <h2 id="next">Next</h2>
+      <p>
+        See what the import tells you in{" "}
+        <Link href="/docs/estate-tools">Understanding your estate</Link>, or start{" "}
+        <Link href="/docs/moving-from-another-engine">
+          moving from another engine
+        </Link>
+        .
       </p>
     </div>
   );

@@ -1,7 +1,72 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { docsMetadata } from "@/lib/docs-metadata";
 
 export const metadata: Metadata = docsMetadata("/docs/console");
+
+const SCREENS: {
+  title: string;
+  screens: [names: string, purpose: string, slug?: string][];
+}[] = [
+  {
+    title: "Estate",
+    screens: [
+      ["Overview", "The whole estate on one page."],
+      ["Interfaces, Fleet and Terminology", "What you have, across sites, and whether its codes are current.", "estate-tools"],
+      ["Migration", "What carries over from the engine you run today.", "moving-from-another-engine"],
+      ["History and Drift", "What changed, and whether what runs was approved.", "history-and-drift"],
+      ["Map and Assisted mapping", "Code tables, and maps drafted from samples.", "maps"],
+      ["Packs", "The packs this build carries."],
+    ],
+  },
+  {
+    title: "Operations",
+    screens: [
+      ["Messages", "Every message the engine archived.", "messages"],
+      ["Documents", "Clinical documents, and whether they arrived.", "documents"],
+      ["Queues and Dead letters", "What is waiting, and what was set aside.", "queues-and-dead-letters"],
+      ["Alerts", "What needs somebody now.", "alerts"],
+      ["Downtime", "Holding a destination during maintenance.", "planned-downtime"],
+      ["AI services", "Vendors' models that routes send to.", "ai-services"],
+      ["Routes", "The interfaces this engine runs.", "routes"],
+      ["Targets", "The machines Ivren may deliver to.", "approved-targets"],
+      ["Engine", "Start, stop and production delivery.", "engine"],
+      ["Console", "A terminal, in tabs."],
+    ],
+  },
+  {
+    title: "Assurance",
+    screens: [
+      ["Imaging", "Studies, from order to safekeeping.", "imaging"],
+      ["Shadow run", "A new route beside production.", "shadow-and-cutover"],
+      ["FHIR facade", "A test API in the shape of your estate.", "fhir"],
+    ],
+  },
+  {
+    title: "Money",
+    screens: [
+      ["Reconciliation, Claims and Value", "Missing charges, claims and the monthly statement.", "claims-and-charges"],
+    ],
+  },
+  {
+    title: "Compliance",
+    screens: [
+      ["Audit, Receipts and Evidence", "Who did what, what was delivered, and safety files.", "audit-and-receipts"],
+      ["Encryption", "Which feeds carry data in the clear.", "tls-and-certificates"],
+      ["Consent and Patient identity", "Directives, and where systems disagree.", "consent-and-identity"],
+      ["Submissions", "Reports to state registries.", "immunization-registries"],
+      ["Health exchange and HIE documents", "Exchanges and national platforms.", "health-information-exchange"],
+      ["Retention", "How long records may be kept.", "retention"],
+      ["Identity and Access", "Roles, and the people who hold them.", "accounts-and-sign-in"],
+    ],
+  },
+  {
+    title: "System",
+    screens: [
+      ["Settings", "Licence, credentials, sign-in and SIEM.", "credentials"],
+    ],
+  },
+];
 
 export default function ConsolePage() {
   return (
@@ -11,43 +76,39 @@ export default function ConsolePage() {
         Ivren serves a local web console from the binary itself, bound to{" "}
         <code>127.0.0.1</code> only. It never binds a public interface.
         It reaches the network only for what you set up: online activation,
-        Orion, sign-in through your own identity provider, and the targets
-        your routes deliver to.
+        Orion, sign-in through your own identity provider, the targets your
+        routes use, and the alert destinations, SIEM and OpenTelemetry
+        collector you name.
       </p>
 
       <h2 id="screens">Screens</h2>
       <p>
-        Each person sees the screens their role can open. Among them:
+        Each person sees the screens their role can open. The links go to the
+        page about each one.
       </p>
-      <ul>
-        <li>
-          <strong>Estate</strong>: Overview, Fleet, Interfaces, Migration,
-          History, Drift, Terminology, Map, Assisted mapping and Packs.
-        </li>
-        <li>
-          <strong>Operations</strong>: Messages, Documents, Queues, Dead
-          letters, Alerts, Downtime, AI services, Routes, Targets, Engine, and
-          the Console, a terminal in tabs.
-        </li>
-        <li>
-          <strong>Assurance</strong>: Imaging, Shadow run and FHIR facade.
-        </li>
-        <li>
-          <strong>Money</strong>: Reconciliation, Claims and Value.
-        </li>
-        <li>
-          <strong>Compliance</strong>: Audit, Encryption, Consent, Patient
-          identity, Submissions, Health exchange, HIE documents, Receipts,
-          Evidence, Retention, Identity and Access.
-        </li>
-        <li>
-          <strong>System</strong>: Settings.
-        </li>
-        <li>
-          <strong>Orion</strong>, Ivren&rsquo;s assistant, beside every
-          screen.
-        </li>
-      </ul>
+      {SCREENS.map((group) => (
+        <section key={group.title}>
+          <h3 id={group.title.toLowerCase()}>{group.title}</h3>
+          <div>
+            <table>
+              <tbody>
+                {group.screens.map(([names, purpose, slug]) => (
+                  <tr key={names}>
+                    <td>
+                      {slug ? <Link href={`/docs/${slug}`}>{names}</Link> : names}
+                    </td>
+                    <td>{purpose}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+      <p>
+        <Link href="/docs/orion">Orion</Link>, Ivren&rsquo;s assistant, opens beside
+        every screen.
+      </p>
 
       <h2 id="findings">Findings, not errors</h2>
       <p>
