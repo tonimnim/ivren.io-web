@@ -6,7 +6,7 @@ Ivren keeps two records. The audit trail says who did what. Delivery receipts sa
 
 It records sign-ins, account and policy changes, engine starts and stops, and views, searches and exports. A protected action is recorded before it happens, and a refused one is recorded too.
 
-Each entry carries a digest of the one before, so changing or removing one breaks the chain at a known entry. That is tamper-evident, not tamper-proof. The chain alone cannot show that nothing was cut from the end.
+Each entry carries a digest of the one before, so changing or removing one breaks the chain at a known entry. That is tamper-evident, not tamper-proof. The chain alone cannot show that nothing was cut from the end. For that, [keep proof elsewhere](#keep-proof-elsewhere).
 
 ## Verify and search
 
@@ -14,10 +14,23 @@ The **Audit** screen says whether the chain is intact. **Search the trail** find
 
 ```shell
 ivren audit verify -actor NAME
-ivren audit search -h
+ivren audit search -actor NAME -category export -from 2027-01-01T00:00:00Z -to 2027-02-01T00:00:00Z
 ```
 
+Close the console first, because it holds the trail open. Categories include `session`, `identity`, `export` and `audit`. `ivren audit search -h` has the other options.
+
 "The chain could not be checked" means no answer came back. It does not mean the chain is broken.
+
+## Keep proof elsewhere
+
+On **Audit**, under **Outside this computer**, an owner or administrator can set up two things. Both work while the console is open.
+
+- **Time-stamp anchors.** A time-stamp authority (RFC 3161) signs the end of the chain, every hour unless you choose 15 minutes to a day. Give its URL and its certificate.
+- **Locked copies.** Sealed parts of the trail go to an S3 bucket made with Object Lock, once a day unless you say. Give the endpoint, bucket, region, access key and how long to keep them, which is seven years unless you change it.
+
+> In **Compliance** mode, nobody can delete a copy before its time is up, you included. In **Governance** mode, someone allowed to bypass the lock can.
+
+**Verify all**, or `ivren audit verify`, then checks the chain against both. Add `-local-only` when the bucket cannot be reached.
 
 ## Send it to your SIEM
 
@@ -45,4 +58,4 @@ They are kept for 13 months, or until they reach 8 GB.
 
 ## Safety files
 
-On **Evidence**, choose **Draft** to build a hazard log from the estate and the engine's own records, in a DCB0160, DCB0129 or HIPAA risk analysis layout. The layouts are Ivren's, not official forms. A file is always marked as a generated draft and claims no compliance. Only the safety role approves or rejects one.
+Ivren can draft a hazard log or a safety checklist from the estate and these records. See [Safety files](/docs/safety-files).

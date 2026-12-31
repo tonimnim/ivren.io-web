@@ -232,7 +232,7 @@ export const featureGroups: FeatureGroup[] = [
       {
         name: "Claims checks",
         description:
-          "Check X12 and NCPDP claims before you submit them, and fix the ones that would bounce.",
+          "Check how X12 and NCPDP claims are built before you submit them, and hold the malformed ones.",
       },
     ],
   },

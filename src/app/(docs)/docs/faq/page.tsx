@@ -18,11 +18,15 @@ const FAQS = [
   },
   {
     q: "What happens when my license expires?",
-    a: "A lapse never stops patient traffic. Routes already deployed keep running, and restart after a reboot. Changes, such as deploying or adding a route, replay and gates, refuse with exit code 4, REFUSED, until a new licence is installed. The estate stays readable and the console opens. The same holds when an online licence goes unconfirmed past its 14 days of grace. It never locks you out of activate, help, version, or uninstall.",
+    a: "A lapse never stops patient traffic. Routes already deployed keep running, and restart after a reboot. Changes, such as deploying or adding a route, replay and gates, refuse with exit code 4, REFUSED, until a new licence is installed. The exception is an urgent fix to a route already deployed, once a second person approves it. The estate stays readable and the console opens. The same holds when an online licence goes unconfirmed past its 14 days of grace. It never locks you out of activate, help, version, backup, restore, or uninstall.",
   },
   {
     q: "Can it run with no internet?",
     a: "Yes. The console is served locally and never binds a public interface, and the engine runs with no connection. Orion needs one, because Ivren provides its model, and it answers only on a machine activated online. An air-gapped machine activates with a request file and runs without Orion.",
+  },
+  {
+    q: "Can we connect a mobile app?",
+    a: "Yes, through your own server. Ivren sends HL7, FHIR or JSON to your server over HTTPS, and takes FHIR or JSON your server posts to a route. A phone cannot connect to Ivren directly, because a route takes messages only from the network addresses you list.",
   },
 ];
 

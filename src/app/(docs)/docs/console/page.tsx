@@ -11,11 +11,11 @@ const SCREENS: {
   {
     title: "Estate",
     screens: [
-      ["Overview", "The whole estate on one page."],
+      ["Overview", "What is running now, and where you import.", "importing-your-estate"],
       ["Interfaces, Fleet and Terminology", "What you have, across sites, and whether its codes are current.", "estate-tools"],
       ["Migration", "What carries over from the engine you run today.", "moving-from-another-engine"],
       ["History and Drift", "What changed, and whether what runs was approved.", "history-and-drift"],
-      ["Map and Assisted mapping", "Code tables, and maps drafted from samples.", "maps"],
+      ["Map and Assisted mapping", "The maps your routes run, their code tables, and new maps drafted from samples.", "maps"],
       ["Packs", "The packs this build carries."],
     ],
   },
@@ -31,7 +31,7 @@ const SCREENS: {
       ["Routes", "The interfaces this engine runs.", "routes"],
       ["Targets", "The machines Ivren may deliver to.", "approved-targets"],
       ["Engine", "Start, stop and production delivery.", "engine"],
-      ["Console", "A terminal, in tabs."],
+      ["Console", "Ivren's commands and a shell, in tabs."],
     ],
   },
   {
@@ -39,7 +39,7 @@ const SCREENS: {
     screens: [
       ["Imaging", "Studies, from order to safekeeping.", "imaging"],
       ["Shadow run", "A new route beside production.", "shadow-and-cutover"],
-      ["FHIR facade", "A test API in the shape of your estate.", "fhir"],
+      ["FHIR facade", "A test API in the shape of your estate.", "fhir-facade"],
     ],
   },
   {
@@ -51,7 +51,8 @@ const SCREENS: {
   {
     title: "Compliance",
     screens: [
-      ["Audit, Receipts and Evidence", "Who did what, what was delivered, and safety files.", "audit-and-receipts"],
+      ["Audit and Receipts", "Who did what, and what was delivered.", "audit-and-receipts"],
+      ["Evidence", "Hazard logs and safety checklists.", "safety-files"],
       ["Encryption", "Which feeds carry data in the clear.", "tls-and-certificates"],
       ["Consent and Patient identity", "Directives, and where systems disagree.", "consent-and-identity"],
       ["Submissions", "Reports to state registries.", "immunization-registries"],
@@ -63,7 +64,7 @@ const SCREENS: {
   {
     title: "System",
     screens: [
-      ["Settings", "Licence, credentials, sign-in and SIEM.", "credentials"],
+      ["Settings", "Your account, sign-in, licence, credentials, Orion, SIEM, storage and appearance."],
     ],
   },
 ];
@@ -78,7 +79,8 @@ export default function ConsolePage() {
         It reaches the network for what you set up: online activation and the licence check,
         Orion, sign-in through your own identity provider, the targets your
         routes use, and the alert destinations, SIEM and OpenTelemetry
-        collector you name.
+        collector you name, and the time-stamp authority and bucket that hold
+        proof of the audit trail.
       </p>
 
       <h2 id="screens">Screens</h2>
@@ -116,6 +118,21 @@ export default function ConsolePage() {
         a truncated file — it surfaces a located finding rather than
         failing silently or aborting the whole import. A finding tells you
         exactly what and where; the rest of the import proceeds.
+      </p>
+
+      <h2 id="shortcuts">Shortcuts</h2>
+      <p>
+        <strong>Ctrl+K</strong> or <strong>/</strong> searches screens and
+        actions. <strong>Ctrl+I</strong> opens Orion.
+      </p>
+
+      <h2 id="terminal">The Console screen</h2>
+      <p>
+        The <strong>ivren</strong> tab runs Ivren&rsquo;s own commands, as far
+        as your role allows, and asks for a fresh authenticator code before
+        one that changes something. Owners and administrators can also open
+        real shells, up to eight at once, with a fresh code. Signing out ends
+        them. Ivren records who opened a shell and when, not what was typed.
       </p>
 
       <h2 id="credentials">Credential stripping</h2>

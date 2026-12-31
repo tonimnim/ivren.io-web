@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { docsMetadata } from "@/lib/docs-metadata";
 
 export const metadata: Metadata = docsMetadata("/docs/licensing-activation");
@@ -30,6 +31,16 @@ export default function LicensingActivationPage() {
         </li>
         <li>Load the signed licence back into Ivren.</li>
       </ol>
+      <p>From a prompt:</p>
+      <pre data-language="shell">
+        <code>{`ivren activate -key KEY > request.txt
+ivren activate -licence licence.txt
+ivren activate`}</code>
+      </pre>
+      <p>
+        The first writes the request, the second installs what you bring
+        back, and the third says what the licence allows.
+      </p>
       <p>
         Line-wrapping by email clients cannot break the request — it&rsquo;s
         deliberately robust to that.
@@ -54,14 +65,24 @@ export default function LicensingActivationPage() {
         delivery; the engine prints a notice when it starts. Commands that
         change the estate or that a paid licence adds, such as deploying,
         adding a route, replay and gates, refuse with exit code 4, REFUSED,
-        until a new licence is installed. A licence that carries a continuity
+        until a new licence is installed. The one exception is{" "}
+        <a href="#emergency">below</a>. A licence that carries a continuity
         date, 30 days after expiry, keeps Ivren&rsquo;s support until then;
         after it, routes keep running without updates or support.
       </p>
       <p>
         An expired or unlicensed install never locks the user out of{" "}
         <code>activate</code>, <code>help</code>, <code>version</code>, or
-        uninstall.
+        uninstall. Backup, restore, accounts, the audit trail and opening a
+        message export always work too.
+      </p>
+
+      <h2 id="emergency">Fixing a route after a lapse</h2>
+      <p>
+        One kind of change still works: an edit to a route that is already
+        deployed, once a second person has approved exactly that edit in the
+        console, as a <Link href="/docs/moving-routes">route bundle</Link> or a{" "}
+        <Link href="/docs/shadow-and-cutover">cutover</Link>. It cannot add a route.
       </p>
 
       <h2 id="seats">Machines and machine binding</h2>

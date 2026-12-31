@@ -12,22 +12,29 @@ const GROUPS: { title: string; verbs: [string, string][] }[] = [
       ["ui", "Open the console."],
       ["activate", "Licence this machine, offline."],
       ["version", "Print the version."],
-      ["docs", "Where the documentation is."],
+      ["docs", "Search the built-in help, offline: ivren docs \"how do I add a target\"."],
       ["install / uninstall", "Add Ivren to your PATH, or remove it."],
     ],
   },
   {
     title: "Engine and routes",
     verbs: [
-      ["engine", "Run, start, stop and inspect the engine."],
+      ["engine run / status / start / pause / stop", "Run the engine, and hold or release a route."],
+      ["engine deadletter list / replay", "Parked messages."],
+      ["engine queue retry", "Try a queue again now."],
+      ["engine alert list / acknowledge", "Open alerts."],
+      ["service engine install / remove / status / update / disk", "The engine as a Windows service."],
       ["plan", "Preview a route change."],
-      ["routes", "Name who may send; move routes to production."],
-      ["change", "Propose, review and approve a change."],
-      ["contract", "Pin a data contract."],
-      ["consent", "Consent rules and registry."],
-      ["table", "Map tables: import, export, coverage."],
+      ["routes allow-senders", "Name who may send to a route."],
+      ["routes environment / export-bundle / import-bundle / bundles", "Move routes to production."],
+      ["change propose / review / approve / show", "A change passed between people."],
+      ["contract pin", "Pin a data contract."],
+      ["consent classify / pin", "Consent rules for a route."],
+      ["consent registry import / list / revoke", "Patients' directives."],
+      ["consent alias list / add / remove", "Spellings of the same authority."],
+      ["table import / export / coverage", "Code tables in a map."],
       ["program inspect", "What a program module imports and declares."],
-      ["mandated monthly", "State registry submissions."],
+      ["mandated pack list / pack sign / pin / monthly", "State registry packs and submissions."],
     ],
   },
   {
@@ -35,12 +42,12 @@ const GROUPS: { title: string; verbs: [string, string][] }[] = [
     verbs: [
       ["run", "Compare two output sets: PASS or FAIL."],
       ["gate", "Decide whether a change may deploy."],
-      ["replay", "Replay a corpus against approved targets, or re-run a recording through a route."],
+      ["replay", "Send the same messages to two approved test targets, and compare."],
       ["shadow", "Diff a proposed route against the incumbent's recorded output."],
       ["probe", "Dry-run a connector."],
-      ["corpus", "Message corpora: ingest and list."],
-      ["journey generate", "Synthetic patient journeys."],
-      ["kit", "Vendor self-test kit."],
+      ["corpus ingest / list", "Sets of messages kept on this machine."],
+      ["journey generate / check / edges", "Synthetic patient journeys."],
+      ["kit issue / run / verify / schema", "Vendor self-test kit."],
     ],
   },
   {
@@ -58,13 +65,14 @@ const GROUPS: { title: string; verbs: [string, string][] }[] = [
     title: "Estate",
     verbs: [
       ["import", "Turn an engine export into an estate."],
+      ["import redact", "Remove names and secrets from an export before you send it."],
       ["migrate draft", "Draft routes from an estate, never deployed."],
       ["spec", "Write an interface specification."],
-      ["posture", "Estate posture."],
+      ["posture", "Which feeds carry data unencrypted."],
       ["certificates", "Certificate expiry."],
-      ["wire", "What the wire carried, and what it meant."],
+      ["wire census / reconcile / isd / rates / resolve", "What a network capture carried."],
       ["capacity plan", "Size storage."],
-      ["terminology", "Whether the codes in use are still current."],
+      ["terminology add / list / report / convert", "Whether the codes in use are still current."],
       ["reconcile", "Charges sent against charges billed."],
       ["report value", "Monthly value statement."],
     ],
@@ -72,20 +80,20 @@ const GROUPS: { title: string; verbs: [string, string][] }[] = [
   {
     title: "Imaging",
     verbs: [
-      ["imaging", "Imaging workflow assurance."],
+      ["imaging assurance", "Watch the imaging workflow."],
+      ["imaging gateway serve", "Run the imaging gateway."],
       ["dicom echo / worklist", "Check an imaging node."],
     ],
   },
   {
     title: "Audit and evidence",
     verbs: [
-      ["audit verify / search", "The access audit."],
+      ["audit verify / search / siem", "The audit trail, and where it is sent."],
       ["receipts verify", "Delivery receipts."],
-      ["evidence-pack", "Safety files: generate, verify, render."],
-      ["archive", "Governed S3 archive."],
-      ["retention", "Retention policy."],
-      ["continuity", "Continuity export."],
-      ["backup", "Back up the installation: key, create, verify."],
+      ["evidence-pack layouts / generate / verify / render", "Safety files."],
+      ["retention install / list / active", "Retention policy."],
+      ["continuity export / verify / key", "Archived messages, readable without Ivren."],
+      ["backup key / create / verify", "Back up the installation."],
       ["restore", "Restore a backup, here or on a new machine."],
       ["export open", "Open a sealed message export with its key."],
     ],
@@ -93,10 +101,12 @@ const GROUPS: { title: string; verbs: [string, string][] }[] = [
   {
     title: "Packs, secrets, accounts",
     verbs: [
-      ["packs", "Packs this build carries."],
-      ["registry", "Pull, install and activate signed packs."],
-      ["credential", "The credential store."],
-      ["account", "Local accounts."],
+      ["packs list / show", "What the packs in this build cover."],
+      ["registry pull / install / list / activate / rollback", "Signed packs."],
+      ["credential", "The credential store. ivren help credential lists its commands."],
+      ["account begin / confirm", "The first account."],
+      ["account reset / finish", "The way back in for a locked-out administrator."],
+      ["account custody / reseal", "What guards the root key."],
     ],
   },
   {
@@ -104,7 +114,8 @@ const GROUPS: { title: string; verbs: [string, string][] }[] = [
     verbs: [
       ["ask", "Ask about the estate."],
       ["explain", "Explain one interface."],
-      ["orion", "Grants and MCP."],
+      ["orion grant add / list / revoke", "Which AI tools may use Orion's lookups."],
+      ["orion mcp", "Serve those lookups on this machine."],
     ],
   },
 ];
@@ -114,7 +125,11 @@ const EXIT_CODES = [
   { code: "1", meaning: "FAIL" },
   { code: "2", meaning: "Could not complete" },
   { code: "3", meaning: "INDETERMINATE" },
-  { code: "4", meaning: "REFUSED" },
+  { code: "4", meaning: "REFUSED. Also what a command that needs a licence returns without one" },
+  {
+    code: "75",
+    meaning: "engine run only: it stopped because its queue could not be written, or it stepped down in a pair. Start it again",
+  },
 ];
 
 export default function CliReferencePage() {
@@ -166,7 +181,9 @@ export default function CliReferencePage() {
         of any kind. Licensing is offline: <code>activate</code> prints a
         request you carry to ivren.io and opens no connection. The one
         exception is <code>import -openmrs</code>, which reads the server you
-        name.
+        name. <code>wire</code> reads a file, except <code>wire resolve</code>,
+        which asks Oracle Health what site codes mean, through an approved
+        target.
       </p>
       <ul>
         <li>
